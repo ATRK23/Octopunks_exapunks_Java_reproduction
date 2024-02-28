@@ -44,8 +44,6 @@ public class Robot implements Cloneable {
         this.file = new File(file);
     }
 
-    //salut
-
     public int getX() {
         return x;
     }
