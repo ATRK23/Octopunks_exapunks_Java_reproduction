@@ -21,9 +21,9 @@ public class Piece {
             for(int j = 0; j<taille; j++){
                 System.out.print("[");
                 if(grid[i][j] != null){
-                    System.out.print(grid[i][j].getRepresentation());
+                    System.out.print(grid[i][j].getRepresentation()/*+" "+grid[i][j].getName()*/);
                 } else {
-                    System.out.print(".");
+                    System.out.print("_");
                 }
                 System.out.print("]");
             }

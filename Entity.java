@@ -1,7 +1,7 @@
 public abstract class Entity {
     private String name;
     private Point coord;
-    abstract char getRepresentation();
+    abstract char getRepresentation(); //affichage terminal
 
     public String getName(){
         return name;

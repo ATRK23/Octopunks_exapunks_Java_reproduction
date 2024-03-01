@@ -333,7 +333,7 @@ public class Robot extends Entity implements Cloneable {
                 && programCounter == other.programCounter;
     }
 
-    char getRepresentation() {
+    char getRepresentation() { //affichage terminal
         return 'R';
     }
 }

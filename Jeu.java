@@ -9,8 +9,18 @@ public class Jeu {
         Piece piece1 = new Piece("Piece1", 6, PieceType.DEPART);
         Piece piece2 = new Piece("Piece2", 6, PieceType.ARRIVEE);
 
+        File fichier1 = new File(24);
         Robot robot1 = new Robot(new Point(2, 3), null);
+        
+        Porte A1 = new Porte("A1", 0, new Point(3, 5));
+        Porte A2 = new Porte("A2", 1, new Point(0, 3), A1);
+
         piece1.ajouterEntity(robot1, new Point(2, 3));
+        piece1.ajouterEntity(fichier1, new Point(1, 3));
+        piece1.ajouterEntity(A1, new Point(3, 5));
+
+        piece2.ajouterEntity(A2, new Point(0, 3));
+        
 
         lvl1.addPiece(piece1);
         lvl1.addPiece(piece2);
