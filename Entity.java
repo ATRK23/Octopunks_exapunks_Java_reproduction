@@ -1,0 +1,21 @@
+public abstract class Entity {
+    private String name;
+    private Point coord;
+    abstract char getRepresentation();
+
+    public String getName(){
+        return name;
+    }
+
+    public Point getCoord(){
+        return coord;
+    }
+
+    public int getX(){
+        return getCoord().getX();
+    }
+
+    public int getY(){
+        return getCoord().getY();
+    }
+}

@@ -1,27 +1,25 @@
-import java.util.Arrays;
+//import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Iterator;
 
 
-public class Robot implements Cloneable {
+public class Robot extends Entity implements Cloneable {
     private List<Register> registers;  
     private List<Instruction> instructions; 
     private int[][] memoryGrid;
     private File file ;
-    private int x;
-    private int y;
+    private Point coordonnees;
     private int programCounter ;
     
-    public Robot(int[][] memoryGrid, int x, int y, File file) {
+    public Robot(/*int[][] memoryGrid, */Point coordonnees, File file) {
         this.registers = new ArrayList<>();
         this.registers.add(new Register(0,"T"));
         this.registers.add(new Register(0,"X"));
         this.registers.add(new Register(file,"F"));
-        this.memoryGrid = memoryGrid;
-        this.x = x;
-        this.y = y;
+        //this.memoryGrid = memoryGrid;
+        this.coordonnees = coordonnees;
         this.programCounter = 0;
     }
 
@@ -45,19 +43,19 @@ public class Robot implements Cloneable {
     }
 
     public int getX() {
-        return x;
+        return this.coordonnees.getX();
     }
 
     public void setX(int x) {
-        this.x = x;
+        this.coordonnees.x = x;
     }
 
     public int getY() {
-        return y;
+        return this.coordonnees.getY();
     }
 
     public void setY(int y) {
-        this.y = y;
+        this.coordonnees.y = y;
     }
 
 
@@ -108,8 +106,8 @@ public class Robot implements Cloneable {
 
     public void link(int linkNumber) {
         // Assuming linkNumber is the index of the link in the memoryGrid
-        int newX = x;
-        int newY = y;
+        int newX = coordonnees.getX();
+        int newY = coordonnees.getY();
         switch (linkNumber) {
             case 0:
                 newX--;
@@ -127,8 +125,8 @@ public class Robot implements Cloneable {
                 throw new IllegalArgumentException("Invalid link number");
         }
         if (newX >= 0 && newX < 5 && newY >= 0 && newY < 5) {
-            x = newX;
-            y = newY;
+            coordonnees.setX(newX);
+            coordonnees.setY(newY);
         } else {
             throw new IllegalArgumentException("Invalid link destination");
         }
@@ -334,7 +332,13 @@ public class Robot implements Cloneable {
                 && registers.equals(other.registers)
                 && programCounter == other.programCounter;
     }
+
+    char getRepresentation() {
+        return 'R';
+    }
 }
+
+
 
 
 
