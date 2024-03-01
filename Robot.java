@@ -40,10 +40,6 @@ public class Robot implements Cloneable {
         return file;
     }
 
-    public int getFileId(File file){
-        return file.getId();
-    }
-
     public void setFile(int file) {
         this.file = new File(file);
     }
