@@ -156,7 +156,7 @@ public class Robot implements Cloneable {
                 copy(instruction.getSourceRegister(), instruction.getDestRegister());
                 break;
 
-                //arthur
+                 //arthur
             case "JUMP":
                 if (instruction instanceof JumpInstruction){
                     jump(((JumpInstruction) instruction).getNumLines());
@@ -173,16 +173,16 @@ public class Robot implements Cloneable {
                     throw new IllegalArgumentException("Instruction FJUMP doit etre de type JumpInstruction");
                 }
                 break;
-                //fin arthur
             case "LINK":
                 link(instruction.getLinkNumber());
                 break;
             case "GRAB":
-                grab(instruction.getFile());
+                grab(getFile());
             case "DROP":
-                drop(instruction.getFile());
+                drop(getFile());
             case "TEST EOF":
-                test_eof(instruction.getFile());
+                test_eof(getFile());
+                    //fin arthur
             case "DIVI":
                 divi(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
                 
