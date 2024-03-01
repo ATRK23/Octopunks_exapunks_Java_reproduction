@@ -36,7 +36,11 @@ public class Robot implements Cloneable {
         this.memoryGrid = memoryGrid;
     }
 
-    public int getFile() {
+    public File getFile() {
+        return file;
+    }
+
+    public int getFileId(File file){
         return file.getId();
     }
 
@@ -135,7 +139,7 @@ public class Robot implements Cloneable {
     }
 
 
-    public void executeInstruction(Instruction instruction) {
+    public <T extends Instruction> void executeInstruction(T instruction) {
 
         /*les getters que j'ai fait ici dans le switch vont etre définis dans  la classe instructions de benoit */
         switch (instruction.getName()) {
@@ -151,16 +155,28 @@ public class Robot implements Cloneable {
             case "COPY":
                 copy(instruction.getSourceRegister(), instruction.getDestRegister());
                 break;
+
+                //arthur
             case "JUMP":
-                jump(instruction.getNumLines());
+                if (instruction instanceof JumpInstruction){
+                    jump(((JumpInstruction) instruction).getNumLines());
+                } else {
+                    //erreur, getNumLines appartient à JumpInstruction, une sous-classe de Instruction.
+                    throw new IllegalArgumentException("Instruction JUMP doit etre de type JumpInstruction");
+                }
                 break;
             case "FJUMP":
-                fjmp(instruction.getNumLines());
+                if (instruction instanceof JumpInstruction){
+                    jump(((JumpInstruction) instruction).getNumLines());
+                } else {
+                    //erreur, getNumLines appartient à JumpInstruction, une sous-classe de Instruction.
+                    throw new IllegalArgumentException("Instruction FJUMP doit etre de type JumpInstruction");
+                }
                 break;
+                //fin arthur
             case "LINK":
                 link(instruction.getLinkNumber());
                 break;
-
             case "GRAB":
                 grab(instruction.getFile());
             case "DROP":
@@ -192,9 +208,6 @@ public class Robot implements Cloneable {
      * @requires register doit être compris entre 0 et 2 inclus.
      * @throws IllegalArgumentException Si register n'est pas valide.
      */
-
-
-     
     public Register getRegister(String name) {
         for (Register register : registers) {
             if (register.getName().equals(name)) {
@@ -255,12 +268,12 @@ public class Robot implements Cloneable {
     /*each Exa can hold a file which can contain values numerical ones or Strings */
 
     private void grab(File file){
-
-    this.setRegisterValue("F",file.getId());
+        this.setRegisterValue("F",file.getId());
     }
+
     /*if an Exa  dropes his file it means that the F regoister will point to null*/ 
     private void drop(File file){
-    this.setRegisterValue("F",0);
+        this.setRegisterValue("F",0);
     }
 
     public void test_eof(File file) {
