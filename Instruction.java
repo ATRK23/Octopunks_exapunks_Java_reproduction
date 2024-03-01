@@ -72,6 +72,7 @@ public class Instruction {
                 return null;          
         }
     }
+    /*public File getFile() */
     public int getLinkNumber() {
         if (name.equals("LINK")) {
             if (arguments.size() != 1) {
