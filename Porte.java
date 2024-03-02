@@ -1,23 +1,23 @@
 public class Porte extends Entity{
 
     private String name;
-    private int label;
+    private int linkNumber;
     private boolean estOuverte;
     private Point coord;
     private Porte lien;
 
-    public Porte(String name, int label, Point coord, Porte lien1){ // lien = l'autre porte  
+    public Porte(String name, int linkNumber, Point coord, Porte lien1){ // lien = l'autre porte  
         this.name = name;
         this.coord = coord;
         lien = lien1;
-        this.label=label;
+        this.linkNumber=linkNumber;
         estOuverte = true; //ouverte par defaut
    }
 
-    public Porte(String name, int label, Point coord){
+    public Porte(String name, int linkNumber, Point coord){
         this.name = name;
         this.coord = coord;
-        this.label=label;
+        this.linkNumber=linkNumber;
         estOuverte = false; // fermée car pas encore de lien avec une autre porte
         lien = null;
 
@@ -35,8 +35,8 @@ public class Porte extends Entity{
         return lien;
     }
 
-    public int getLabel(){
-        return label;
+    public int getlinkNumber(){
+        return linkNumber;
     }
 
     public boolean getStatut(){

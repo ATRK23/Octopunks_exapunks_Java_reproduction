@@ -66,4 +66,63 @@ public class Piece {
     }
 
 
+    public HashSet<Entity> getEntities(){
+        HashSet<Entity> copy = new HashSet<>(entities);
+        return copy;
+    }
+
+    public HashSet<Porte> getSetPortesDansPiece(){
+        HashSet<Porte> res = new HashSet<>();
+        for(Entity e : entities){
+            if(e instanceof Porte){
+                res.add((Porte) e);
+            }
+        }
+        return res;
+    }
+
+    public Porte getPorteDansPiece(){
+        for(Entity e : entities){
+            if(e instanceof Porte){
+                return (Porte) e;
+            }
+        }
+        return null;
+    }
+
+
+    public boolean verifPiece(){
+        if(this.getType().equals(PieceType.DEPART)){ // verifier qu'il y a bien UNE seule porte UN robot dans la pièce de départ
+            int cpt1=0, cpt2=0;
+            for(Entity e : entities){
+                if(e instanceof Porte){
+                    cpt1++;
+                }
+                if(e instanceof Robot){
+                    cpt2++;
+                }
+            }
+            if(cpt1 != 1 || cpt2 !=1){
+                throw new InternalError("Il doit y avoir IMPERATIVEMENT UNE porte et UN robot dans la pièce de départ");
+            }
+        }
+
+        if(this.getType().equals(PieceType.ARRIVEE)){ // verifier qu'il y a bien UNE seule porte et ZERO robot dans la pièce d'arrivée
+            int cpt=0, cpt2=0;
+            for(Entity e : entities){
+                if(e instanceof Porte){
+                    cpt++;
+                }
+                if(e instanceof Robot){
+                    cpt2++;
+                }
+            }
+            if(cpt != 1 || cpt2 != 0){
+                throw new InternalError("Il doit y avoir IMPERATIVEMENT UNE porte et ZERO robot dans la pièce d'arrivée");
+            }
+        }
+
+        return true;
+    }
+
 }
