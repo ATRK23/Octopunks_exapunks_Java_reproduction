@@ -37,6 +37,26 @@ public class Porte extends Entity{
         return piece2;
     }
 
+    public Piece getPieceDestination(Piece currentPiece){
+        if (currentPiece.equals(piece1)){
+            return piece2;
+        } else if (currentPiece.equals(piece2)){
+            return piece1;
+        } else {
+            throw new IllegalArgumentException("La pièce ne corresspond pas aux pièeces desservies par la porte");
+        }
+    }
+
+    public Point getCoordDestination(Piece currentPiece){
+        if (currentPiece.equals(piece1)){
+            return coord2;
+        } else if (currentPiece.equals(piece2)){
+            return coord1;
+        } else {
+            throw new IllegalArgumentException("La pièce ne corresspond pas aux pièeces desservies par la porte");
+        }
+    }
+
     public Point getCoord1(){
         return coord1;
     }

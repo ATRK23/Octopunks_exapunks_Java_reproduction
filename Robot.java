@@ -40,10 +40,19 @@ public class Robot extends Entity implements Cloneable {
 
     public boolean setCurrentPiece(Piece piece){
         if(currentPiece.equals(piece)) return true;
-        if(piece.ajouterEntity(this, coordonnees)){
+        /*if(piece.ajouterEntity(this, coordonnees)){
             currentPiece.retirerEntity(this);
             currentPiece=piece;
             return true;
+        }*/
+        Point destCoord = piece.chercherDeLaPlace();
+        if(destCoord != null){
+            if(currentPiece.retirerEntity(this)){
+                if(piece.ajouterEntity(this, destCoord)){
+                    currentPiece=piece;
+                return true;
+                }
+            }
         }
         return false;
     }
@@ -64,9 +73,9 @@ public class Robot extends Entity implements Cloneable {
         this.coordonnees.y = y;
     }
 
-    public boolean setCoord(Point coord){
+    /*public boolean setCoord(Point coord){
         return currentPiece.deplacerEntity(this, coord);
-    }
+    }*/
 
     public void addi(Register registerA, Register registerB, Register destRegister) {
         int valueA = getRegisterValue(registerA);
@@ -112,7 +121,7 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
-    public void link(int linkNumber) {
+    /*public void link_OLD(int linkNumber) {
         // Assuming linkNumber is the index of the link in the memoryGrid
         int newX = coordonnees.getX();
         int newY = coordonnees.getY();
@@ -138,6 +147,32 @@ public class Robot extends Entity implements Cloneable {
         } else {
             throw new IllegalArgumentException("Invalid link destination");
         }
+    }*/
+
+    public void link(int linkNumber){
+        Piece currentPiece = getCurrentPiece();
+
+        for (Entity e : currentPiece.getEntities()){
+            if(e instanceof Porte) {
+                Porte porte = (Porte) e;
+
+                if(porte.getlinkNumber() == linkNumber){
+
+                    Piece destination = porte.getPieceDestination(currentPiece);
+                    if(destination!=null){
+                        if(!(setCurrentPiece(destination))){
+                            throw new IllegalStateException("Impossible de deplacer le robot dans la piece pointée par la porte (pas de place ?)");
+                        } else {
+                            return;
+                        }
+
+                    } else {
+                        throw new IllegalStateException("la pièece existe pas");
+                    }
+                }
+            }
+        }
+        throw new IllegalArgumentException("Aucune porte avec le numéro spécifié");
     }
 
 

@@ -79,7 +79,7 @@ public class Level {
                 }
             }
             currentPiece.afficherPiece();
-            System.out.println(currentPiece.getName());
+            System.out.println(currentPiece.getName()+"   LINK -1");
         }
     }
 

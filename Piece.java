@@ -54,6 +54,7 @@ public class Piece {
             throw new IllegalArgumentException("Il y a deja une entité à ces coordonnées");
         } else {
             grid[coord.getX()][coord.getY()] = e;
+            e.setCoord(coord);
             return entities.add(e);
         }
     }
@@ -64,6 +65,12 @@ public class Piece {
             return entities.remove(e);
         }
         return false;
+    }
+
+    public void retirerEntityCoord(Point coord){
+        int x = coord.getX(), y=coord.getY();
+        grid[x][y]=null;
+        return;
     }
 
     public boolean deplacerEntity(Entity e, Point coord){
@@ -151,6 +158,17 @@ public class Piece {
                 Porte porte = (Porte) e;
                 if((porte.getPiece1().equals(this) && porte.getPiece2().equals(piece)) || (porte.getPiece1().equals(piece) && porte.getPiece2().equals(this))) {
                     return porte;
+                }
+            }
+        }
+        return null;
+    }
+
+    public Point chercherDeLaPlace(){ //parcours toute la pièce jusqu'a trouver une place, renvoie null s'il n'y a plus de place
+        for(int i = 0; i<taille;i++){
+            for(int j=0;i<taille;j++){
+                if(grid[i][j] == null){
+                    return new Point(i, j);
                 }
             }
         }

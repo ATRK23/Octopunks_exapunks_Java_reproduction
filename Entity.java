@@ -18,4 +18,8 @@ public abstract class Entity {
     public int getY(){
         return getCoord().getY();
     }
+
+    public void setCoord(Point coord){
+        this.coord = coord;
+    }
 }
