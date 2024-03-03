@@ -1,6 +1,5 @@
 import java.util.ArrayList;
 //import java.util.HashSet;
-import java.util.HashSet;
 
 public class Level {
     private int id;
@@ -58,30 +57,33 @@ public class Level {
     }
 
     public void afficherLevel(){
-        ArrayList<Piece> copy = new ArrayList<>(pieces);
-        //Piece previousPiece = new Piece("temp", 999, PieceType.NONE);
-        for(Piece p : copy){
+        if (pieces.isEmpty()) {
+            System.out.println("Le niveau est vide.");
+            return;
+        }
+
+        for(int i=0; i<pieces.size();i++){
+            Piece currentPiece=pieces.get(i);
             System.out.println();
             System.out.println();
             System.out.println();
 
-            if(!(p.getType().equals(PieceType.DEPART))){
-                int link;
-                if(p.getType().equals(PieceType.NONE)){
-                    link=p.getListPortesDansPiece().get(1).getlinkNumber();
-
-                    
+            if(i>0){ //on entre s'il il y a une piece précedent a celle ci
+                Piece previousPiece = pieces.get(i-1);
+                Porte porte = currentPiece.getPorteVersPiece(previousPiece);
+                if(porte != null) {
+                    System.out.println("LINK "+porte.getlinkNumber());
+                    //System.out.println();
+                } else {
+                    throw new InternalError("Pas de link correspondant");
                 }
-                link=p.getPorteDansPiece().getlinkNumber();
-                System.out.print("LINK "+link);
-                System.out.println();
             }
-
-            p.afficherPiece();
-            System.out.print(p.getName());
-            //previousPiece = p;
+            currentPiece.afficherPiece();
+            System.out.println(currentPiece.getName());
         }
     }
+
+
 
 
 }

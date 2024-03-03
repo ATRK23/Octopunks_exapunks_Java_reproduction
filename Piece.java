@@ -145,4 +145,16 @@ public class Piece {
         return true;
     }
 
+    public Porte getPorteVersPiece(Piece piece){
+        for(Entity e : entities){
+            if(e instanceof Porte){
+                Porte porte = (Porte) e;
+                if((porte.getPiece1().equals(this) && porte.getPiece2().equals(piece)) || (porte.getPiece1().equals(piece) && porte.getPiece2().equals(this))) {
+                    return porte;
+                }
+            }
+        }
+        return null;
+    }
+
 }

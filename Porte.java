@@ -19,8 +19,9 @@ public class Porte extends Entity{
         this.linkNumber=linkNumber;
         estOuverte = true; //ouverte par defaut
 
-        piece1.ajouterEntity(this, coord1); //on ajoute directement les 2 sorties de porte à leurs piece respectives
         piece2.ajouterEntity(this, coord2);
+        piece1.ajouterEntity(this, coord1); //on ajoute directement les 2 sorties de porte à leurs piece respectives
+        
    }
 
 
