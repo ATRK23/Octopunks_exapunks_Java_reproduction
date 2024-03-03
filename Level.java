@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 //import java.util.HashSet;
+import java.util.HashSet;
 
 public class Level {
     private int id;
@@ -35,7 +36,7 @@ public class Level {
         return copy;
     }
 
-    public void afficherLevel(){
+    public void afficherLevelold(){
         ArrayList<Piece> copy = new ArrayList<>(pieces);
         for(int i=0;i<pieces.size();i++){ // Mise en page
             System.out.println();
@@ -45,13 +46,7 @@ public class Level {
             Piece p = copy.get(i);
             if(!(p.getType().equals(PieceType.DEPART))){
                 Piece p2 = copy.get(i-1);
-                if(p2.getType().equals(PieceType.NONE)){
-                    int cpt=0;
-                    while (cpt == 0) {
-                        p2.retirerEntity(p2.getPorteDansPiece());
-                        cpt++; 
-                    }
-                }
+                
                 Porte porteP2 = p2.getPorteDansPiece();
                 int link = porteP2.getlinkNumber();
                 System.out.print("LINK "+link);
@@ -61,4 +56,32 @@ public class Level {
             System.out.print(p.getName());
         }
     }
+
+    public void afficherLevel(){
+        ArrayList<Piece> copy = new ArrayList<>(pieces);
+        //Piece previousPiece = new Piece("temp", 999, PieceType.NONE);
+        for(Piece p : copy){
+            System.out.println();
+            System.out.println();
+            System.out.println();
+
+            if(!(p.getType().equals(PieceType.DEPART))){
+                int link;
+                if(p.getType().equals(PieceType.NONE)){
+                    link=p.getListPortesDansPiece().get(1).getlinkNumber();
+
+                    
+                }
+                link=p.getPorteDansPiece().getlinkNumber();
+                System.out.print("LINK "+link);
+                System.out.println();
+            }
+
+            p.afficherPiece();
+            System.out.print(p.getName());
+            //previousPiece = p;
+        }
+    }
+
+
 }

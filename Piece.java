@@ -1,4 +1,5 @@
 //import java.util.ArrayList;
+import java.util.ArrayList;
 import java.util.HashSet;
 
 public class Piece {
@@ -65,14 +66,33 @@ public class Piece {
         return false;
     }
 
+    public boolean deplacerEntity(Entity e, Point coord){
+        if(!(entities.contains(e))){
+            throw new InternalError("Impossible de deplacer une entité qui n'existe pas dans la pièce");
+        } else {
+            Point oldCoord = e.getCoord();
+            int newX=coord.getX(), newY=coord.getY();
+            if (grid[coord.getX()][coord.getY()] != null) {
+                throw new IllegalArgumentException("Il y a deja une entité à ces coordonnées");
+            } else {
+                grid[coord.getX()][coord.getY()] = e;
+                //return entities.add(e);
+                e.getCoord().setX(newX); //ca marche car getCoord renvoie une instance de Point et non pas une valeur
+                e.getCoord().setY(newY);
+                grid[oldCoord.getX()][oldCoord.getY()] = null;
+                return true;
+            }
+        }
+    }
+
 
     public HashSet<Entity> getEntities(){
         HashSet<Entity> copy = new HashSet<>(entities);
         return copy;
     }
 
-    public HashSet<Porte> getSetPortesDansPiece(){
-        HashSet<Porte> res = new HashSet<>();
+    public ArrayList<Porte> getListPortesDansPiece(){
+        ArrayList<Porte> res = new ArrayList<>();
         for(Entity e : entities){
             if(e instanceof Porte){
                 res.add((Porte) e);

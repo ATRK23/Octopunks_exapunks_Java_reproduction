@@ -5,13 +5,32 @@ public class File extends Entity implements Cloneable {
     private int id;
     private List<Object> values;
     private int currentIndex;
+    private Piece piece;
+    private Point coord;
 
     public File(int id) {
         this.id = id;
         this.values = new ArrayList<>();
     }
 
+    public File(int id, Piece piece, Point coord){
+        this.id = id;
+        this.values = new ArrayList<>();
+        this.piece=piece;
+        this.coord=coord;
+        piece.ajouterEntity(this, coord);
+    }
+
     
+    public Piece getPiece(){
+        return piece;
+    }
+
+    @Override
+    public Point getCoord(){
+        return coord;
+    }
+
     public void addValue(int index, Object value) {
         if (index < 0 || index > currentIndex) {
             throw new IllegalArgumentException("Invalid index");

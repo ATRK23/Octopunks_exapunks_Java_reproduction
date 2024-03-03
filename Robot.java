@@ -11,27 +11,41 @@ public class Robot extends Entity implements Cloneable {
     private int[][] memoryGrid;
     private File file ;
     private Point coordonnees;
+    private Piece currentPiece;
     private int programCounter ;
     
-    public Robot(/*int[][] memoryGrid, */Point coordonnees, File file) {
+    public Robot(/*int[][] memoryGrid, */Piece currentPiece, Point coordonnees, File file) {
         this.registers = new ArrayList<>();
         this.registers.add(new Register(0,"T"));
         this.registers.add(new Register(0,"X"));
         this.registers.add(new Register(file,"F"));
         //this.memoryGrid = memoryGrid;
+        this.currentPiece=currentPiece;
         this.coordonnees = coordonnees;
+        currentPiece.ajouterEntity(this, coordonnees);
         this.programCounter = 0;
     }
 
-
-
-
-    public int[][] getMemoryGrid() {
+    /*public int[][] getMemoryGrid() {
         return memoryGrid;
     }
 
     public void setMemoryGrid(int[][] memoryGrid) {
         this.memoryGrid = memoryGrid;
+    }*/
+
+    public Piece getCurrentPiece(){
+        return currentPiece;
+    }
+
+    public boolean setCurrentPiece(Piece piece){
+        if(currentPiece.equals(piece)) return true;
+        if(piece.ajouterEntity(this, coordonnees)){
+            currentPiece.retirerEntity(this);
+            currentPiece=piece;
+            return true;
+        }
+        return false;
     }
 
     public File getFile() {
@@ -42,23 +56,17 @@ public class Robot extends Entity implements Cloneable {
         this.file = new File(file);
     }
 
-    public int getX() {
-        return this.coordonnees.getX();
-    }
-
     public void setX(int x) {
         this.coordonnees.x = x;
-    }
-
-    public int getY() {
-        return this.coordonnees.getY();
     }
 
     public void setY(int y) {
         this.coordonnees.y = y;
     }
 
-
+    public boolean setCoord(Point coord){
+        return currentPiece.deplacerEntity(this, coord);
+    }
 
     public void addi(Register registerA, Register registerB, Register destRegister) {
         int valueA = getRegisterValue(registerA);

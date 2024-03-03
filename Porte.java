@@ -3,36 +3,45 @@ public class Porte extends Entity{
     private String name;
     private int linkNumber;
     private boolean estOuverte;
-    private Point coord;
-    private Porte lien;
+    private Point coord1, coord2;
+    private Piece piece1, piece2;
 
-    public Porte(String name, int linkNumber, Point coord, Porte lien1){ // lien = l'autre porte  
+    public Porte(String name, int linkNumber, Piece piece1, Point coord1, Piece piece2, Point coord2){
+        if(piece1.equals(piece2)){
+            throw new IllegalArgumentException("Les deux sorties de porte ne peuvent pas être dans la même pièce");
+        }
+        
         this.name = name;
-        this.coord = coord;
-        lien = lien1;
+        this.piece1=piece1;
+        this.coord1= coord1;
+        this.piece2=piece2;
+        this.coord2=coord2;
         this.linkNumber=linkNumber;
         estOuverte = true; //ouverte par defaut
+
+        piece1.ajouterEntity(this, coord1); //on ajoute directement les 2 sorties de porte à leurs piece respectives
+        piece2.ajouterEntity(this, coord2);
    }
 
-    public Porte(String name, int linkNumber, Point coord){
-        this.name = name;
-        this.coord = coord;
-        this.linkNumber=linkNumber;
-        estOuverte = false; // fermée car pas encore de lien avec une autre porte
-        lien = null;
-
-    }
 
     public String getName(){
         return name;
     }
 
-    public Point getCoord(){
-        return coord;
+    public Piece getPiece1(){
+        return piece1;
     }
 
-    public Porte getLien(){
-        return lien;
+    public Piece getPiece2(){
+        return piece2;
+    }
+
+    public Point getCoord1(){
+        return coord1;
+    }
+
+    public Point getCoord2(){
+        return coord2;
     }
 
     public int getlinkNumber(){
@@ -45,23 +54,6 @@ public class Porte extends Entity{
 
     public void changeStatus(){
         estOuverte = !estOuverte;
-    }
-
-    public boolean setLien(Porte p){
-        if(!(p instanceof Porte)){
-            throw new IllegalArgumentException("Argument n'est pas une Porte");
-        }
-        if(p.getLien() != null){
-            throw new IllegalArgumentException("La porte spécifiée à déja un autre lien");
-        }
-        this.lien = p;
-        p.lien = this;
-        return true;
-    }
-
-    public void removeLien(Porte p){
-        if(this.lien != null) p.lien = null;
-        this.lien = null;
     }
 
     char getRepresentation() { //affichage terminal
