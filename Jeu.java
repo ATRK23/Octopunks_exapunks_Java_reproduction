@@ -38,5 +38,13 @@ public class Jeu {
         a.link(20);
         lvl1.afficherLevel();
 
+        System.out.println("LINK -1 ====================");
+        a.link(-1);
+        lvl1.afficherLevel();
+
+        System.out.println("LINK -1 bis ====================");
+        a.link(-1);
+        lvl1.afficherLevel();
+
     }
 }

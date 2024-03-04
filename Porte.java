@@ -1,7 +1,7 @@
 public class Porte extends Entity{
 
     private String name;
-    private int linkNumber;
+    private int linkNumber, oldLinkNumber;
     private boolean estOuverte;
     private Point coord1, coord2;
     private Piece piece1, piece2;
@@ -17,6 +17,7 @@ public class Porte extends Entity{
         this.piece2=piece2;
         this.coord2=coord2;
         this.linkNumber=linkNumber;
+        this.oldLinkNumber = -1;
         estOuverte = true; //ouverte par defaut
 
         piece2.ajouterEntity(this, coord2);
@@ -69,6 +70,10 @@ public class Porte extends Entity{
         return linkNumber;
     }
 
+    public int getOldLinkNumber(){
+        return oldLinkNumber;
+    }
+
     public boolean getStatut(){
         return estOuverte;
     }
@@ -79,5 +84,13 @@ public class Porte extends Entity{
 
     char getRepresentation() { //affichage terminal
         return 'P';
+    }
+
+    public void setLinkNumber(int a){
+        this.linkNumber=a;
+    }
+
+    public void setOldLinkNumber(int a){
+        this.oldLinkNumber = a;
     }
 }

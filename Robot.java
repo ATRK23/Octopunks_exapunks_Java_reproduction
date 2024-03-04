@@ -163,6 +163,9 @@ public class Robot extends Entity implements Cloneable {
                         if(!(setCurrentPiece(destination))){
                             throw new IllegalStateException("Impossible de deplacer le robot dans la piece pointée par la porte (pas de place ?)");
                         } else {
+                            int temp = porte.getlinkNumber();
+                            porte.setLinkNumber(porte.getOldLinkNumber());
+                            porte.setOldLinkNumber(temp);
                             return;
                         }
 
