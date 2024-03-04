@@ -121,7 +121,7 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
-    /*public void link_OLD(int linkNumber) {
+    /*public void link(int linkNumber) {
         // Assuming linkNumber is the index of the link in the memoryGrid
         int newX = coordonnees.getX();
         int newY = coordonnees.getY();

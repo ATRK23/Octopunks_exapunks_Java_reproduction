@@ -13,7 +13,6 @@ public class Level {
         return id;
     }
 
-
     public boolean addPiece(Piece p){
         for(Piece pi : pieces){
             if(p.equals(pi)){

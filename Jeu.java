@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Jeu {
@@ -97,6 +98,17 @@ public class Jeu {
     public static void jouer(Level niveau){
         niveau.afficherLevel();
     }
+
+
+
+    //demander la liste d'instruction + la parser
+    public ArrayList<Instruction> demanderInstructions(){
+        System.out.println("Tapez les commandes a executer (Une par ligne, appuyez sur entrée entre chaque instruction) \t taper END (en maj) quand vous avez terminé");
+        //pas terminé
+        
+    }
+
+
 
     public static void clearConsole() { // nettoyer la console pour que ce soit propre et que ca donne un semblant d'animation
         System.out.print("\033[H\033[2J");
