@@ -1,15 +1,18 @@
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class Register {
 
     private Object value;
     private String name ;
+    private static ArrayList<Register> instances = new ArrayList<>(); //pour pouvoir rechercher les registre deja créés dans d'autres classes
 
 
 
     public Register(Object value,String name) {
         this.value = value;
         this.name = name ;
+        instances.add(this);
     }
 
 
@@ -28,6 +31,20 @@ public class Register {
 
     public void setValue(Object value) {
         this.value = value;
+    }
+
+    public static ArrayList<Register> getAllRegistersInstances(){
+        return instances;
+    }
+
+    public static Register findRegisterByName(String name){
+        for(Register instance : instances){
+            if(instance.name.equals(name)){
+                return instance;
+            }
+        }
+        System.err.println("Le registre "+name+" n'existe pas");
+        return null;
     }
 
     @Override
