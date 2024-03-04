@@ -1,9 +1,11 @@
-public class Jeu {
-    //Point spawn;
-    public static void main(String[] args){
-        System.out.print("Salut ca joue");
-        System.out.println();
+import java.util.Scanner;
 
+public class Jeu {
+
+    boolean victoire;
+    public static void main(String[] args){
+
+        //Niveau 1============================================
         Level lvl1 = new Level(1);
 
         Piece piece1 = new Piece("Piece1", 5, PieceType.DEPART);
@@ -14,7 +16,9 @@ public class Jeu {
         File fichier1 = new File(1);
 
         Robot a = new Robot(piece1, new Point(2, 2), null);
-        
+
+        a.getRegister("X").setValue(2); //ne jamais faire ca !! c'est juste pour tester l'affichage
+
         //Constructeur porte : (Nom, link, piece 1, coordonnées piece 1, piece 2, coordonnées piece 2)
         new Porte("P1", 10, piece1, new Point(1, 1), piece2, new Point(2, 2));
         new Porte("P2", 20, piece2, new Point(3, 3), piece3, new Point(3, 4));
@@ -22,29 +26,80 @@ public class Jeu {
 
         piece2.ajouterEntity(fichier1, new Point(1, 3));
         
-        lvl1.addPiece(piece1); //tres important que les pieces soit dans l'ordre
+        lvl1.addPiece(piece1); //tres important que les addPiece soit dans l'ordre
         lvl1.addPiece(piece2);
         lvl1.addPiece(piece3);
         lvl1.addPiece(piece4);
+        //Fin niveau 1=========================================
 
-        lvl1.afficherLevel();
 
-  
-        System.out.println("LINK 10 ====================");
-        a.link(10);
-        lvl1.afficherLevel();
+        //Niveau 2 ===========================================
+        Level lvl2 = new Level(2);
+        Piece p1 = new Piece("Piece 1", 5, PieceType.DEPART);
+        Piece p2 = new Piece("Piece 2", 5, PieceType.ARRIVEE);
+        new Porte("p1", 150, p1, new Point(2, 4), p2, new Point(0, 4));
+        Robot b = new Robot(p1, new Point(0, 0), null);
+        lvl2.addPiece(p1);
+        lvl2.addPiece(p2);
+        //FIN niveau 2 ======================================
 
-        System.out.println("LINK 20 ====================");
-        a.link(20);
-        lvl1.afficherLevel();
 
-        System.out.println("LINK -1 ====================");
-        a.link(-1);
-        lvl1.afficherLevel();
 
-        System.out.println("LINK -1 bis ====================");
-        a.link(-1);
-        lvl1.afficherLevel();
 
+
+        //demander un niveau a l'user ==============
+
+        System.out.println();
+        Scanner scanner = new Scanner(System.in);
+        int niveauChoisi=-1;
+        while(true){
+            System.out.print("Choisir un niveau : 1 ou 2");
+            System.out.println();
+            if(scanner.hasNextInt()){
+                niveauChoisi=scanner.nextInt();
+                if(niveauChoisi >= 1 && niveauChoisi <= 2){     //a changer en fonction du nombre de niveau
+                    break; //niveau choisi valide
+                } else {
+                    System.out.println("Le niveau choisi doit être entre 1 et 2");
+                }
+            } else {
+                System.out.println("Veuillez entrer un nombre valide");
+                scanner.next();
+            }
+            scanner.nextLine();
+        }
+        scanner.close(); //important
+
+        //==========================================
+
+        //mise en page
+        clearConsole();
+        System.out.println();
+        System.out.println("___________________________________________________________");
+        System.out.println("C'est parti pour le niveau "+niveauChoisi+" !!");
+
+
+        switch(niveauChoisi){ // lancer le niveau choisi ==============================
+            case 1:
+                jouer(lvl1);
+                break;
+            case 2:
+                jouer(lvl2); 
+                break;
+            default:
+                throw new IllegalArgumentException("Niveau inexistant ou invalide");
+        }
+        //================================= /!\ ajouter autant de case que de niveau !!!
+
+    }
+
+    //methode pour lancer le niveau | boucle jusqu'a une sortie , pas fini
+    public static void jouer(Level niveau){
+        niveau.afficherLevel();
+    }
+
+    public static void clearConsole() { // nettoyer la console pour que ce soit propre et que ca donne un semblant d'animation
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 }

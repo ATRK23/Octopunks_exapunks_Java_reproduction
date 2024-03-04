@@ -22,7 +22,7 @@ public class AssembleurParser {
             String[] arguments = Arrays.copyOfRange(parts, 1, parts.length); // Le reste sont les arguments
             ArrayList<Register> liste_arg = new ArrayList<>();
             for (String arg : arguments){
-                liste_arg.add(new Register(arg));
+                liste_arg.add(new Register(null,arg));
             }            
             Instruction instruction = new Instruction(name, liste_arg);
             instructions.add(instruction);

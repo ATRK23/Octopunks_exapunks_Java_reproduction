@@ -257,6 +257,10 @@ public class Robot extends Entity implements Cloneable {
         throw new IllegalArgumentException("Invalid register name: " );
     }
 
+    public List<Register> getRegisters(){
+        return registers;
+    }
+
     public void divi(Register registerA, Register registerB, Register destRegister) {
         int valueA = getRegisterValue(registerA);
         int valueB = getRegisterValue(registerB);

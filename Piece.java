@@ -67,12 +67,14 @@ public class Piece {
         return false;
     }
 
-    public void retirerEntityCoord(Point coord){
+    //méthode secondaire, ne pas utiliser seule (car il faut aussi veiller a bien modifier les coordonnées de l'entité supprimée)
+    public void retirerEntityCoord(Point coord){ // retirer l'entité aux coordonnées spécifiées
         int x = coord.getX(), y=coord.getY();
         grid[x][y]=null;
         return;
     }
 
+    //deplacer une entité dans la même piece
     public boolean deplacerEntity(Entity e, Point coord){
         if(!(entities.contains(e))){
             throw new InternalError("Impossible de deplacer une entité qui n'existe pas dans la pièce");
@@ -108,6 +110,7 @@ public class Piece {
         return res;
     }
 
+    //retourne la première porte dans la pièce (logiquement la porte qui la relie a la piece précedente si le Level à bien été crée dans l'ordre)
     public Porte getPorteDansPiece(){
         for(Entity e : entities){
             if(e instanceof Porte){
@@ -118,6 +121,7 @@ public class Piece {
     }
 
 
+    //Validation de la pièce, pas terminé
     public boolean verifPiece(){
         if(this.getType().equals(PieceType.DEPART)){ // verifier qu'il y a bien UNE seule porte UN robot dans la pièce de départ
             int cpt1=0, cpt2=0;
@@ -152,6 +156,7 @@ public class Piece {
         return true;
     }
 
+    //Renvoie la porte à prendre si on veut aller dans la pièce spécifié (seulement si c'est une piece adjacente)
     public Porte getPorteVersPiece(Piece piece){
         for(Entity e : entities){
             if(e instanceof Porte){

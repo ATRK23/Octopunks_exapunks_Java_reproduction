@@ -1,15 +1,12 @@
 import java.util.ArrayList;
-//import java.util.HashSet;
 
 public class Level {
     private int id;
-    //private int nbPiece;
-    private ArrayList<Piece> pieces;  
+    private ArrayList<Piece> pieces; 
     
     public Level(int id){
         this.id = id;
         this.pieces = new ArrayList<>();
-        //this.nbPiece= ;
     }
 
     public int getId(){
@@ -35,34 +32,13 @@ public class Level {
         return copy;
     }
 
-    public void afficherLevelold(){
-        ArrayList<Piece> copy = new ArrayList<>(pieces);
-        for(int i=0;i<pieces.size();i++){ // Mise en page
-            System.out.println();
-            System.out.println();
-            System.out.println();
-
-            Piece p = copy.get(i);
-            if(!(p.getType().equals(PieceType.DEPART))){
-                Piece p2 = copy.get(i-1);
-                
-                Porte porteP2 = p2.getPorteDansPiece();
-                int link = porteP2.getlinkNumber();
-                System.out.print("LINK "+link);
-                System.out.println();
-            }
-            p.afficherPiece();
-            System.out.print(p.getName());
-        }
-    }
-
     public void afficherLevel(){
         if (pieces.isEmpty()) {
             System.out.println("Le niveau est vide.");
             return;
         }
 
-        for(int i=0; i<pieces.size();i++){
+        for(int i=0; i<pieces.size();i++){ //afficher les pieces et les link
             Piece currentPiece=pieces.get(i);
             System.out.println();
             System.out.println();
@@ -81,6 +57,25 @@ public class Level {
             currentPiece.afficherPiece();
             System.out.println(currentPiece.getName()+"   LINK -1");
         }
+
+        //afficher les registres
+        System.out.println();
+        System.out.println();
+        System.out.println("__________Registres__________ :"); //mise en page
+        System.out.println();
+
+        for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
+            for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
+                if(e instanceof Robot){ // Si c'est un robot,
+                    Robot r = (Robot) e; // on cast
+                    for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
+                        System.out.print(re.getName()+"="+re.getValue()+" ; "); //on affiche son nom = sa valeur
+                    }
+                }
+            }
+        }
+        System.out.println(" ");
+
     }
 
 
