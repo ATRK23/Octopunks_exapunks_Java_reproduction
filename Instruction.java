@@ -1,26 +1,26 @@
 import java.util.ArrayList;
 public class Instruction {
     private String name;
-    private ArrayList<Register> arguments;
+    private ArrayList<String> arguments;
 
     public Instruction(String name) {
         this.name = name;
         this.arguments = new ArrayList<>();
     }
 
-    public Instruction(String name, ArrayList<Register> arguments) {
+    public Instruction(String name, ArrayList<String> arguments) {
         this.name = name;
-        this.arguments = arguments;
+        this.arguments = new ArrayList<>(arguments);
     }
 
     public String getName() {
         return name;
     }
     
-    public ArrayList<Register> getArguments() {
+    public ArrayList<String> getArguments() {
         return arguments;
     }
-    public Register getArgument(int i) {
+    public String getArgument(int i) {
         return this.arguments.get(i);
     }
     public Register getRegisterA() {
@@ -30,8 +30,9 @@ public class Instruction {
             case "MULI":
             case "DIVI":
             case "MODI":
-            case "COPY":    
-                return this.getArgument(0);            
+            case "COPY":  
+                Register r = Register.findRegisterByName(arguments.get(0));
+                return r;     
             default:
                 return null;
         }
@@ -44,7 +45,8 @@ public class Instruction {
             case "DIVI":
             case "MODI":
             case "COPY":
-                return getArgument(1);
+            Register r = Register.findRegisterByName(arguments.get(1));
+            return r;     
             default:
                 return null;
         }
@@ -53,7 +55,8 @@ public class Instruction {
     public Register getSourceRegister() {
         switch(this.name) {
             case "COPY":
-                return this.arguments.get(0); 
+                Register r = Register.findRegisterByName(arguments.get(0));
+                return r;     
             default:                
                 return null;
         }
@@ -65,9 +68,11 @@ public class Instruction {
             case "MULI":
             case "DIVI":
             case "MODI":
-                return getArgument(2); 
+                Register r = Register.findRegisterByName(arguments.get(2));
+                return r;     
             case "COPY":
-                return getArgument(1); 
+                Register r2 = Register.findRegisterByName(arguments.get(1));
+                return r2;     
             default:      
                 return null;          
         }
@@ -75,24 +80,23 @@ public class Instruction {
     public int getLinkNumber() {
         if (name.equals("LINK")) {
             if (arguments.size() != 1) {
-                throw new IllegalArgumentException("LINK doit avoir un argument");
+                throw new IllegalArgumentException("LINK doit avoir un seul argument");
             }
-            Register arg = arguments.get(0);
-            Object value = arg.getValue();
-            if (value instanceof Integer) {
-                return (int) value;
-            } else {
-                throw new IllegalArgumentException("l'argument doit être un Int");
+            String arg = arguments.get(1);
+            try {
+                int value = Integer.parseInt(arg);
+                return value;
+            } catch (NumberFormatException e) {
+                System.err.println("l'argument n'est pas un entier");
             }
-        } else {
-            throw new IllegalStateException("getLinkNumber() peut être utilisé seulement pour la commande LINK");
         }
+        throw new IllegalStateException("getLinkNumber() peut être utilisé seulement pour la commande LINK");
     }
 
     /*permet d'afficher l'instruction*/
     public String toString() {
         String result = name + " ";
-        for (Register arg : arguments) {
+        for (String arg : arguments) {
             result+= arg.toString() + " ";
         }
         return result;

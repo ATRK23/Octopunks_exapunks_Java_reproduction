@@ -1,4 +1,3 @@
-//import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Objects;
@@ -121,7 +120,7 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
-    /*public void link_OLD(int linkNumber) {
+    /*public void link(int linkNumber) {
         // Assuming linkNumber is the index of the link in the memoryGrid
         int newX = coordonnees.getX();
         int newY = coordonnees.getY();
@@ -182,6 +181,7 @@ public class Robot extends Entity implements Cloneable {
     public <T extends Instruction> void executeInstruction(T instruction) {
 
         /*les getters que j'ai fait ici dans le switch vont etre définis dans  la classe instructions de benoit */
+        
         switch (instruction.getName()) {
             case "ADDI":
                 addi(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
