@@ -44,32 +44,10 @@ public class Jeu {
         lvl2.addPiece(p2);
         //FIN niveau 2 ======================================
 
-
-
-
-
         //demander un niveau a l'user ==============
 
-        System.out.println();
-        Scanner scanner = new Scanner(System.in);
-        int niveauChoisi=-1;
-        while(true){
-            System.out.print("Choisir un niveau : 1 ou 2");
-            System.out.println();
-            if(scanner.hasNextInt()){
-                niveauChoisi=scanner.nextInt();
-                if(niveauChoisi >= 1 && niveauChoisi <= 2){     //a changer en fonction du nombre de niveau
-                    break; //niveau choisi valide
-                } else {
-                    System.out.println("Le niveau choisi doit être entre 1 et 2");
-                }
-            } else {
-                System.out.println("Veuillez entrer un nombre valide");
-                scanner.next();
-            }
-            scanner.nextLine();
-        }
-        scanner.close(); //important
+        
+        int niveauChoisi = demanderNiveau();
 
         //==========================================
 
@@ -78,7 +56,6 @@ public class Jeu {
         System.out.println();
         System.out.println("___________________________________________________________");
         System.out.println("C'est parti pour le niveau "+niveauChoisi+" !!");
-
 
         switch(niveauChoisi){ // lancer le niveau choisi ==============================
             case 1:
@@ -93,22 +70,78 @@ public class Jeu {
         //================================= /!\ ajouter autant de case que de niveau !!!
 
     }
+    //fin main ========================================================================================================================
+
+
 
     //methode pour lancer le niveau | boucle jusqu'a une sortie , pas fini
     public static void jouer(Level niveau){
         niveau.afficherLevel();
+        ArrayList<Instruction> instructions = demanderInstructions();
+        for(Instruction i : instructions){
+            System.out.print(i.getName()+" ");
+            for(String s : i.getArguments()){
+                System.out.print(s+" ");
+            }
+            System.out.println();
+        }
+
     }
 
 
 
-    //demander la liste d'instruction + la parser
-    public ArrayList<Instruction> demanderInstructions(){
-        System.out.println("Tapez les commandes a executer (Une par ligne, appuyez sur entrée entre chaque instruction) \t taper END (en maj) quand vous avez terminé");
-        //pas terminé
-        
+
+    //demander un niveau a lancer a l'user
+    public static int demanderNiveau() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println();
+        int niveauChoisi = -1;
+        System.out.println("Scanner créé.");
+        while (true) {
+            System.out.print("Choisir un niveau : 1 ou 2");
+            System.out.println();
+            if (scanner.hasNextInt()) {
+                niveauChoisi = scanner.nextInt();
+                if (niveauChoisi >= 1 && niveauChoisi <= 2) {  
+                    //scanner.close();   //a changer en fonction du nombre de niveau
+                    return niveauChoisi;
+                } else {
+                    System.out.println("Le niveau choisi doit être entre 1 et 2");
+                }
+            } else {
+                System.out.println("Veuillez entrer un nombre valide");
+                scanner.next();
+            }
+            scanner.nextLine(); 
+        }
+    } 
+    /*je ne ferme pas ce scanner car je ne peux pas réouvrir l'entrée standard System.in après,
+         ce dont j'ai besoin de faire pour les instructions à parser. 
+            (d'après ce que j'ai compris)
+                Pas de mémory leak car les deux fonction ci-dessus et ci-dessous s'executent direcement l'une après l'autre (la deuxieme ferme le scanner)*/
+
+
+    public static ArrayList<Instruction> demanderInstructions() {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Instruction> instructions = new ArrayList<>();
+
+        System.out.println("Tapez les commandes à exécuter (Une par ligne, appuyez sur Entrée entre chaque instruction). Tapez END (en majuscules) pour terminer :");
+
+        while (true) {
+            System.out.print("Attente de la prochaine instruction : ");
+            if(scanner.hasNextLine()){
+                String inputLine = scanner.nextLine();
+                if (inputLine.equals("END")) {
+                    break; // Sort de la boucle si l'utilisateur entre END
+                }
+                instructions.add(AssembleurParser.parseLine(inputLine));
+            } else {
+                System.out.println("Le scanner n'a pas de prochaine ligne.");
+            }
+        }
+        scanner.close();
+        return instructions;
     }
-
-
 
     public static void clearConsole() { // nettoyer la console pour que ce soit propre et que ca donne un semblant d'animation
         System.out.print("\033[H\033[2J");
