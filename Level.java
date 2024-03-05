@@ -68,7 +68,16 @@ public class Level {
                 if(e instanceof Robot){ // Si c'est un robot,
                     Robot r = (Robot) e; // on cast
                     for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
-                        System.out.print(re.getName()+"="+re.getValue()+" ; "); //on affiche son nom = sa valeur
+                        if(re.getName().equals("F")){
+                            System.out.print(re.getName()+" = ");
+                            if(re.getValue()==null){
+                                System.out.print("Aucun ; ");
+                            } else {
+                                System.out.print(re.getValue()+" ; ");
+                            }
+                        } else {
+                            System.out.print(re.getName()+" = "+re.getValue()+" ; "); //on affiche son nom = sa valeur
+                        }
                     }
                 }
             }
