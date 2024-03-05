@@ -80,11 +80,8 @@ public class Level {
     public ArrayList<Robot> getAllRobotsInLevel(){
         ArrayList<Robot> res = new ArrayList<>();
         for(Piece p : pieces){
-            for(Entity e : p.getEntities()){
-                if(e instanceof Robot){
-                    Robot r = (Robot) e;
-                    res.add(r);
-                }
+            for(Robot r : p.getListRobotDansPiece()){
+                res.add(r);
             }
         }
         return res;

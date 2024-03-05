@@ -16,7 +16,7 @@ public class Jeu {
 
         File fichier1 = new File(1);
 
-        Robot a = new Robot(piece1, new Point(2, 2), null);
+        Robot a = new Robot("XA", piece1, new Point(2, 2), null);
 
         //Constructeur porte : (Nom, link, piece 1, coordonnées piece 1, piece 2, coordonnées piece 2)
         new Porte("P1", 10, piece1, new Point(1, 1), piece2, new Point(2, 2));
@@ -37,7 +37,7 @@ public class Jeu {
         Piece p1 = new Piece("Piece 1", 5, PieceType.DEPART);
         Piece p2 = new Piece("Piece 2", 5, PieceType.ARRIVEE);
         new Porte("p1", 150, p1, new Point(2, 4), p2, new Point(0, 4));
-        Robot b = new Robot(p1, new Point(0, 0), null);
+        Robot b = new Robot("XA",p1, new Point(0, 0), null);
         lvl2.addPiece(p1);
         lvl2.addPiece(p2);
         //FIN niveau 2 ======================================
@@ -76,14 +76,22 @@ public class Jeu {
     //methode pour lancer le niveau | boucle jusqu'a une sortie , pas fini
     public static void jouer(Level niveau){
         niveau.afficherLevel();
-        ArrayList<Instruction> instructions = new ArrayList<>(AssembleurParser.demanderInstructions());
-        for(Instruction i : instructions){
-            System.out.print(i.getName()+" ");
-            for(String s : i.getArguments()){
-                System.out.print(s+" ");
+        for(Robot r : niveau.getAllRobotsInLevel()){
+            ArrayList<Instruction> instructions = new ArrayList<>(AssembleurParser.demanderInstructions(r.getName()));
+            for(Instruction i : instructions){
+                if(i.getName().equals("LINK")) {
+                    r.link(i.getLinkNumber());
+                }
+                System.out.print(i.getName()+" ");
+                for(String s : i.getArguments()){
+                    System.out.print(s+" ");
+                }
+                System.out.println();
             }
-            System.out.println();
         }
+        clearConsole();
+        niveau.afficherLevel();
+        
 
     }
 
@@ -100,7 +108,6 @@ public class Jeu {
         Scanner scanner = new Scanner(System.in); // si il y a un warning ici c'est normal
         System.out.println();
         int niveauChoisi = -1;
-        System.out.println("Scanner créé.");
         while (true) {
             System.out.print("Choisir un niveau : 1 ou 2");
             System.out.println();
@@ -124,39 +131,6 @@ public class Jeu {
             (d'après ce que j'ai compris)
                 Pas de mémory leak car les deux fonction ci-dessus et ci-dessous s'executent direcement l'une après l'autre (la deuxieme ferme le scanner)*/
 
-
-    /*public static ArrayList<Instruction> demanderInstructions() {
-        Scanner scanner = new Scanner(System.in);
-        ArrayList<Instruction> instructions = new ArrayList<>();
-
-        System.out.println("Tapez les commandes à exécuter (Une par ligne, appuyez sur Entrée entre chaque instruction). Tapez END (en majuscules) pour terminer :");
-
-        while (true) {
-            System.out.print("Attente de la prochaine instruction : ");
-            if(scanner.hasNextLine()){
-                String inputLine = scanner.nextLine();
-                if (inputLine.equals("END")) {
-                    break; // Sort de la boucle si l'utilisateur entre END
-                }
-                Instruction i = AssembleurParser.parseLine(inputLine);
-                switch(i.getName()){
-                    case "InvalidName":
-                        System.out.println("Instruction non reconnue, elle ne sera pas prise en compte");
-                        break;
-                    case "InvalidArgs":
-                        System.out.println("Pas la bonne syntaxe pour cette instruction, elle ne sera pas prise en compte");
-                        break;
-                    default:
-                        instructions.add(i);
-                }
-                
-            } else {
-                System.out.println("Le scanner n'a pas de prochaine ligne.");
-            }
-        }
-        scanner.close();
-        return instructions;
-    }*/
 
     public static void clearConsole() { // nettoyer la console pour que ce soit propre et que ca donne un semblant d'animation
         System.out.print("\033[H\033[2J");

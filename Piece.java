@@ -99,6 +99,16 @@ public class Piece {
         return copy;
     }
 
+    public ArrayList<Robot> getListRobotDansPiece(){
+        ArrayList<Robot> res = new ArrayList<>();
+        for(Entity e : entities){
+            if(e instanceof Robot){
+                res.add((Robot) e);
+            }
+        }
+        return res;
+    }
+
     public ArrayList<Porte> getListPortesDansPiece(){
         ArrayList<Porte> res = new ArrayList<>();
         for(Entity e : entities){

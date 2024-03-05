@@ -82,7 +82,7 @@ public class Instruction {
             if (arguments.size() != 1) {
                 throw new IllegalArgumentException("LINK doit avoir un seul argument");
             }
-            String arg = arguments.get(1);
+            String arg = arguments.get(0);
             try {
                 int value = Integer.parseInt(arg);
                 return value;

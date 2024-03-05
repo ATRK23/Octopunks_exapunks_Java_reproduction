@@ -68,14 +68,14 @@ public class AssembleurParser {
     }
 
 
-    public static ArrayList<Instruction> demanderInstructions() {
+    public static ArrayList<Instruction> demanderInstructions(String robotName) {
         Scanner scanner = new Scanner(System.in);
         ArrayList<Instruction> instructions = new ArrayList<>();
 
         System.out.println("Tapez les commandes à exécuter (Une par ligne, appuyez sur Entrée entre chaque instruction). Tapez END (en majuscules) pour terminer :");
 
         while (true) {
-            System.out.print("Attente de la prochaine instruction : ");
+            System.out.print("Attente de la prochaine instruction pour "+robotName+" : ");
             if(scanner.hasNextLine()){
                 String inputLine = scanner.nextLine();
                 if (inputLine.equals("END")) {
@@ -84,17 +84,17 @@ public class AssembleurParser {
                 Instruction i = AssembleurParser.parseLine(inputLine);
                 switch(i.getName()){
                     case "InvalidName":
-                        System.out.println("Instruction non reconnue, elle ne sera pas prise en compte");
+                        System.err.println("Instruction non reconnue, elle ne sera pas prise en compte");
                         break;
                     case "InvalidArgs":
-                        System.out.println("Pas la bonne syntaxe pour cette instruction, elle ne sera pas prise en compte");
+                        System.err.println("Pas la bonne syntaxe pour cette instruction, elle ne sera pas prise en compte");
                         break;
                     default:
                         instructions.add(i);
                 }
                 
             } else {
-                System.out.println("Le scanner n'a pas de prochaine ligne.");
+                System.err.println("Le scanner n'a pas de prochaine ligne.");
             }
         }
         scanner.close();

@@ -12,12 +12,14 @@ public class Robot extends Entity implements Cloneable {
     private Point coordonnees;
     private Piece currentPiece;
     private int programCounter ;
+    private String name;
     
-    public Robot(/*int[][] memoryGrid, */Piece currentPiece, Point coordonnees, File file) {
+    public Robot(/*int[][] memoryGrid, */String name, Piece currentPiece, Point coordonnees, File file) {
         this.registers = new ArrayList<>();
         this.registers.add(new Register(0,"T"));
         this.registers.add(new Register(0,"X"));
         this.registers.add(new Register(file,"F"));
+        this.name = name;
         //this.memoryGrid = memoryGrid;
         this.currentPiece=currentPiece;
         this.coordonnees = coordonnees;
@@ -54,6 +56,11 @@ public class Robot extends Entity implements Cloneable {
             }
         }
         return false;
+    }
+
+
+    public String getName(){
+        return name;
     }
 
     public File getFile() {
