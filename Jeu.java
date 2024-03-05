@@ -6,7 +6,7 @@ public class Jeu {
     boolean victoire;
     public static void main(String[] args){
 
-        //Niveau 1============================================
+        //Creer Niveau 1============================================
         Level lvl1 = new Level(1);
 
         Piece piece1 = new Piece("Piece1", 5, PieceType.DEPART);
@@ -17,8 +17,6 @@ public class Jeu {
         File fichier1 = new File(1);
 
         Robot a = new Robot(piece1, new Point(2, 2), null);
-
-        a.getRegister("X").setValue(2); //ne jamais faire ca !! c'est juste pour tester l'affichage
 
         //Constructeur porte : (Nom, link, piece 1, coordonnées piece 1, piece 2, coordonnées piece 2)
         new Porte("P1", 10, piece1, new Point(1, 1), piece2, new Point(2, 2));
@@ -34,7 +32,7 @@ public class Jeu {
         //Fin niveau 1=========================================
 
 
-        //Niveau 2 ===========================================
+        //Creer Niveau 2 ===========================================
         Level lvl2 = new Level(2);
         Piece p1 = new Piece("Piece 1", 5, PieceType.DEPART);
         Piece p2 = new Piece("Piece 2", 5, PieceType.ARRIVEE);
@@ -44,13 +42,14 @@ public class Jeu {
         lvl2.addPiece(p2);
         //FIN niveau 2 ======================================
 
+
+
         //demander un niveau a l'user ==============
-
-        
         int niveauChoisi = demanderNiveau();
-
         //==========================================
 
+
+        
         //mise en page
         clearConsole();
         System.out.println();
@@ -77,7 +76,7 @@ public class Jeu {
     //methode pour lancer le niveau | boucle jusqu'a une sortie , pas fini
     public static void jouer(Level niveau){
         niveau.afficherLevel();
-        ArrayList<Instruction> instructions = demanderInstructions();
+        ArrayList<Instruction> instructions = new ArrayList<>(AssembleurParser.demanderInstructions());
         for(Instruction i : instructions){
             System.out.print(i.getName()+" ");
             for(String s : i.getArguments()){
@@ -91,9 +90,14 @@ public class Jeu {
 
 
 
+
+
+
+
+
     //demander un niveau a lancer a l'user
     public static int demanderNiveau() {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in); // si il y a un warning ici c'est normal
         System.out.println();
         int niveauChoisi = -1;
         System.out.println("Scanner créé.");
@@ -121,7 +125,7 @@ public class Jeu {
                 Pas de mémory leak car les deux fonction ci-dessus et ci-dessous s'executent direcement l'une après l'autre (la deuxieme ferme le scanner)*/
 
 
-    public static ArrayList<Instruction> demanderInstructions() {
+    /*public static ArrayList<Instruction> demanderInstructions() {
         Scanner scanner = new Scanner(System.in);
         ArrayList<Instruction> instructions = new ArrayList<>();
 
@@ -134,14 +138,25 @@ public class Jeu {
                 if (inputLine.equals("END")) {
                     break; // Sort de la boucle si l'utilisateur entre END
                 }
-                instructions.add(AssembleurParser.parseLine(inputLine));
+                Instruction i = AssembleurParser.parseLine(inputLine);
+                switch(i.getName()){
+                    case "InvalidName":
+                        System.out.println("Instruction non reconnue, elle ne sera pas prise en compte");
+                        break;
+                    case "InvalidArgs":
+                        System.out.println("Pas la bonne syntaxe pour cette instruction, elle ne sera pas prise en compte");
+                        break;
+                    default:
+                        instructions.add(i);
+                }
+                
             } else {
                 System.out.println("Le scanner n'a pas de prochaine ligne.");
             }
         }
         scanner.close();
         return instructions;
-    }
+    }*/
 
     public static void clearConsole() { // nettoyer la console pour que ce soit propre et que ca donne un semblant d'animation
         System.out.print("\033[H\033[2J");

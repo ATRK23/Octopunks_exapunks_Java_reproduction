@@ -1,26 +1,61 @@
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class AssembleurParser {
 
     public static Instruction parseLine(String line) {
         if (line == null || line.trim().isEmpty()) {
-            throw new IllegalArgumentException("Ligne d'entrée vide.");
+            //throw new IllegalArgumentException("Ligne d'entrée vide.");
+            return null;
         }
     
         String[] parts = line.trim().split("\\s+");
     
         if (parts.length < 1) {
-            throw new IllegalArgumentException("Opérateur manquant.");
+            return null;
+            //throw new IllegalArgumentException("Opérateur manquant.");
         }
     
         String name = parts[0];
         if (!isValidOperator(name)) {
-            throw new IllegalArgumentException("Opérateur invalide : " + name);
+            return new Instruction("InvalidName");
+            //throw new IllegalArgumentException("Opérateur invalide : " + name);
         }
     
         ArrayList<String> arguments = new ArrayList<>();
         for (int i = 1; i < parts.length; i++) {
             arguments.add(parts[i]);
+        }
+
+        switch(name){
+            case "LINK":
+                if(arguments.size()==1){
+                    int i;
+                    try {
+                        i=Integer.parseInt(arguments.get(0));
+                    } catch (NumberFormatException e){
+                        return new Instruction("InvalidArgs");
+                    }
+                } else {
+                    return new Instruction("InvalidArgs");
+                }
+                break;
+
+            case "COPY":
+                if(arguments.size()!=2){
+                    return new Instruction("InvalidArgs");
+                }
+                break;
+
+            case "ADDI","SUBI","MULI","DIVI","MODI":
+                if(arguments.size()!=3){
+                    return new Instruction("InvalidArgs");
+                }
+                break;
+
+            default:
+                break;
+            
         }
     
         return new Instruction(name, arguments);
@@ -30,5 +65,39 @@ public class AssembleurParser {
         return operator.equals("ADDI") || operator.equals("SUBI") || operator.equals("MULI") ||
                operator.equals("DIVI") || operator.equals("MODI") || operator.equals("COPY") ||
                operator.equals("LINK");
+    }
+
+
+    public static ArrayList<Instruction> demanderInstructions() {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Instruction> instructions = new ArrayList<>();
+
+        System.out.println("Tapez les commandes à exécuter (Une par ligne, appuyez sur Entrée entre chaque instruction). Tapez END (en majuscules) pour terminer :");
+
+        while (true) {
+            System.out.print("Attente de la prochaine instruction : ");
+            if(scanner.hasNextLine()){
+                String inputLine = scanner.nextLine();
+                if (inputLine.equals("END")) {
+                    break; // Sort de la boucle si l'utilisateur entre END
+                }
+                Instruction i = AssembleurParser.parseLine(inputLine);
+                switch(i.getName()){
+                    case "InvalidName":
+                        System.out.println("Instruction non reconnue, elle ne sera pas prise en compte");
+                        break;
+                    case "InvalidArgs":
+                        System.out.println("Pas la bonne syntaxe pour cette instruction, elle ne sera pas prise en compte");
+                        break;
+                    default:
+                        instructions.add(i);
+                }
+                
+            } else {
+                System.out.println("Le scanner n'a pas de prochaine ligne.");
+            }
+        }
+        scanner.close();
+        return instructions;
     }
 }
