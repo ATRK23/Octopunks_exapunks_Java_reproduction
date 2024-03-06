@@ -1,7 +1,7 @@
-import java.util.List;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
 
 
 public class Robot extends Entity implements Cloneable {
@@ -121,39 +121,11 @@ public class Robot extends Entity implements Cloneable {
         programCounter = newProgramCounter;
     }
     
-    public void fjump(int numLines) {
-        if (getRegister("T").getValue().equals("0")) {
-            jump(numLines);
-        }
-    }
-
-    /*public void link(int linkNumber) {
-        // Assuming linkNumber is the index of the link in the memoryGrid
-        int newX = coordonnees.getX();
-        int newY = coordonnees.getY();
-        switch (linkNumber) {
-            case 0:
-                newX--;
-                break;
-            case 1:
-                newY++;
-                break;
-            case 2:
-                newX++;
-                break;
-            case 3:
-                newY--;
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid link number");
-        }
-        if (newX >= 0 && newX < 5 && newY >= 0 && newY < 5) {
-            coordonnees.setX(newX);
-            coordonnees.setY(newY);
-        } else {
-            throw new IllegalArgumentException("Invalid link destination");
-        }
-    }*/
+    // public void fjump(int numLines) {
+    //     if (getRegister("T").getValue().equals("0")) {
+    //         jump(numLines);
+    //     }
+    // }
 
     public void link(int linkNumber){
         Piece currentPiece = getCurrentPiece();
@@ -312,7 +284,7 @@ public class Robot extends Entity implements Cloneable {
 
 
 
-    private void setRegisterValue(String registerName, Object value) {
+    private void setRegisterValue(String registerName, int value) {
     Register register = getRegister(registerName);
     register.setValue(value);
     }

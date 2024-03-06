@@ -1,13 +1,27 @@
 import java.util.ArrayList;
 import java.util.HashSet;
 
+/**
+ * Une pièce est un espace de jeu dans lequel se trouvent des entités.
+ * Elle est caractérisée par un nom, une taille (dans Octopunks 5x5), un type et une liste des entités qui s'y 
+ * trouvent.
+ */
 public class Piece {
+
     private String name;
     private int taille;
     private PieceType type;
     private HashSet<Entity> entities;
     private Entity[][] grid;
 
+    /**
+     * Constructeur de la classe Piece.
+     * Initialise une pièce avec un nom, une taille, un type et une liste d'entités vide.
+     * 
+     * @param name Le nom de la pièce.
+     * @param taille La taille de la pièce.
+     * @param type Le type de la pièce.
+     */
     public Piece(String name, int taille, PieceType type){
         this.name = name;
         this.taille = taille;
@@ -16,9 +30,12 @@ public class Piece {
         this.grid = new Entity[taille][taille];
     }
 
+    /**
+     * Affiche la pièce dans le terminal.
+     */
     public void afficherPiece(){
-        for(int i = 0; i<taille;i++){
-            for(int j = 0; j<taille; j++){
+        for(int i = 0; i < taille; i++){
+            for(int j = 0; j < taille; j++){
                 System.out.print("[");
                 if(grid[i][j] != null){
                     Entity e = grid[i][j];
@@ -37,19 +54,54 @@ public class Piece {
         }
     }
 
+    /**
+     * Renvoie le nom de la pièce.
+     * 
+     * @return Le nom de la pièce.
+     * 
+     * @pure
+     */
     public String getName(){
         return name;
     }
 
+    /**
+     * Renvoie la taille de la pièce.
+     * 
+     * @return La taille de la pièce.
+     * 
+     * @pure
+     */
     public int getTaille(){
         return taille;
     }
 
+    /**
+     * Renvoie le type de la pièce.
+     * 
+     * @return Le type de la pièce.
+     * 
+     * @pure
+     */
     public PieceType getType(){
         return type;
     }
 
+    /**
+     * Ajoute une entité à la pièce aux coordonnés spécifiés.
+     * 
+     * @param e L'entité à ajouter.
+     * @param coord Les coordonnées où placer l'entité dans la pièce.
+     * 
+     * @return true si l'entité a bien été ajoutée, false sinon.
+     * 
+     * @throws IllegalArgumentException Si l'entité est null, si elle est déjà présente dans la pièce ou si
+     * il y a déjà une entité aux coordonnées spécifiées.
+     */
     public boolean ajouterEntity(Entity e, Point coord){
+        if (e == null) {
+            throw new IllegalArgumentException("L'entité ne peut pas être null");
+        }
         for(Entity en : entities){
             if (e.equals(en)){
                 throw new IllegalArgumentException("Entité deja présente dans la pièce");
@@ -64,7 +116,19 @@ public class Piece {
         }
     }
 
+    /**
+     * Retire une entité de la pièce.
+     * 
+     * @param e L'entité à retirer.
+     * 
+     * @return true si l'entité a bien été retirée, false sinon.
+     * 
+     * @throws IllegalArgumentException Si l'entité est null.
+     */
     public boolean retirerEntity(Entity e){
+        if (e == null) {
+            throw new IllegalArgumentException("L'entité ne peut pas être null");
+        }
         if(entities.contains(e)){
             grid[e.getCoord().getX()][e.getCoord().getY()] = null;
             return entities.remove(e);
@@ -79,9 +143,19 @@ public class Piece {
         return;
     }
 
-    //deplacer une entité dans la même piece
+    /**
+     * Déplace une entité dans la pièce.
+     * 
+     * @param e L'entité à déplacer.
+     * @param coord Les nouvelles coordonnées de l'entité.
+     * 
+     * @return true si l'entité a bien été déplacée, false sinon.
+     * 
+     * @throws IllegalArgumentException Si l'entité est null, si elle n'est pas présente dans la pièce ou si
+     * il y a déjà une entité aux nouvelles coordonnées.
+     */
     public boolean deplacerEntity(Entity e, Point coord){
-        if(!(entities.contains(e))){
+        if(!(entities.contains(e)) || e == null){
             throw new InternalError("Impossible de deplacer une entité qui n'existe pas dans la pièce");
         } else {
             Point oldCoord = e.getCoord();
@@ -99,13 +173,26 @@ public class Piece {
         }
     }
 
-
+    /**
+     * Renvoie la liste des entités de la pièce.
+     * 
+     * @return La liste des entités de la pièce.
+     * 
+     * @pure
+     */
     public HashSet<Entity> getEntities(){
         HashSet<Entity> copy = new HashSet<>(entities);
         return copy;
     }
 
-    public ArrayList<Robot> getListRobotDansPiece(){
+    /**
+     * Renvoie une liste des robots dans la pièce.
+     * 
+     * @return La liste des robots dans la pièce.
+     * 
+     * @pure
+     */
+    public ArrayList<Robot> getListRobotDansPiece() {
         ArrayList<Robot> res = new ArrayList<>();
         for(Entity e : entities){
             if(e instanceof Robot){
@@ -115,7 +202,14 @@ public class Piece {
         return res;
     }
 
-    public ArrayList<Porte> getListPortesDansPiece(){
+    /**
+     * Renvoie une liste des portes dans la pièce.
+     * 
+     * @return La liste des portes dans la pièce.
+     * 
+     * @pure
+     */
+    public ArrayList<Porte> getListPortesDansPiece() {
         ArrayList<Porte> res = new ArrayList<>();
         for(Entity e : entities){
             if(e instanceof Porte){
@@ -125,8 +219,14 @@ public class Piece {
         return res;
     }
 
-    //retourne la première porte dans la pièce (logiquement la porte qui la relie a la piece précedente si le Level à bien été crée dans l'ordre)
-    public Porte getPorteDansPiece(){
+    /**
+     * Renvoie la première porte de la pièce c'est à dire la porte vers la pièce précédente.
+     * 
+     * @return La première porte de la pièce.
+     * 
+     * @pure
+     */
+    public Porte getPremierePorte() {
         for(Entity e : entities){
             if(e instanceof Porte){
                 return (Porte) e;
@@ -184,7 +284,12 @@ public class Piece {
         return null;
     }
 
-    public Point chercherDeLaPlace(){ //parcours toute la pièce jusqu'a trouver une place, renvoie null s'il n'y a plus de place
+    /**
+     * Recherche une place vide dans la pièce.
+     * 
+     * @return Les coordonnées d'une place vide dans la pièce, null si la pièce est pleine.
+     */
+    public Point chercherDeLaPlace() { 
         for(int i = 0; i<taille;i++){
             for(int j=0;i<taille;j++){
                 if(grid[i][j] == null){

@@ -1,28 +1,76 @@
 import java.util.ArrayList;
+
+/**
+ * Une instruction est une commande qui peut être exécutée par un robot.
+ * Elle est caractérisée par un nom et une liste d'arguments.
+ */
 public class Instruction {
+
     private String name;
     private ArrayList<String> arguments;
 
+    /**
+     * Constructeur de la classe Instruction.
+     * Initialise une instruction avec un nom et une liste d'arguments vide.
+     * 
+     * @param name Le nom de l'instruction.
+     */
     public Instruction(String name) {
         this.name = name;
         this.arguments = new ArrayList<>();
     }
 
+    /**
+     * Constructeur de la classe Instruction.
+     * Initialise une instruction avec un nom à partir d'une liste d'arguments donnés.
+     * 
+     * @param name Le nom de l'instruction.
+     * @param arguments La liste d'arguments de l'instruction.
+     */
     public Instruction(String name, ArrayList<String> arguments) {
         this.name = name;
         this.arguments = new ArrayList<>(arguments);
     }
 
+    /**
+     * Renvoie le nom de l'instruction.
+     * 
+     * @return Le nom de l'instruction.
+     * 
+     * @pure
+     */
     public String getName() {
         return name;
     }
     
+    /**
+     * Renvoie la liste des arguments de l'instruction.
+     * 
+     * @return La liste des arguments de l'instruction.
+     * 
+     * @pure
+     */
     public ArrayList<String> getArguments() {
         return arguments;
     }
+
+    /**
+     * Renvoie l'argument à l'indice i de la liste des arguments.
+     * 
+     * @param i L'indice de l'argument.
+     * @return L'argument à l'indice i de la liste des arguments.
+     * 
+     * @throws IndexOutOfBoundsException Si l'indice est invalide.
+     * 
+     * @pure
+     */
     public String getArgument(int i) {
+        if (i < 0 || i >= arguments.size()) {
+            throw new IndexOutOfBoundsException("L'indice est invalide");
+        }
         return this.arguments.get(i);
     }
+
     public Register getRegisterA() {
         switch(this.name) {
             case "ADDI":
@@ -36,7 +84,8 @@ public class Instruction {
             default:
                 return null;
         }
-    }        
+    }  
+
     public Register getRegisterB() {
         switch (this.name) {
             case "ADDI":
@@ -61,6 +110,7 @@ public class Instruction {
                 return null;
         }
     }
+
     public Register getDestRegister() {
         switch(this.name) {
             case "ADDI":
@@ -77,6 +127,7 @@ public class Instruction {
                 return null;          
         }
     }
+
     public int getLinkNumber() {
         if (name.equals("LINK")) {
             if (arguments.size() != 1) {

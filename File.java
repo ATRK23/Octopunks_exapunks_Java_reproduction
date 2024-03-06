@@ -1,37 +1,73 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class File extends Entity implements Cloneable {
+/**
+ * Un File est une entité qui possède un identifiant et une liste de valeurs.
+ * Elle se trouve dans une pièce et possède des coordonnées.
+ */
+public class File extends Entity {
     private int id;
     private List<Object> values;
     private int currentIndex;
     private Piece piece;
     private Point coord;
 
+    /**
+     * Constructeur de la classe File.
+     * Initialise un File vide avec un identifiant et une liste de valeurs.
+     * 
+     * @param id L'identifiant du File.
+     */
     public File(int id) {
         this.id = id;
         this.values = new ArrayList<>();
     }
 
+    /**
+     * Constructeur de la classe File.
+     * Initialise un File avec un identifiant, une pièce et des coordonnées.
+     * Ajoute le File créé à la pièce correspondante.
+     * 
+     * @param id L'identifiant du File.
+     * @param piece La pièce dans laquelle se trouve le File.
+     * @param coord Les coordonnées du File dans la pièce.
+     * 
+     * @throws IllegalArgumentException Si la pièce ou les coordonnées sont null.
+     */
     public File(int id, Piece piece, Point coord){
+        if (piece == null || coord == null) {
+            throw new IllegalArgumentException("Piece et coord ne peuvent pas être null");
+        }
         this.id = id;
         this.values = new ArrayList<>();
-        this.piece=piece;
-        this.coord=coord;
+        this.piece = piece;
+        this.coord = coord;
         piece.ajouterEntity(this, coord);
     }
 
-    
+    /**
+     * Renvoie la pièce dans laquelle se trouve le File.
+     * 
+     * @return La pièce dans laquelle se trouve le File.
+     * 
+     * @pure
+     */
     public Piece getPiece(){
         return piece;
     }
 
-    @Override
+    /**
+     * Renvoie les coordonnées du File dans la pièce.
+     * 
+     * @return Les coordonnées du File dans la pièce.
+     * 
+     * @pure
+     */
     public Point getCoord(){
         return coord;
     }
 
-    public void addValue(int index, Object value) {
+    public void addValue(int index, Object value){
         if (index < 0 || index > currentIndex) {
             throw new IllegalArgumentException("Invalid index");
         }
@@ -41,51 +77,79 @@ public class File extends Entity implements Cloneable {
         values.add(index, value);
     }
 
-    public Object getValue(int index) {
+    public Object getValue(int index){
         if (index < 0 || index >= currentIndex) {
             throw new IllegalArgumentException("Invalid index");
         }
         return values.get(index);
     }
 
-    public int getCurrentIndex() {
+    /**
+     * Renvoie l'index de la valeur courante.
+     * 
+     * @return L'index de la valeur courante.
+     * 
+     * @pure
+     */
+    public int getCurrentIndex(){
         return currentIndex;
     }
 
-    public void setCurrentIndex(int currentIndex) {
+    /**
+     * Modifie l'index de la valeur courante.
+     * 
+     * @param currentIndex Le nouvel index de la valeur courante.
+     * 
+     * @throws IllegalArgumentException Si l'index est invalide.
+     */
+    public void setCurrentIndex(int currentIndex){
+        if (currentIndex < 0 || currentIndex > this.currentIndex) {
+            throw new IllegalArgumentException("Invalid index");
+        }
         this.currentIndex = currentIndex;
     }
 
-    public int getId() {
+    /**
+     * Renvoie l'identifiant du File.
+     * 
+     * @return L'identifiant du File.
+     * 
+     * @pure
+     */
+    public int getId(){
         return id;
     }
 
-    public int size() {
+    /**
+     * Renvoie la taille du File.
+     * 
+     * @return La taille du File.
+     * 
+     * @pure
+     */
+    public int size(){
         return values.size();
     }
 
-    public List<Object> getValues() {
+    /**
+     * Renvoie la liste des valeurs du File.
+     * 
+     * @return La liste des valeurs du File.
+     * 
+     * @pure
+     */
+    public List<Object> getValues(){
         return values;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == this) return true;
-        if (!(o instanceof File)) return false;
-        File file = (File) o;
-        return id == file.id && values.equals(file.values);
-    }
-
-    @Override
-    public int hashCode() {
-        int result = id;
-        for (Object value : values) {
-            result = 23 * result + value.hashCode();
-        }
-        return result;
-    }
-
-    char getRepresentation() { //affichage terminal
+    /**
+     * Renvoie la représentation du File.
+     * 
+     * @return Le caractère représantant le File.
+     * 
+     * @pure
+     */
+    char getRepresentation(){
         return 'F';
     }
 }
