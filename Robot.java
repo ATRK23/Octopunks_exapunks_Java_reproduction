@@ -79,34 +79,121 @@ public class Robot extends Entity implements Cloneable {
         this.coordonnees.y = y;
     }
 
-    /*public boolean setCoord(Point coord){
-        return currentPiece.deplacerEntity(this, coord);
-    }*/
+    /**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * Additionne les valeurs des deux sources et l'inscrit dans la valeur de la destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void addi(Object source1, Object source2, Register dest){
+        int valueA, valueB;
 
-    public void addi(Register registerA, Register registerB, Register destRegister) {
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-        int result = Math.max(Math.min(valueA + valueB,9999), -9999);
-        setRegisterValue(destRegister.getName(), result);
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int a = (int) source1;
+            valueA = a;
+        }
+
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int b = (int) source2;
+            valueB = b;
+        }
+
+        int res = Math.max(Math.min(valueA + valueB,9999), -9999);
+        dest.setValue(res);
+
     }
 
-    public void muli(Register registerA, Register registerB, Register destRegister) {
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-        int result = Math.max(Math.min(valueA * valueB, 9999), -9999);
-        setRegisterValue(destRegister.getName(), result);
+
+    /**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * Multiplie les valeurs des deux sources et l'inscrit dans la valeur de la destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void muli(Object source1, Object source2, Register dest){
+        int valueA, valueB;
+
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int a = (int) source1;
+            valueA = a;
+        }
+
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int b = (int) source2;
+            valueB = b;
+        }
+
+        int res = Math.max(Math.min(valueA * valueB,9999), -9999);
+        dest.setValue(res);
+
     }
 
-    public void subi(Register registerA, Register registerB, Register destRegister) {
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-        int result = Math.max(Math.min(valueA - valueB, 9999), -9999);
-        setRegisterValue(destRegister.getName(), result);
+/**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * Soustrait les valeurs des deux sources et l'inscrit dans la valeur de la destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void subi(Object source1, Object source2, Register dest){
+        int valueA, valueB;
+
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int a = (int) source1;
+            valueA = a;
+        }
+
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int b = (int) source2;
+            valueB = b;
+        }
+
+        int res = Math.max(Math.min(valueA - valueB,9999), -9999);
+        dest.setValue(res);
+
     }
 
-    public void copy(Register sourceRegister, Register destRegister) {
-        int value = getRegisterValue(sourceRegister);
-        setRegisterValue(destRegister.getName(), value);
+    /**
+     * Copie la valeur de source dans la valeur de dest
+     * @param source Valeur source de type Register ou Int
+     * @param dest  Register avec la valeur à modifier
+     */
+    public void copy(Object source, Register dest){
+        int value;
+
+        if(source instanceof Register){
+            Register a = (Register) source;
+            value = a.getValue();
+        } else {
+            int a = (int) source;
+            value = a;
+        }
+
+        dest.setValue(value);
+
     }
 
 
@@ -127,6 +214,12 @@ public class Robot extends Entity implements Cloneable {
     //     }
     // }
 
+
+    /**
+     * Fait passer le robot par la porte spécifiée
+     * 
+     * @param linkNumber numéro identifiant de la porte par laquelle on veut passer
+     */
     public void link(int linkNumber){
         Piece currentPiece = getCurrentPiece();
 
@@ -148,12 +241,12 @@ public class Robot extends Entity implements Cloneable {
                         }
 
                     } else {
-                        throw new IllegalStateException("la pièece existe pas");
+                        throw new IllegalStateException("la pièce n'existe pas");
                     }
                 }
             }
         }
-        throw new IllegalArgumentException("Aucune porte avec le numéro spécifié");
+        throw new IllegalArgumentException("Aucune porte accessible avec le numéro spécifié");
     }
 
 

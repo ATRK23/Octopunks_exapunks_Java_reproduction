@@ -84,4 +84,9 @@ public class Register {
         System.err.println("Le registre "+ name +" n'existe pas");
         return null;
     }
+
+    public boolean existe(String name){
+        if(findRegisterByName(name) != null) return true;
+        return false;
+    }
 }

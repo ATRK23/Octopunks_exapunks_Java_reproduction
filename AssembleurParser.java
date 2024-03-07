@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class AssembleurParser {
+    private static Robot currentRobot;
 
     public static Instruction parseLine(String line) {
         if (line == null || line.trim().isEmpty()) {
@@ -18,7 +19,7 @@ public class AssembleurParser {
     
         String name = parts[0];
         if (!isValidOperator(name)) {
-            return new Instruction("InvalidName");
+            return new Instruction("InvalidName", null);
             //throw new IllegalArgumentException("Opérateur invalide : " + name);
         }
     
@@ -34,22 +35,26 @@ public class AssembleurParser {
                     try {
                         i=Integer.parseInt(arguments.get(0));
                     } catch (NumberFormatException e){
-                        return new Instruction("InvalidArgs");
+                        return new Instruction("InvalidArgs", null);
                     }
                 } else {
-                    return new Instruction("InvalidArgs");
+                    return new Instruction("InvalidArgs", null);
                 }
                 break;
 
             case "COPY":
                 if(arguments.size()!=2){
-                    return new Instruction("InvalidArgs");
+                    return new Instruction("InvalidArgs", null);
                 }
                 break;
 
-            case "ADDI","SUBI","MULI","DIVI","MODI":
+            case "ADDI":
+            case "SUBI":
+            case "MULI":
+            case "DIVI":
+            case "MODI":
                 if(arguments.size()!=3){
-                    return new Instruction("InvalidArgs");
+                    return new Instruction("InvalidArgs", null);
                 }
                 break;
 
@@ -58,7 +63,7 @@ public class AssembleurParser {
             
         }
     
-        return new Instruction(name, arguments);
+        return new Instruction(name, arguments, currentRobot);
     }
 
     private static boolean isValidOperator(String operator) {
@@ -68,14 +73,15 @@ public class AssembleurParser {
     }
 
 
-    public static ArrayList<Instruction> demanderInstructions(String robotName) {
+    public static ArrayList<Instruction> demanderInstructions(Robot robot) {
+        currentRobot = robot;
         Scanner scanner = new Scanner(System.in);
         ArrayList<Instruction> instructions = new ArrayList<>();
 
         System.out.println("Tapez les commandes à exécuter (Une par ligne, appuyez sur Entrée entre chaque instruction). Tapez END (en majuscules) pour terminer :");
 
         while (true) {
-            System.out.print("Attente de la prochaine instruction pour "+robotName+" : ");
+            System.out.print("Attente de la prochaine instruction pour "+robot.getName()+" : ");
             if(scanner.hasNextLine()){
                 String inputLine = scanner.nextLine();
                 if (inputLine.equals("END")) {

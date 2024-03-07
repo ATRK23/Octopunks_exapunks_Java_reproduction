@@ -8,6 +8,7 @@ public class Instruction {
 
     private String name;
     private ArrayList<String> arguments;
+    private Robot robot;
 
     /**
      * Constructeur de la classe Instruction.
@@ -15,9 +16,10 @@ public class Instruction {
      * 
      * @param name Le nom de l'instruction.
      */
-    public Instruction(String name) {
+    public Instruction(String name, Robot robot) {
         this.name = name;
         this.arguments = new ArrayList<>();
+        this.robot = robot;
     }
 
     /**
@@ -27,9 +29,10 @@ public class Instruction {
      * @param name Le nom de l'instruction.
      * @param arguments La liste d'arguments de l'instruction.
      */
-    public Instruction(String name, ArrayList<String> arguments) {
+    public Instruction(String name, ArrayList<String> arguments, Robot robot) {
         this.name = name;
         this.arguments = new ArrayList<>(arguments);
+        this.robot = robot;
     }
 
     /**
@@ -52,6 +55,14 @@ public class Instruction {
      */
     public ArrayList<String> getArguments() {
         return arguments;
+    }
+
+    /**
+     * Renvoie le robot qui va executer l'instruction
+     * @return robot qui va executer l'instruction
+     */
+    public Robot getRobot(){
+        return robot;
     }
 
     /**
@@ -79,12 +90,85 @@ public class Instruction {
             case "DIVI":
             case "MODI":
             case "COPY":  
-                Register r = Register.findRegisterByName(arguments.get(0));
+                Register r = this.robot.getRegister(arguments.get(0));
                 return r;     
             default:
                 return null;
         }
     }  
+
+    /**
+     * Renvoie un Register ou un int ou un file en fonction du premier argument de l'instruction
+     * @return  Un Register ou un Int ou un File
+     */
+    public Object getArgumentA(){
+        switch(this.name) {
+            case "ADDI":
+            case "SUBI":
+            case "MULI":
+            case "DIVI":
+            case "MODI":
+            case "COPY":
+            case "LINK":
+                String arg = arguments.get(0);
+                switch(arg){
+                    case "T":
+                    case "X":
+                        Register r = this.robot.getRegister(arg);
+                        return r;
+                    default:
+                        int n=0;
+                        try {
+                            n = Integer.parseInt(arg);
+                        } catch (NumberFormatException e){
+                            throw new IllegalArgumentException("Premier argument invalide "+ arg +" pour l'instruction "+this.getName());
+                        }
+                        if(File.existe(n)){
+                            File f = File.rechercherFileById(n);
+                            return f;
+                        }
+                        return n;
+                }    
+            default:
+                return null;
+        }
+    }
+
+    /**
+     * Renvoie un Register ou un int en fonction du second argument de l'instruction
+     * @return  Un Register ou un Int ou un File
+     */
+    public Object getArgumentB(){
+        switch(this.name) {
+            case "ADDI":
+            case "SUBI":
+            case "MULI":
+            case "DIVI":
+            case "MODI":
+            case "COPY":
+                String arg = arguments.get(1);
+                switch(arg){
+                    case "T":
+                    case "X":
+                        Register r = this.robot.getRegister(arg);
+                        return r;
+                    default:
+                        int n=0;
+                        try {
+                            n = Integer.parseInt(arg);
+                        } catch (NumberFormatException e){
+                            throw new IllegalArgumentException("Premier argument invalide "+ arg +" pour l'instruction "+this.getName());
+                        }
+                        if(File.existe(n)){
+                            File f = File.rechercherFileById(n);
+                            return f;
+                        }
+                        return n;
+                }    
+            default:
+                return null;
+        }
+    }
 
     public Register getRegisterB() {
         switch (this.name) {
@@ -104,7 +188,7 @@ public class Instruction {
     public Register getSourceRegister() {
         switch(this.name) {
             case "COPY":
-                Register r = Register.findRegisterByName(arguments.get(0));
+                Register r = this.robot.getRegister(arguments.get(0));
                 return r;     
             default:                
                 return null;
@@ -118,10 +202,10 @@ public class Instruction {
             case "MULI":
             case "DIVI":
             case "MODI":
-                Register r = Register.findRegisterByName(arguments.get(2));
+                Register r = this.robot.getRegister(arguments.get(2));
                 return r;     
             case "COPY":
-                Register r2 = Register.findRegisterByName(arguments.get(1));
+                Register r2 = this.robot.getRegister(arguments.get(1));
                 return r2;     
             default:      
                 return null;          

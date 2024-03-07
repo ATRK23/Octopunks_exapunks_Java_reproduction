@@ -80,7 +80,7 @@ public class Octopunks {
     public static void jouer(Level niveau){
         niveau.afficherLevel();
         for(Robot r : niveau.getAllRobotsInLevel()){
-            ArrayList<Instruction> instructions = new ArrayList<>(AssembleurParser.demanderInstructions(r.getName()));
+            ArrayList<Instruction> instructions = new ArrayList<>(AssembleurParser.demanderInstructions(r));
             for(Instruction i : instructions){
                 if(i.getName().equals("LINK")) {
                     r.link(i.getLinkNumber());
@@ -136,6 +136,8 @@ public class Octopunks {
 
 
     public static void clearConsole() { // nettoyer la console pour que ce soit propre et que ca donne un semblant d'animation
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }

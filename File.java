@@ -11,6 +11,7 @@ public class File extends Entity {
     private int currentIndex;
     private Piece piece;
     private Point coord;
+    private static ArrayList<File> instances = new ArrayList<>();
 
     /**
      * Constructeur de la classe File.
@@ -21,6 +22,7 @@ public class File extends Entity {
     public File(int id) {
         this.id = id;
         this.values = new ArrayList<>();
+        instances.add(this);
     }
 
     /**
@@ -152,5 +154,25 @@ public class File extends Entity {
     char getRepresentation(){
         return 'F';
     }
+
+    public ArrayList<File> getInstances(){
+        return instances;
+    }
+
+    public static File rechercherFileById(int id){
+        for(File instance : instances){
+            if(instance.getId() == id){
+                return instance;
+            }
+        }
+        System.err.println("Le fichier "+ id +" n'existe pas");
+        return null;
+    }
+
+    public static boolean existe(int id){
+        if(rechercherFileById(id) != null) return true;
+        return false;
+    }
+    
 }
 
