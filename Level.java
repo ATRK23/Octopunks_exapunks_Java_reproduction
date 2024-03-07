@@ -78,6 +78,9 @@ public class Level {
         return copy;
     }
 
+    /**
+     * Mise en page, affiche le niveau en entier, Pieces, registres inclus
+     */
     public void afficherLevel(){
         if (pieces.isEmpty()) {
             System.out.println("Le niveau est vide.");

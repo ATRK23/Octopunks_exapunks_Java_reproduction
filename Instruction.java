@@ -82,21 +82,6 @@ public class Instruction {
         return this.arguments.get(i);
     }
 
-    /*public Register getRegisterA() {
-        switch(this.name) {
-            case "ADDI":
-            case "SUBI":
-            case "MULI":
-            case "DIVI":
-            case "MODI":
-            case "COPY":  
-                Register r = this.robot.getRegister(arguments.get(0));
-                return r;     
-            default:
-                return null;
-        }
-    }  */
-
     /**
      * Renvoie un Register ou un int ou un file en fonction du premier argument de l'instruction
      * @return  Un Register ou un Int ou un File
@@ -170,21 +155,6 @@ public class Instruction {
         }
     }
 
-    /*public Register getRegisterB() {
-        switch (this.name) {
-            case "ADDI":
-            case "SUBI":
-            case "MULI":
-            case "DIVI":
-            case "MODI":
-            case "COPY":
-            Register r = Register.findRegisterByName(arguments.get(1));
-            return r;     
-            default:
-                return null;
-        }
-    }*/
-
     public File getFile(){
         switch(this.name){
             case "DROP":
@@ -207,6 +177,10 @@ public class Instruction {
         }
     }
 
+    /**
+     * 
+     * @return le registre source de l'instruction
+     */
     public Register getSourceRegister() {
         switch(this.name) {
             case "COPY":
@@ -217,6 +191,10 @@ public class Instruction {
         }
     }
 
+    /**
+     * 
+     * @return renvoie le registre destination de l'instruction
+     */
     public Register getDestRegister() {
         switch(this.name) {
             case "ADDI":
@@ -234,6 +212,10 @@ public class Instruction {
         }
     }
 
+    /**
+     * 
+     * @return renvoie le numéro link de la porte pointée par l'instruction link __
+     */
     public int getLinkNumber() {
         if (name.equals("LINK")) {
             if (arguments.size() != 1) {

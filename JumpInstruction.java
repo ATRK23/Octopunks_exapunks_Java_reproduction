@@ -6,6 +6,10 @@ public class JumpInstruction extends Instruction {
         this.numLinesToJump = numLinesToJump;
     }
 
+    /**
+     * 
+     * @return nombres d'instructions à sauter dans le 'pas' d'instructoion
+     */
     public int getNumLines() {
         return numLinesToJump;
     }

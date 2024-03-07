@@ -156,10 +156,19 @@ public class File extends Entity {
         return 'F';
     }
 
+    /**
+     * 
+     * @return Arraylist de toutes les instances de file crées
+     */
     public ArrayList<File> getInstances(){
         return instances;
     }
 
+    /**
+     * Chercher un fichier avec l'id spécifié dans toutes les instances de file crées
+     * @param id id à chercher
+     * @return L'instance de file avec l'id spécifié, null s'il n'existe pas
+     */
     public static File findFileById(int id){
         for(File instance : instances){
             if(instance.getId() == id){
@@ -169,6 +178,11 @@ public class File extends Entity {
         return null; //le fichier n'existe pas
     }
 
+    /**
+     *  Vérifie si un file avec l'id spécifé existe
+     * @param id id du file à vérifier
+     * @return vrai si il existe, non sinon
+     */
     public static boolean existe(int id){
         if(findFileById(id) != null) return true;
         return false;

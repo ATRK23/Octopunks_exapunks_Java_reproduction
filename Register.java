@@ -85,6 +85,11 @@ public class Register {
         return null;
     }
 
+    /**
+     * Vérifie si un registre de nom spécifié existe
+     * @param name nom du registre à chercher
+     * @return vrai s'il existe, non sinon
+     */
     public boolean existe(String name){
         if(findRegisterByName(name) != null) return true;
         return false;

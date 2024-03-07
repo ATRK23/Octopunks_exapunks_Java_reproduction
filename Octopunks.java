@@ -76,6 +76,7 @@ public class Octopunks {
 
 
 
+
     //methode pour lancer le niveau | boucle jusqu'a une sortie , pas fini
     public static void jouer(Level niveau){
         niveau.afficherLevel();
@@ -87,14 +88,6 @@ public class Octopunks {
             }
         } // il manque le 'pas' d'instruction ICI à relier aux boutons de l'interface graphique
     }
-
-
-
-
-
-
-
-
 
     //demander un niveau a lancer a l'user
     public static int demanderNiveau() {
@@ -125,6 +118,9 @@ public class Octopunks {
                 Pas de mémory leak car les deux fonction ci-dessus et ci-dessous s'executent direcement l'une après l'autre (la deuxieme ferme le scanner)*/
 
 
+    /**
+     * Mise en page, clear la console
+     */
     public static void clearConsole() { // nettoyer la console pour que ce soit propre et que ca donne un semblant d'animation
         System.out.print("\033[H\033[2J");
         System.out.flush();
