@@ -25,6 +25,21 @@ public class Robot extends Entity implements Cloneable {
         this.coordonnees = coordonnees;
         currentPiece.ajouterEntity(this, coordonnees);
         this.programCounter = 0;
+        this.file = file;
+    }
+
+    public Robot(/*int[][] memoryGrid, */String name, Piece currentPiece, Point coordonnees) {
+        this.registers = new ArrayList<>();
+        this.registers.add(new Register(0,"T"));
+        this.registers.add(new Register(0,"X"));
+        this.registers.add(new Register(0,"F"));
+        this.name = name;
+        //this.memoryGrid = memoryGrid;
+        this.currentPiece=currentPiece;
+        this.coordonnees = coordonnees;
+        currentPiece.ajouterEntity(this, coordonnees);
+        this.programCounter = 0;
+        this.file = null;
     }
 
     /*public int[][] getMemoryGrid() {
@@ -64,11 +79,15 @@ public class Robot extends Entity implements Cloneable {
     }
 
     public File getFile() {
-        return file;
+        return this.file;
     }
 
-    public void setFile(int file) {
-        this.file = new File(file);
+    public void setFile(File file) {
+        this.file = file;
+        this.getRegister("F").setValue(file.getId());
+        if(file.equals(null)){
+            this.getRegister("F").setValue(0);
+        }
     }
 
     public void setX(int x) {
@@ -177,6 +196,70 @@ public class Robot extends Entity implements Cloneable {
     }
 
     /**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * divise la valeur de la source1 par la source2 inscrit le resultat dans la valeur du registre de destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void divi(Object source1, Object source2, Register dest){
+        int valueA, valueB;
+
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int a = (int) source1;
+            valueA = a;
+        }
+
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int b = (int) source2;
+            valueB = b;
+        }
+
+        int res = Math.max(Math.min(valueA / valueB,9999), -9999);
+        dest.setValue(res);
+
+    }
+
+    /**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * divise (modulo) la valeur de la source1 par la source2 inscrit le reste dans la valeur du registre de destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void modi(Object source1, Object source2, Register dest){
+        int valueA, valueB;
+
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int a = (int) source1;
+            valueA = a;
+        }
+
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int b = (int) source2;
+            valueB = b;
+        }
+
+        int res = Math.max(Math.min(valueA % valueB,9999), -9999);
+        dest.setValue(res);
+
+    }
+
+    /**
      * Copie la valeur de source dans la valeur de dest
      * @param source Valeur source de type Register ou Int
      * @param dest  Register avec la valeur à modifier
@@ -213,6 +296,8 @@ public class Robot extends Entity implements Cloneable {
     //         jump(numLines);
     //     }
     // }
+
+
 
 
     /**
@@ -256,13 +341,13 @@ public class Robot extends Entity implements Cloneable {
         
         switch (instruction.getName()) {
             case "ADDI":
-                addi(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
+                addi(instruction.getArgumentA(), instruction.getArgumentB(), instruction.getDestRegister());
                 break;
             case "MULI":
-                muli(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
+                muli(instruction.getArgumentA(), instruction.getArgumentB(), instruction.getDestRegister());
                 break;
             case "SUBI":
-                subi(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
+                subi(instruction.getArgumentA(), instruction.getArgumentB(), instruction.getDestRegister());
                 break;
             case "COPY":
                 copy(instruction.getSourceRegister(), instruction.getDestRegister());
@@ -289,17 +374,19 @@ public class Robot extends Entity implements Cloneable {
                 link(instruction.getLinkNumber());
                 break;
             case "GRAB":
-                grab(getFile());
+                grab(instruction.getFile());
+                break;
             case "DROP":
-                drop(getFile());
+                drop();
+                break;
             case "TEST EOF":
                 test_eof(getFile());
                     //fin arthur
             case "DIVI":
-                divi(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
+                divi(instruction.getArgumentA(), instruction.getArgumentB(), instruction.getDestRegister());
                 
             case "MODI":
-                modi(instruction.getRegisterA(),instruction.getRegisterB(),instruction.getDestRegister());
+                modi(instruction.getArgumentA(),instruction.getArgumentB(),instruction.getDestRegister());
 
             /*j'ai pas encore fait toutes les instructions demandés  */
 
@@ -333,36 +420,6 @@ public class Robot extends Entity implements Cloneable {
         return registers;
     }
 
-    public void divi(Register registerA, Register registerB, Register destRegister) {
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-    
-        if (valueB == 0) {
-            throw new IllegalArgumentException("you can't devise by zero");
-        }
-    
-        int result = Math.max(Math.min(valueA / valueB, 9999), -9999);
-        setRegisterValue(destRegister.getName(), result);
-    }
-
-
-
-
-    public void modi(Register registerA,Register registerB,Register destRegister){
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-    
-        if (valueB == 0) {
-            throw new IllegalArgumentException("you can't devise by zero ");
-        }
-    
-        int result = valueA % valueB;
-        setRegisterValue(destRegister.getName(), result);
-    }
-
-
-
-
 
     private int getRegisterValue(Register register) {
         Object value = register.getValue();
@@ -376,20 +433,33 @@ public class Robot extends Entity implements Cloneable {
     }
 
 
-
     private void setRegisterValue(String registerName, int value) {
-    Register register = getRegister(registerName);
-    register.setValue(value);
+        Register register = getRegister(registerName);
+        register.setValue(value);
     }
     /*each Exa can hold a file which can contain values numerical ones or Strings */
 
     private void grab(File file){
-        this.setRegisterValue("F",file.getId());
+        if(this.getRegisterValue(getRegister("F")) == 0){
+            if(this.getCurrentPiece().getListFilesDansPiece().contains(file)){ //le robot ne peut grab un fichier que s'il est dans la même piece que le robot
+                this.getCurrentPiece().retirerEntity(file);
+                this.setFile(file);
+            } else {
+                throw new IllegalArgumentException("fichier n'est pas dans la même pièce que le robot");
+            }
+        }
     }
 
     /*if an Exa  dropes his file it means that the F regoister will point to null*/ 
-    private void drop(File file){
-        this.setRegisterValue("F",0);
+    private void drop(){
+        if(this.getRegister("F").getValue()==0){ //ne peut pas drop un fichier qu'il ne tient pas
+            throw new IllegalArgumentException("ne peut pas drop un fichier car le robot n'en tient pas");
+        } else {
+            this.getCurrentPiece().ajouterEntity(this.getFile(), new Point(0, 0));
+            this.file = null;
+            this.setRegisterValue("F",0);
+        }
+
     }
 
     public void test_eof(File file) {

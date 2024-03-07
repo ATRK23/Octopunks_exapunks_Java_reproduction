@@ -82,7 +82,7 @@ public class Instruction {
         return this.arguments.get(i);
     }
 
-    public Register getRegisterA() {
+    /*public Register getRegisterA() {
         switch(this.name) {
             case "ADDI":
             case "SUBI":
@@ -95,7 +95,7 @@ public class Instruction {
             default:
                 return null;
         }
-    }  
+    }  */
 
     /**
      * Renvoie un Register ou un int ou un file en fonction du premier argument de l'instruction
@@ -124,7 +124,7 @@ public class Instruction {
                             throw new IllegalArgumentException("Premier argument invalide "+ arg +" pour l'instruction "+this.getName());
                         }
                         if(File.existe(n)){
-                            File f = File.rechercherFileById(n);
+                            File f = File.findFileById(n);
                             return f;
                         }
                         return n;
@@ -160,7 +160,7 @@ public class Instruction {
                             throw new IllegalArgumentException("Premier argument invalide "+ arg +" pour l'instruction "+this.getName());
                         }
                         if(File.existe(n)){
-                            File f = File.rechercherFileById(n);
+                            File f = File.findFileById(n);
                             return f;
                         }
                         return n;
@@ -170,7 +170,7 @@ public class Instruction {
         }
     }
 
-    public Register getRegisterB() {
+    /*public Register getRegisterB() {
         switch (this.name) {
             case "ADDI":
             case "SUBI":
@@ -180,6 +180,28 @@ public class Instruction {
             case "COPY":
             Register r = Register.findRegisterByName(arguments.get(1));
             return r;     
+            default:
+                return null;
+        }
+    }*/
+
+    public File getFile(){
+        switch(this.name){
+            case "DROP":
+                File f = this.getRobot().getFile();
+                return f;
+            case "GRAB":
+                int n =-1;
+                try {
+                    n = Integer.parseInt(arguments.get(0));
+                } catch (NumberFormatException e){
+                    throw new IllegalArgumentException("Premier argument invalide "+ arguments.get(0) +" pour l'instruction "+this.getName());
+                }
+                if(File.existe(n)){
+                    File f2 = File.findFileById(n);
+                    return f2;
+                }
+                return null;
             default:
                 return null;
         }

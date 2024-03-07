@@ -43,8 +43,13 @@ public class Piece {
                     if(e instanceof Robot){
                         Robot r = (Robot) e;
                         if(r.getFile()!=null){
-                            System.out.print("("+r.getFile().getId()+")");                        }
+                            System.out.print("("+r.getFile().getId()+")");
                         }
+                    }
+                    if(e instanceof File){
+                        File f = (File) e;
+                        System.out.print("("+f.getId()+")");
+                    }
                 } else {
                     System.out.print("_");
                 }
@@ -108,7 +113,9 @@ public class Piece {
             } 
         }
         if (grid[coord.getX()][coord.getY()] != null) {
-            throw new IllegalArgumentException("Il y a deja une entité à ces coordonnées");
+            Point p = chercherDeLaPlace();
+            grid[p.getX()][p.getY()] = e;
+            return entities.add(e);
         } else {
             grid[coord.getX()][coord.getY()] = e;
             e.setCoord(coord);
@@ -214,6 +221,23 @@ public class Piece {
         for(Entity e : entities){
             if(e instanceof Porte){
                 res.add((Porte) e);
+            }
+        }
+        return res;
+    }
+
+    /**
+     * Renvoie une liste des portes dans la pièce.
+     * 
+     * @return La liste des portes dans la pièce.
+     * 
+     * @pure
+     */
+    public ArrayList<File> getListFilesDansPiece() {
+        ArrayList<File> res = new ArrayList<>();
+        for(Entity e : entities){
+            if(e instanceof File){
+                res.add((File) e);
             }
         }
         return res;

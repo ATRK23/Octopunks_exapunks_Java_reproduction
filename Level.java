@@ -83,7 +83,7 @@ public class Level {
             System.out.println("Le niveau est vide.");
             return;
         }
-
+        System.out.println("=====================================================================");
         for(int i=0; i<pieces.size();i++){ //afficher les pieces et les link
             Piece currentPiece=pieces.get(i);
             System.out.println();

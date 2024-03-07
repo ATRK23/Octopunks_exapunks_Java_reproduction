@@ -45,6 +45,7 @@ public class File extends Entity {
         this.piece = piece;
         this.coord = coord;
         piece.ajouterEntity(this, coord);
+        instances.add(this);
     }
 
     /**
@@ -159,7 +160,7 @@ public class File extends Entity {
         return instances;
     }
 
-    public static File rechercherFileById(int id){
+    public static File findFileById(int id){
         for(File instance : instances){
             if(instance.getId() == id){
                 return instance;
@@ -170,7 +171,7 @@ public class File extends Entity {
     }
 
     public static boolean existe(int id){
-        if(rechercherFileById(id) != null) return true;
+        if(findFileById(id) != null) return true;
         return false;
     }
     

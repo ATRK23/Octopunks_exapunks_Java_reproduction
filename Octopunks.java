@@ -17,16 +17,16 @@ public class Octopunks {
         Piece piece3 = new Piece("Piece3", 5, PieceType.NONE);
         Piece piece4 = new Piece("Piece4", 5, PieceType.ARRIVEE);
 
-        File fichier1 = new File(1);
+        File fichier1 = new File(1,piece1, new Point(3, 0));
 
-        Robot a = new Robot("XA", piece1, new Point(2, 2), fichier1);
+        Robot a = new Robot("XA", piece1, new Point(2, 2));
 
         //Constructeur porte : (Nom, link, piece 1, coordonnées piece 1, piece 2, coordonnées piece 2)
         new Porte("P1", 10, piece1, new Point(4, 4), piece2, new Point(0,0));
         new Porte("P2", 20, piece2, new Point(4, 4), piece3, new Point(0,0));
         new Porte("P3", 30, piece3, new Point(4, 4), piece4, new Point(0,0));
 
-        piece2.ajouterEntity(fichier1, new Point(1, 3));
+        File fichier2 = new File(2, piece2, new Point(1, 3));
         
         lvl1.addPiece(piece1); //tres important que les addPiece soit dans l'ordre
         lvl1.addPiece(piece2);
@@ -82,14 +82,8 @@ public class Octopunks {
         for(Robot r : niveau.getAllRobotsInLevel()){
             ArrayList<Instruction> instructions = new ArrayList<>(AssembleurParser.demanderInstructions(r));
             for(Instruction i : instructions){
-                if(i.getName().equals("LINK")) {
-                    r.link(i.getLinkNumber());
-                }
-                System.out.print(i.getName()+" ");
-                for(String s : i.getArguments()){
-                    System.out.print(s+" ");
-                }
-                System.out.println();
+                r.executeInstruction(i);
+                niveau.afficherLevel();
             }
         }
         clearConsole();

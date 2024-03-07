@@ -69,7 +69,7 @@ public class AssembleurParser {
     private static boolean isValidOperator(String operator) {
         return operator.equals("ADDI") || operator.equals("SUBI") || operator.equals("MULI") ||
                operator.equals("DIVI") || operator.equals("MODI") || operator.equals("COPY") ||
-               operator.equals("LINK");
+               operator.equals("LINK") || operator.equals("DROP") || operator.equals("GRAB");
     }
 
 
