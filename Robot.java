@@ -7,33 +7,30 @@ import java.util.Iterator;
 
 public class Robot implements Cloneable {
     private List<Register> registers;  
-    private List<Instruction> instructions; 
-    private int[][] memoryGrid;
+    private List<Instruction2> instructions; 
+    private Host currentHost;
     private File file ;
     private int x;
     private int y;
     private int programCounter ;
     
-    public Robot(int[][] memoryGrid, int x, int y, File file) {
+    public Robot(Host currentHost, int x, int y, File file) {
         this.registers = new ArrayList<>();
         this.registers.add(new Register(0,"T"));
         this.registers.add(new Register(0,"X"));
         this.registers.add(new Register(file,"F"));
-        this.memoryGrid = memoryGrid;
+        this.currentHost = currentHost;
         this.x = x;
         this.y = y;
         this.programCounter = 0;
     }
 
-
-
-
-    public int[][] getMemoryGrid() {
-        return memoryGrid;
+    public Host getCurrentHost() {
+        return currentHost;
     }
 
-    public void setMemoryGrid(int[][] memoryGrid) {
-        this.memoryGrid = memoryGrid;
+    public void setCurrentHost(Host currentHost) {
+        this.currentHost = currentHost;
     }
 
     public int getFile() {
@@ -105,12 +102,22 @@ public class Robot implements Cloneable {
             jump(numLines);
         }
     }
+/**
+     * Moves the robot to the specified port on the current host.
+     *
+     * @param port The port number to move to.
+     * @requires port must be between 0 and 3 inclusive.
+     * @throws IllegalArgumentException If the port is invalid.
+     */
+    public void moveToPort(int port) {
+        if (port < 0 || port > 3) {
+            throw new IllegalArgumentException("Invalid port number: ");
+        }
 
-    public void link(int linkNumber) {
-        // Assuming linkNumber is the index of the link in the memoryGrid
         int newX = x;
         int newY = y;
-        switch (linkNumber) {
+
+        switch (port) {
             case 0:
                 newX--;
                 break;
@@ -124,18 +131,34 @@ public class Robot implements Cloneable {
                 newY--;
                 break;
             default:
-                throw new IllegalArgumentException("Invalid link number");
+                throw new IllegalArgumentException("Invalid port number: " );
         }
-        if (newX >= 0 && newX < 5 && newY >= 0 && newY < 5) {
+
+        if (isValidMove(newX, newY)) {
             x = newX;
             y = newY;
         } else {
-            throw new IllegalArgumentException("Invalid link destination");
+            throw new IllegalArgumentException("Invalid port destination: out of bounds or occupied space");
         }
     }
 
+    /**
+     * Changes the robot's position based on the given port number.
+     *
+     * @param portNumber The port number to follow.
+     * @requires portNumber must be a valid port number.
+     * @throws IllegalArgumentException If the port number is not valid.
+     */
+    public void link(int portNumber) {
+        moveToPort(portNumber);
+    }
 
-    public void executeInstruction(Instruction instruction) {
+    private boolean isValidMove(int newX, int newY) {
+        return newX >= 0 && newX < currentHost.getGridSize() && newY >= 0 && newY < currentHost.getGridSize() && currentHost.getMemoryGrid()[newX][newY] == 0;
+    }
+
+
+    public void executeInstruction(Instruction2 instruction) {
 
         /*les getters que j'ai fait ici dans le switch vont etre définis dans  la classe instructions de benoit */
         switch (instruction.getName()) {
@@ -291,9 +314,7 @@ public class Robot implements Cloneable {
     }
 
     
-    public int getProgramSize() {
-        return memoryGrid.length;
-    }
+
 
     
     @Override
