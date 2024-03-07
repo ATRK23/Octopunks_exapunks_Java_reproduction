@@ -17,7 +17,7 @@ public class Octopunks {
         Piece piece3 = new Piece("Piece3", 5, PieceType.NONE);
         Piece piece4 = new Piece("Piece4", 5, PieceType.ARRIVEE);
 
-        File fichier1 = new File(1,piece1, new Point(3, 0));
+        File fichier1 = new File(-1,piece1, new Point(3, 0));
 
         Robot a = new Robot("XA", piece1, new Point(2, 2));
 
@@ -26,7 +26,7 @@ public class Octopunks {
         new Porte("P2", 20, piece2, new Point(4, 4), piece3, new Point(0,0));
         new Porte("P3", 30, piece3, new Point(4, 4), piece4, new Point(0,0));
 
-        File fichier2 = new File(2, piece2, new Point(1, 3));
+        File fichier2 = new File(-2, piece2, new Point(1, 3));
         
         lvl1.addPiece(piece1); //tres important que les addPiece soit dans l'ordre
         lvl1.addPiece(piece2);
@@ -85,11 +85,7 @@ public class Octopunks {
                 r.executeInstruction(i);
                 niveau.afficherLevel();
             }
-        }
-        clearConsole();
-        niveau.afficherLevel();
-        
-
+        } // il manque le 'pas' d'instruction ICI à relier aux boutons de l'interface graphique
     }
 
 

@@ -166,8 +166,7 @@ public class File extends Entity {
                 return instance;
             }
         }
-        System.err.println("Le fichier "+ id +" n'existe pas");
-        return null;
+        return null; //le fichier n'existe pas
     }
 
     public static boolean existe(int id){

@@ -107,29 +107,27 @@ public class Robot extends Entity implements Cloneable {
      * @param dest De type Register, la destination
      */
     public void addi(Object source1, Object source2, Register dest){
-        int valueA, valueB;
+        int valueA=0, valueB=0;
 
         if(source1 instanceof Register){
             Register a = (Register) source1;
             valueA = a.getValue();
         } else {
-            int a = (int) source1;
-            valueA = a;
+            int num = (Integer) source1;
+            valueA = num;
         }
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
             valueB = b.getValue();
         } else {
-            int b = (int) source2;
-            valueB = b;
+            int num = (Integer) source2;
+            valueB = num;
         }
 
         int res = Math.max(Math.min(valueA + valueB,9999), -9999);
         dest.setValue(res);
-
     }
-
 
     /**
      * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
@@ -146,16 +144,16 @@ public class Robot extends Entity implements Cloneable {
             Register a = (Register) source1;
             valueA = a.getValue();
         } else {
-            int a = (int) source1;
-            valueA = a;
+            int num = (Integer) source1;
+            valueA = num;
         }
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
             valueB = b.getValue();
         } else {
-            int b = (int) source2;
-            valueB = b;
+            int num = (Integer) source2;
+            valueB = num;
         }
 
         int res = Math.max(Math.min(valueA * valueB,9999), -9999);
@@ -178,16 +176,16 @@ public class Robot extends Entity implements Cloneable {
             Register a = (Register) source1;
             valueA = a.getValue();
         } else {
-            int a = (int) source1;
-            valueA = a;
+            int num = (Integer) source1;
+            valueA = num;
         }
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
             valueB = b.getValue();
         } else {
-            int b = (int) source2;
-            valueB = b;
+            int num = (Integer) source2;
+            valueB = num;
         }
 
         int res = Math.max(Math.min(valueA - valueB,9999), -9999);
@@ -210,16 +208,16 @@ public class Robot extends Entity implements Cloneable {
             Register a = (Register) source1;
             valueA = a.getValue();
         } else {
-            int a = (int) source1;
-            valueA = a;
+            int num = (Integer) source1;
+            valueA = num;
         }
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
             valueB = b.getValue();
         } else {
-            int b = (int) source2;
-            valueB = b;
+            int num = (Integer) source2;
+            valueB = num;
         }
 
         int res = Math.max(Math.min(valueA / valueB,9999), -9999);
@@ -242,16 +240,16 @@ public class Robot extends Entity implements Cloneable {
             Register a = (Register) source1;
             valueA = a.getValue();
         } else {
-            int a = (int) source1;
-            valueA = a;
+            int num = (Integer) source1;
+            valueA = num;
         }
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
             valueB = b.getValue();
         } else {
-            int b = (int) source2;
-            valueB = b;
+            int num = (Integer) source2;
+            valueB = num;
         }
 
         int res = Math.max(Math.min(valueA % valueB,9999), -9999);
@@ -271,8 +269,8 @@ public class Robot extends Entity implements Cloneable {
             Register a = (Register) source;
             value = a.getValue();
         } else {
-            int a = (int) source;
-            value = a;
+            int num = (Integer) source;
+            value = num;
         }
 
         dest.setValue(value);
@@ -381,12 +379,15 @@ public class Robot extends Entity implements Cloneable {
                 break;
             case "TEST EOF":
                 test_eof(getFile());
+                break;
                     //fin arthur
             case "DIVI":
                 divi(instruction.getArgumentA(), instruction.getArgumentB(), instruction.getDestRegister());
+                break;
                 
             case "MODI":
                 modi(instruction.getArgumentA(),instruction.getArgumentB(),instruction.getDestRegister());
+                break;
 
             /*j'ai pas encore fait toutes les instructions demandés  */
 
