@@ -1,91 +1,280 @@
-import java.util.Arrays;
-import java.util.List;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
 
 
-public class Robot implements Cloneable {
+public class Robot extends Entity implements Cloneable {
     private List<Register> registers;  
     private List<Instruction> instructions; 
     private int[][] memoryGrid;
     private File file ;
-    private int x;
-    private int y;
+    private Point coordonnees;
+    private Piece currentPiece;
     private int programCounter ;
+    private String name;
     
-    public Robot(int[][] memoryGrid, int x, int y, File file) {
+    public Robot(/*int[][] memoryGrid, */String name, Piece currentPiece, Point coordonnees, File file) {
         this.registers = new ArrayList<>();
         this.registers.add(new Register(0,"T"));
         this.registers.add(new Register(0,"X"));
         this.registers.add(new Register(file,"F"));
-        this.memoryGrid = memoryGrid;
-        this.x = x;
-        this.y = y;
+        this.name = name;
+        //this.memoryGrid = memoryGrid;
+        this.currentPiece=currentPiece;
+        this.coordonnees = coordonnees;
+        currentPiece.ajouterEntity(this, coordonnees);
         this.programCounter = 0;
+        this.file = file;
     }
 
+    public Robot(/*int[][] memoryGrid, */String name, Piece currentPiece, Point coordonnees) {
+        this.registers = new ArrayList<>();
+        this.registers.add(new Register(0,"T"));
+        this.registers.add(new Register(0,"X"));
+        this.registers.add(new Register(0,"F"));
+        this.name = name;
+        //this.memoryGrid = memoryGrid;
+        this.currentPiece=currentPiece;
+        this.coordonnees = coordonnees;
+        currentPiece.ajouterEntity(this, coordonnees);
+        this.programCounter = 0;
+        this.file = null;
+    }
 
-
-
-    public int[][] getMemoryGrid() {
+    /*public int[][] getMemoryGrid() {
         return memoryGrid;
     }
 
     public void setMemoryGrid(int[][] memoryGrid) {
         this.memoryGrid = memoryGrid;
+    }*/
+
+    public Piece getCurrentPiece(){
+        return currentPiece;
     }
 
-    public int getFile() {
-        return file.getId();
+    public boolean setCurrentPiece(Piece piece){
+        if(currentPiece.equals(piece)) return true;
+        /*if(piece.ajouterEntity(this, coordonnees)){
+            currentPiece.retirerEntity(this);
+            currentPiece=piece;
+            return true;
+        }*/
+        Point destCoord = piece.chercherDeLaPlace();
+        if(destCoord != null){
+            if(currentPiece.retirerEntity(this)){
+                if(piece.ajouterEntity(this, destCoord)){
+                    currentPiece=piece;
+                return true;
+                }
+            }
+        }
+        return false;
     }
 
-    public void setFile(int file) {
-        this.file = new File(file);
+
+    public String getName(){
+        return name;
     }
 
-    public int getX() {
-        return x;
+    public File getFile() {
+        return this.file;
+    }
+
+    public void setFile(File file) {
+        this.file = file;
+        this.getRegister("F").setValue(file.getId());
+        if(file.equals(null)){
+            this.getRegister("F").setValue(0);
+        }
     }
 
     public void setX(int x) {
-        this.x = x;
-    }
-
-    public int getY() {
-        return y;
+        this.coordonnees.x = x;
     }
 
     public void setY(int y) {
-        this.y = y;
+        this.coordonnees.y = y;
     }
 
+    /**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * Additionne les valeurs des deux sources et l'inscrit dans la valeur de la destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void addi(Object source1, Object source2, Register dest){
+        int valueA=0, valueB=0;
 
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int num = (Integer) source1;
+            valueA = num;
+        }
 
-    public void addi(Register registerA, Register registerB, Register destRegister) {
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-        int result = Math.max(Math.min(valueA + valueB,9999), -9999);
-        setRegisterValue(destRegister.getName(), result);
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int num = (Integer) source2;
+            valueB = num;
+        }
+
+        int res = Math.max(Math.min(valueA + valueB,9999), -9999);
+        dest.setValue(res);
     }
 
-    public void muli(Register registerA, Register registerB, Register destRegister) {
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-        int result = Math.max(Math.min(valueA * valueB, 9999), -9999);
-        setRegisterValue(destRegister.getName(), result);
+    /**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * Multiplie les valeurs des deux sources et l'inscrit dans la valeur de la destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void muli(Object source1, Object source2, Register dest){
+        int valueA, valueB;
+
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int num = (Integer) source1;
+            valueA = num;
+        }
+
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int num = (Integer) source2;
+            valueB = num;
+        }
+
+        int res = Math.max(Math.min(valueA * valueB,9999), -9999);
+        dest.setValue(res);
+
     }
 
-    public void subi(Register registerA, Register registerB, Register destRegister) {
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-        int result = Math.max(Math.min(valueA - valueB, 9999), -9999);
-        setRegisterValue(destRegister.getName(), result);
+/**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * Soustrait les valeurs des deux sources et l'inscrit dans la valeur de la destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void subi(Object source1, Object source2, Register dest){
+        int valueA, valueB;
+
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int num = (Integer) source1;
+            valueA = num;
+        }
+
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int num = (Integer) source2;
+            valueB = num;
+        }
+
+        int res = Math.max(Math.min(valueA - valueB,9999), -9999);
+        dest.setValue(res);
+
     }
 
-    public void copy(Register sourceRegister, Register destRegister) {
-        int value = getRegisterValue(sourceRegister);
-        setRegisterValue(destRegister.getName(), value);
+    /**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * divise la valeur de la source1 par la source2 inscrit le resultat dans la valeur du registre de destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void divi(Object source1, Object source2, Register dest){
+        int valueA, valueB;
+
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int num = (Integer) source1;
+            valueA = num;
+        }
+
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int num = (Integer) source2;
+            valueB = num;
+        }
+
+        int res = Math.max(Math.min(valueA / valueB,9999), -9999);
+        dest.setValue(res);
+
+    }
+
+    /**
+     * Prends deux Register et/ou Int comme sources ainsi qu'un Register comme destination
+     * divise (modulo) la valeur de la source1 par la source2 inscrit le reste dans la valeur du registre de destination
+     * 
+     * @param source1 De type Register ou int seulement, la première source
+     * @param source2 De type Register ou int seulement, la seconde source
+     * @param dest De type Register, la destination
+     */
+    public void modi(Object source1, Object source2, Register dest){
+        int valueA, valueB;
+
+        if(source1 instanceof Register){
+            Register a = (Register) source1;
+            valueA = a.getValue();
+        } else {
+            int num = (Integer) source1;
+            valueA = num;
+        }
+
+        if(source2 instanceof Register){
+            Register b = (Register) source2;
+            valueB = b.getValue();
+        } else {
+            int num = (Integer) source2;
+            valueB = num;
+        }
+
+        int res = Math.max(Math.min(valueA % valueB,9999), -9999);
+        dest.setValue(res);
+
+    }
+
+    /**
+     * Copie la valeur de source dans la valeur de dest
+     * @param source Valeur source de type Register ou Int
+     * @param dest  Register avec la valeur à modifier
+     */
+    public void copy(Object source, Register dest){
+        int value;
+
+        if(source instanceof Register){
+            Register a = (Register) source;
+            value = a.getValue();
+        } else {
+            int num = (Integer) source;
+            value = num;
+        }
+
+        dest.setValue(value);
+
     }
 
 
@@ -100,78 +289,105 @@ public class Robot implements Cloneable {
         programCounter = newProgramCounter;
     }
     
-    public void fjump(int numLines) {
-        if (getRegister("T").getValue().equals("0")) {
-            jump(numLines);
+    // public void fjump(int numLines) {
+    //     if (getRegister("T").getValue().equals("0")) {
+    //         jump(numLines);
+    //     }
+    // }
+
+
+
+
+    /**
+     * Fait passer le robot par la porte spécifiée
+     * 
+     * @param linkNumber numéro identifiant de la porte par laquelle on veut passer
+     */
+    public void link(int linkNumber){
+        Piece currentPiece = getCurrentPiece();
+
+        for (Entity e : currentPiece.getEntities()){
+            if(e instanceof Porte) {
+                Porte porte = (Porte) e;
+
+                if(porte.getlinkNumber() == linkNumber){
+
+                    Piece destination = porte.getPieceDestination(currentPiece);
+                    if(destination!=null){
+                        if(!(setCurrentPiece(destination))){
+                            throw new IllegalStateException("Impossible de deplacer le robot dans la piece pointée par la porte (pas de place ?)");
+                        } else {
+                            int temp = porte.getlinkNumber();
+                            porte.setLinkNumber(porte.getOldLinkNumber());
+                            porte.setOldLinkNumber(temp);
+                            return;
+                        }
+
+                    } else {
+                        throw new IllegalStateException("la pièce n'existe pas");
+                    }
+                }
+            }
         }
+        throw new IllegalArgumentException("Aucune porte accessible avec le numéro spécifié");
     }
 
-    public void link(int linkNumber) {
-        // Assuming linkNumber is the index of the link in the memoryGrid
-        int newX = x;
-        int newY = y;
-        switch (linkNumber) {
-            case 0:
-                newX--;
-                break;
-            case 1:
-                newY++;
-                break;
-            case 2:
-                newX++;
-                break;
-            case 3:
-                newY--;
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid link number");
-        }
-        if (newX >= 0 && newX < 5 && newY >= 0 && newY < 5) {
-            x = newX;
-            y = newY;
-        } else {
-            throw new IllegalArgumentException("Invalid link destination");
-        }
-    }
 
-
-    public void executeInstruction(Instruction instruction) {
+    public <T extends Instruction> void executeInstruction(T instruction) {
 
         /*les getters que j'ai fait ici dans le switch vont etre définis dans  la classe instructions de benoit */
+        
         switch (instruction.getName()) {
             case "ADDI":
-                addi(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
+                addi(instruction.getArgumentA(), instruction.getArgumentB(), instruction.getDestRegister());
                 break;
             case "MULI":
-                muli(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
+                muli(instruction.getArgumentA(), instruction.getArgumentB(), instruction.getDestRegister());
                 break;
             case "SUBI":
-                subi(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
+                subi(instruction.getArgumentA(), instruction.getArgumentB(), instruction.getDestRegister());
                 break;
             case "COPY":
                 copy(instruction.getSourceRegister(), instruction.getDestRegister());
                 break;
+
+                 //arthur
             case "JUMP":
-                jump(instruction.getNumLines());
+                if (instruction instanceof JumpInstruction){
+                    jump(((JumpInstruction) instruction).getNumLines());
+                } else {
+                    //erreur, getNumLines appartient à JumpInstruction, une sous-classe de Instruction.
+                    throw new IllegalArgumentException("Instruction JUMP doit etre de type JumpInstruction");
+                }
                 break;
             case "FJUMP":
-                fjmp(instruction.getNumLines());
+                if (instruction instanceof JumpInstruction){
+                    jump(((JumpInstruction) instruction).getNumLines());
+                } else {
+                    //erreur, getNumLines appartient à JumpInstruction, une sous-classe de Instruction.
+                    throw new IllegalArgumentException("Instruction FJUMP doit etre de type JumpInstruction");
+                }
                 break;
             case "LINK":
                 link(instruction.getLinkNumber());
                 break;
-
             case "GRAB":
                 grab(instruction.getFile());
+                break;
             case "DROP":
-                drop(instruction.getFile());
+                drop();
+                break;
             case "TEST EOF":
-                test_eof(instruction.getFile());
+                test_eof(getFile());
+                break;
+                    //fin arthur
             case "DIVI":
-                divi(instruction.getRegisterA(), instruction.getRegisterB(), instruction.getDestRegister());
+                divi(instruction.getArgumentA(), instruction.getArgumentB(), instruction.getDestRegister());
+                break;
                 
             case "MODI":
-                modi(instruction.getRegisterA(),instruction.getRegisterB(),instruction.getDestRegister());
+                modi(instruction.getArgumentA(),instruction.getArgumentB(),instruction.getDestRegister());
+                break;
 
             /*j'ai pas encore fait toutes les instructions demandés  */
 
@@ -192,9 +408,6 @@ public class Robot implements Cloneable {
      * @requires register doit être compris entre 0 et 2 inclus.
      * @throws IllegalArgumentException Si register n'est pas valide.
      */
-
-
-     
     public Register getRegister(String name) {
         for (Register register : registers) {
             if (register.getName().equals(name)) {
@@ -204,35 +417,9 @@ public class Robot implements Cloneable {
         throw new IllegalArgumentException("Invalid register name: " );
     }
 
-    public void divi(Register registerA, Register registerB, Register destRegister) {
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-    
-        if (valueB == 0) {
-            throw new IllegalArgumentException("you can't devise by zero");
-        }
-    
-        int result = Math.max(Math.min(valueA / valueB, 9999), -9999);
-        setRegisterValue(destRegister.getName(), result);
+    public List<Register> getRegisters(){
+        return registers;
     }
-
-
-
-
-    public void modi(Register registerA,Register registerB,Register destRegister){
-        int valueA = getRegisterValue(registerA);
-        int valueB = getRegisterValue(registerB);
-    
-        if (valueB == 0) {
-            throw new IllegalArgumentException("you can't devise by zero ");
-        }
-    
-        int result = valueA % valueB;
-        setRegisterValue(destRegister.getName(), result);
-    }
-
-
-
 
 
     private int getRegisterValue(Register register) {
@@ -247,20 +434,33 @@ public class Robot implements Cloneable {
     }
 
 
-
-    private void setRegisterValue(String registerName, Object value) {
-    Register register = getRegister(registerName);
-    register.setValue(value);
+    private void setRegisterValue(String registerName, int value) {
+        Register register = getRegister(registerName);
+        register.setValue(value);
     }
     /*each Exa can hold a file which can contain values numerical ones or Strings */
 
     private void grab(File file){
-
-    this.setRegisterValue("F",file.getId());
+        if(this.getRegisterValue(getRegister("F")) == 0){
+            if(this.getCurrentPiece().getListFilesDansPiece().contains(file)){ //le robot ne peut grab un fichier que s'il est dans la même piece que le robot
+                this.getCurrentPiece().retirerEntity(file);
+                this.setFile(file);
+            } else {
+                throw new IllegalArgumentException("fichier n'est pas dans la même pièce que le robot");
+            }
+        }
     }
+
     /*if an Exa  dropes his file it means that the F regoister will point to null*/ 
-    private void drop(File file){
-    this.setRegisterValue("F",0);
+    private void drop(){
+        if(this.getRegister("F").getValue()==0){ //ne peut pas drop un fichier qu'il ne tient pas
+            throw new IllegalArgumentException("ne peut pas drop un fichier car le robot n'en tient pas");
+        } else {
+            this.getCurrentPiece().ajouterEntity(this.getFile(), new Point(0, 0));
+            this.file = null;
+            this.setRegisterValue("F",0);
+        }
+
     }
 
     public void test_eof(File file) {
@@ -325,7 +525,13 @@ public class Robot implements Cloneable {
                 && registers.equals(other.registers)
                 && programCounter == other.programCounter;
     }
+
+    char getRepresentation() { //affichage terminal
+        return 'R';
+    }
 }
+
+
 
 
 
