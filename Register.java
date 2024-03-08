@@ -15,7 +15,7 @@ public class Register {
      * @param value
      * @param name
      */
-    public Register(int value,String name) {
+    public Register(int value, String name) {
         this.value = value;
         this.name = name ;
         instances.add(this);
