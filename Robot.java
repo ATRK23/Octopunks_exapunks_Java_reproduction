@@ -6,12 +6,12 @@ import java.util.Objects;
 
 public class Robot extends Entity implements Cloneable {
     private List<Register> registers;  
-    private List<Instruction> instructions; 
+    private ArrayList<Instruction> instructions; 
     private int[][] memoryGrid;
     private File file ;
     private Point coordonnees;
     private Piece currentPiece;
-    private int programCounter ;
+    private int programCounter; //sert d'index pour le parcours de la liste des instruction du robot
     private String name;
     
     public Robot(/*int[][] memoryGrid, */String name, Piece currentPiece, Point coordonnees, File file) {
@@ -24,8 +24,9 @@ public class Robot extends Entity implements Cloneable {
         this.currentPiece=currentPiece;
         this.coordonnees = coordonnees;
         currentPiece.ajouterEntity(this, coordonnees);
-        this.programCounter = 0;
+        this.programCounter = 0; //on commence toujours par la première instruction c-a-d celle a l'index 0
         this.file = file;
+        this.instructions = new ArrayList<>();
     }
 
     public Robot(/*int[][] memoryGrid, */String name, Piece currentPiece, Point coordonnees) {
@@ -38,8 +39,9 @@ public class Robot extends Entity implements Cloneable {
         this.currentPiece=currentPiece;
         this.coordonnees = coordonnees;
         currentPiece.ajouterEntity(this, coordonnees);
-        this.programCounter = 0;
+        this.programCounter = 0; //idem
         this.file = null;
+        this.instructions = new ArrayList<>();
     }
 
     /*public int[][] getMemoryGrid() {
@@ -50,10 +52,45 @@ public class Robot extends Entity implements Cloneable {
         this.memoryGrid = memoryGrid;
     }*/
 
+    /**
+     * 
+     * @return listes des instruction du robot
+     */
+    public ArrayList<Instruction> getInstructions(){
+        return this.instructions;
+    }
+
+    /**
+     * Ajoute l'instruction spécifiée à la fin de la liste des instructions du robot
+     * @param i Instruction à ajouter
+     */
+    public void addInstruction(Instruction i){
+        int size = this.getInstructions().size();
+        instructions.add(size-1, i);
+    }
+
+    /**
+     * Retire la première itération de l'instruction spécifiée dans la liste des instructions du robot
+     * @param i Instruction à retirer
+     * @return Vrai si on a reussi à retirer l'instruction 
+     */
+    public boolean removeInstruction(Instruction i){
+        return this.instructions.remove(i);
+    }
+
+    /**
+     * 
+     * @return La pièce dans laquelle se trouve le robot actuellement
+     */
     public Piece getCurrentPiece(){
         return currentPiece;
     }
 
+    /**
+     * Deplace le robot dans la pièce souhaitée (il gardera les même coordonnées)
+     * @param piece Piece dans laquelle deplacer le robot
+     * @return Vrai si succès
+     */
     public boolean setCurrentPiece(Piece piece){
         if(currentPiece.equals(piece)) return true;
         /*if(piece.ajouterEntity(this, coordonnees)){
@@ -73,11 +110,13 @@ public class Robot extends Entity implements Cloneable {
         return false;
     }
 
-
     public String getName(){
         return name;
     }
-
+    /**
+     * 
+     * @return Le fichier tenu par le robot
+     */
     public File getFile() {
         return this.file;
     }
@@ -332,6 +371,26 @@ public class Robot extends Entity implements Cloneable {
         throw new IllegalArgumentException("Aucune porte accessible avec le numéro spécifié");
     }
 
+
+    /**
+     * 
+     * @return Vrai si le robot à executé toutes ses instructions
+     */
+    public boolean aFini(){
+        return (programCounter != 0 && programCounter == getInstructions().size());
+    }
+
+    /**
+     * Execute la prochaine instruction (cad )
+     */
+    public void executePas(){
+        if(programCounter >= 0 && programCounter < getInstructions().size()){
+            executeInstruction(instructions.get(programCounter));
+            programCounter++;
+        } else {
+            System.out.println("Plus aucune instruction à executer");
+        }
+    }
 
     public <T extends Instruction> void executeInstruction(T instruction) {
 
