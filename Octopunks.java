@@ -146,6 +146,11 @@ public class Octopunks {
                     break;
                 }
             }
+            clearConsole();
+            clearConsole();
+            System.out.println();
+            System.out.println("===============================");
+            niveau.afficherLevel();
         }
     }
 

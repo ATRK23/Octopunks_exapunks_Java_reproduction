@@ -65,8 +65,7 @@ public class Robot extends Entity implements Cloneable {
      * @param i Instruction à ajouter
      */
     public void addInstruction(Instruction i){
-        int size = this.getInstructions().size();
-        instructions.add(size-1, i);
+        instructions.add(i);
     }
 
     /**

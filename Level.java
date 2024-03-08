@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -93,6 +94,7 @@ public class Level {
 
         int randomIndex = random.nextInt(robots.size());
         Robot randomRobot = robots.get(randomIndex);
+        Collections.shuffle(robots);
         if(!randomRobot.aFini() && !(randomRobot.equals(previousRobotPas))){
             randomRobot.executePas();
             previousRobotPas = randomRobot;
@@ -102,9 +104,11 @@ public class Level {
     public void runAsynchrone(){
         Random random = new Random();
         List<Robot> robots = getAllRobotsInLevel();
+        Collections.shuffle(robots);
 
         while(!(robots.isEmpty())){
             List<Robot> robotsBis = new ArrayList<>(robots);
+            Collections.shuffle(robotsBis);
             while(!(robotsBis.isEmpty())){
                 int randomIndex = random.nextInt(robotsBis.size());
                 Robot randomRobot = robotsBis.get(randomIndex); 
@@ -152,13 +156,14 @@ public class Level {
 
         //afficher les registres
         System.out.println();
-        for(Robot robot : this.getAllRobotsInLevel()){
-            System.out.println("__________Registres "+robot.getName()+"__________ :"); //mise en page
+        //for(Robot robot : this.getAllRobotsInLevel()){
+            //System.out.println("__________Registres "+robot.getName()+"__________ :"); //mise en page
             System.out.println();
             for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
                 for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
                     if(e instanceof Robot){ // Si c'est un robot,
                         Robot r = (Robot) e; // on cast
+                        System.out.println("__________Registres "+r.getName()+"__________ :"); //mise en page
                         for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
                             if(re.getName().equals("F")){
                                 System.out.print(re.getName()+" = ");
@@ -171,11 +176,12 @@ public class Level {
                                 System.out.print(re.getName()+" = "+re.getValue()+" ; "); //on affiche son nom = sa valeur
                             }
                         }
+                        System.out.println();
                     }
                 }
             }
             System.out.println(" ");System.out.println(" ");
-        }
+        //}
 
 
        
