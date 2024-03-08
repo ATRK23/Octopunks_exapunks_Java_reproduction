@@ -374,6 +374,14 @@ public class Robot extends Entity implements Cloneable {
 
     /**
      * 
+     * @return La prochaine instruction qui sera executée par executePas()
+     */
+    public Instruction getNextInstruction(){
+        return instructions.get(programCounter);
+    }
+
+    /**
+     * 
      * @return Vrai si le robot à executé toutes ses instructions
      */
     public boolean aFini(){

@@ -135,20 +135,20 @@ public class Instruction {
                 switch(arg){
                     case "T":
                     case "X":
-                        Register r = this.robot.getRegister(arg);
+                        Register r = this.robot.getRegister(arg); //si l'argument est "X" ou "T" on renvoie un argument de type registre du registre adéquois
                         return r;
-                    default:
+                    default: // Sinon si l'argument est de type String ou File
                         int n=0;
                         try {
-                            n = Integer.parseInt(arg);
+                            n = Integer.parseInt(arg); // on essaye de convertir le string en int
                         } catch (NumberFormatException e){
-                            throw new IllegalArgumentException("Premier argument invalide "+ arg +" pour l'instruction "+this.getName());
+                            throw new IllegalArgumentException("Premier argument invalide "+ arg +" pour l'instruction "+this.getName()); //si ça marhce pas c'est forcément un file
                         }
                         if(File.existe(n)){
-                            File f = File.findFileById(n);
+                            File f = File.findFileById(n); //on cherche et renvoie le fichier correspondant
                             return f;
                         }
-                        return n;
+                        return n; //return 0 ou le int converti sinon
                 }    
             default:
                 return null;

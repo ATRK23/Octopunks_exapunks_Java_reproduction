@@ -8,50 +8,9 @@ public class Octopunks {
 
     boolean victoire;
     public static void main(String[] args) {
-
-        //Creer Niveau 1============================================
-        Level lvl1 = new Level(1);
-
-        Piece piece1 = new Piece("Piece1", 5, PieceType.DEPART);
-        Piece piece2 = new Piece("Piece2", 5, PieceType.NONE);
-        Piece piece3 = new Piece("Piece3", 5, PieceType.NONE);
-        Piece piece4 = new Piece("Piece4", 5, PieceType.ARRIVEE);
-
-        File fichier1 = new File(-1,piece1, new Point(3, 0));
-
-        Robot a = new Robot("XA", piece1, new Point(2, 2));
-
-        //Constructeur porte : (Nom, link, piece 1, coordonnées piece 1, piece 2, coordonnées piece 2)
-        new Porte("P1", 10, piece1, new Point(4, 4), piece2, new Point(0,0));
-        new Porte("P2", 20, piece2, new Point(4, 4), piece3, new Point(0,0));
-        new Porte("P3", 30, piece3, new Point(4, 4), piece4, new Point(0,0));
-
-        File fichier2 = new File(-2, piece2, new Point(1, 3));
-        
-        lvl1.addPiece(piece1); //tres important que les addPiece soit dans l'ordre
-        lvl1.addPiece(piece2);
-        lvl1.addPiece(piece3);
-        lvl1.addPiece(piece4);
-        //Fin niveau 1=========================================
-
-
-        //Creer Niveau 2 ===========================================
-        Level lvl2 = new Level(2);
-        Piece p1 = new Piece("Piece 1", 5, PieceType.DEPART);
-        Piece p2 = new Piece("Piece 2", 5, PieceType.ARRIVEE);
-        new Porte("p1", 150, p1, new Point(2, 4), p2, new Point(0, 4));
-        Robot b = new Robot("XA",p1, new Point(0, 0), fichier1);
-        lvl2.addPiece(p1);
-        lvl2.addPiece(p2);
-        //FIN niveau 2 ======================================
-
-
-
         //demander un niveau a l'user ==============
         int niveauChoisi = demanderNiveau();
         //==========================================
-
-
         
         //mise en page
         clearConsole();
@@ -59,34 +18,81 @@ public class Octopunks {
         System.out.println("___________________________________________________________");
         System.out.println("C'est parti pour le niveau "+niveauChoisi+" !!");
 
-        switch(niveauChoisi){ // lancer le niveau choisi ==============================
+        switch(niveauChoisi){
             case 1:
+                //Creer Niveau 1============================================
+                Level lvl1 = new Level(1);
+
+                Piece piece1 = new Piece("Piece1", 5, PieceType.DEPART);
+                Piece piece2 = new Piece("Piece2", 5, PieceType.NONE);
+                Piece piece3 = new Piece("Piece3", 5, PieceType.NONE);
+                Piece piece4 = new Piece("Piece4", 5, PieceType.ARRIVEE);
+
+                File fichier1 = new File(-1,piece1, new Point(3, 0));
+
+                Robot a = new Robot("XA", piece1, new Point(2, 2));
+
+                //Constructeur porte : (Nom, link, piece 1, coordonnées piece 1, piece 2, coordonnées piece 2)
+                new Porte("P1", 10, piece1, new Point(4, 4), piece2, new Point(0,0));
+                new Porte("P2", 20, piece2, new Point(4, 4), piece3, new Point(0,0));
+                new Porte("P3", 30, piece3, new Point(4, 4), piece4, new Point(0,0));
+
+                File fichier2 = new File(-2, piece2, new Point(1, 3));
+        
+                lvl1.addPiece(piece1); //tres important que les addPiece soit dans l'ordre
+                lvl1.addPiece(piece2);
+                lvl1.addPiece(piece3);
+                lvl1.addPiece(piece4);
+                //Fin niveau 1=========================================
                 jouer(lvl1);
                 break;
+
             case 2:
-                jouer(lvl2); 
+                 //Creer Niveau 2 (test asynchrone)===========================================
+                Level lvl2 = new Level(2);
+                Piece p1 = new Piece("Piece 1", 5, PieceType.DEPART);
+                Piece p2 = new Piece("Piece 2", 5, PieceType.NONE);
+                Piece p3 = new Piece("Piece 3", 5, PieceType.ARRIVEE);
+
+                new Porte("p1", 150, p1, new Point(4, 4), p2, new Point(0, 0));
+                new Porte("p2", 250, p2, new Point(4, 4), p3, new Point(0, 0));
+
+                Robot b = new Robot("XA",p1, new Point(0, 0));
+                Robot c = new Robot("XB", p1, new Point(1, 0));
+
+                File f1 = new File(-1,p1, new Point(3, 0));
+                File f2 = new File(-1,p2, new Point(3, 0));
+
+                lvl2.addPiece(p1);
+                lvl2.addPiece(p2);
+                lvl2.addPiece(p3);
+                //FIN niveau 2 ======================================
+                jouer(lvl2);
                 break;
+
             default:
                 throw new IllegalArgumentException("Niveau inexistant ou invalide");
         }
-        //================================= /!\ ajouter autant de case que de niveau !!!
-
     }
     //fin main ========================================================================================================================
 
 
 
 
-    //methode pour lancer le niveau | boucle jusqu'a une sortie , pas fini
+    //methode pour lancer le niveau | boucle jusqu'a une sortie
     public static void jouer(Level niveau){
         niveau.afficherLevel();
-        for(Robot r : niveau.getAllRobotsInLevel()){
+
+        for(Robot r : niveau.getAllRobotsInLevel()){ //pour chaque robot on demande sa liste d'instruction (un robot a la fois)
             ArrayList<Instruction> instructions = new ArrayList<>(AssembleurParser.demanderInstructions(r));
             for(Instruction i : instructions){
-                r.executeInstruction(i);
-                niveau.afficherLevel();
+                r.addInstruction(i);
             }
-        } // il manque le 'pas' d'instruction ICI à relier aux boutons de l'interface graphique
+        }
+        System.out.println();
+        System.out.println("Tapez n'importe quoi ou appuyez sur Entrée pour passer au pas d'instruction suivant, Entrez RUN pour executez tous les pas d'instruction");
+        demanderPas(niveau);
+
     }
 
     //demander un niveau a lancer a l'user
@@ -118,6 +124,32 @@ public class Octopunks {
                 Pas de mémory leak car les deux fonction ci-dessus et ci-dessous s'executent direcement l'une après l'autre (la deuxieme ferme le scanner)*/
 
 
+    public static void demanderPas(Level niveau){
+        Scanner scanner = new Scanner(System.in);
+        while (true) {
+            System.out.print("");
+            if(scanner.hasNextLine()){
+                String inputLine = scanner.nextLine();
+                if (inputLine.equals("RUN")) {
+                    niveau.runAsynchrone();
+                    break; // Sort de la boucle si l'utilisateur entre END
+                }
+                niveau.pasAsynchrone();
+
+                int cpt=0;
+                for(Robot r : niveau.getAllRobotsInLevel()){
+                    if(!(r.aFini())){
+                        cpt++; //on incrémente s'il y a un robot qui n'a pas fini
+                    }
+                }
+                if(cpt == 0){ //si tous les robot on fini on arrête;
+                    break;
+                }
+            }
+        }
+    }
+
+    
     /**
      * Mise en page, clear la console
      */

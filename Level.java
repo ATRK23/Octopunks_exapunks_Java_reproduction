@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 /**
  * Un Level représent un niveau du jeu.
@@ -8,6 +10,7 @@ public class Level {
 
     private int id;
     private ArrayList<Piece> pieces; 
+    private Robot previousRobotPas;
     
     /**
      * Constructeur de la classe Level.
@@ -78,6 +81,46 @@ public class Level {
         return copy;
     }
 
+
+    public void pasRobot(Robot r){
+        r.executePas();
+    }
+
+
+    public void pasAsynchrone(){
+        Random random = new Random();
+        List<Robot> robots = getAllRobotsInLevel();
+
+        int randomIndex = random.nextInt(robots.size());
+        Robot randomRobot = robots.get(randomIndex);
+        if(!randomRobot.aFini() && !(randomRobot.equals(previousRobotPas))){
+            randomRobot.executePas();
+            previousRobotPas = randomRobot;
+        }
+    }
+
+    public void runAsynchrone(){
+        Random random = new Random();
+        List<Robot> robots = getAllRobotsInLevel();
+
+        while(!(robots.isEmpty())){
+            List<Robot> robotsBis = new ArrayList<>(robots);
+            while(!(robotsBis.isEmpty())){
+                int randomIndex = random.nextInt(robotsBis.size());
+                Robot randomRobot = robotsBis.get(randomIndex); 
+                if(randomRobot.aFini()){
+                    robotsBis.remove(randomRobot);
+                    robots.remove(randomRobot);
+                } else {
+                    randomRobot.executePas();
+                    robotsBis.remove(randomRobot);
+                }
+            }
+        }
+    }
+
+
+
     /**
      * Mise en page, affiche le niveau en entier, Pieces, registres inclus
      */
@@ -109,30 +152,33 @@ public class Level {
 
         //afficher les registres
         System.out.println();
-        System.out.println();
-        System.out.println("__________Registres__________ :"); //mise en page
-        System.out.println();
-
-        for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
-            for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
-                if(e instanceof Robot){ // Si c'est un robot,
-                    Robot r = (Robot) e; // on cast
-                    for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
-                        if(re.getName().equals("F")){
-                            System.out.print(re.getName()+" = ");
-                            if(re.getValue() == 0){
-                                System.out.print("Aucun ; ");
+        for(Robot robot : this.getAllRobotsInLevel()){
+            System.out.println("__________Registres "+robot.getName()+"__________ :"); //mise en page
+            System.out.println();
+            for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
+                for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
+                    if(e instanceof Robot){ // Si c'est un robot,
+                        Robot r = (Robot) e; // on cast
+                        for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
+                            if(re.getName().equals("F")){
+                                System.out.print(re.getName()+" = ");
+                                if(re.getValue() == 0){
+                                    System.out.print("Aucun ; ");
+                                } else {
+                                    System.out.print(re.getValue()+" ; ");
+                                }
                             } else {
-                                System.out.print(re.getValue()+" ; ");
+                                System.out.print(re.getName()+" = "+re.getValue()+" ; "); //on affiche son nom = sa valeur
                             }
-                        } else {
-                            System.out.print(re.getName()+" = "+re.getValue()+" ; "); //on affiche son nom = sa valeur
                         }
                     }
                 }
             }
+            System.out.println(" ");System.out.println(" ");
         }
-        System.out.println(" ");
+
+
+       
 
     }
 

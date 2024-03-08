@@ -103,7 +103,7 @@ public class AssembleurParser {
                 System.err.println("Le scanner n'a pas de prochaine ligne.");
             }
         }
-        scanner.close();
+        //scanner.close();
         return instructions;
     }
 }
