@@ -89,8 +89,6 @@ public class Octopunks {
                 r.addInstruction(i);
             }
         }
-        System.out.println();
-        System.out.println("Appuyez sur Entrée pour passer au pas d'instruction suivant, Entrez RUN pour executez tous les pas d'instruction");
         demanderPas(niveau);
 
     }
@@ -127,6 +125,8 @@ public class Octopunks {
     public static void demanderPas(Level niveau){
         Scanner scanner = new Scanner(System.in);
         while (true) {
+            System.out.println();
+            System.out.println("Appuyez sur Entrée pour passer au pas d'instruction suivant, Entrez RUN pour executez tous les pas d'instruction");
             System.out.print("");
             if(scanner.hasNextLine()){
                 String inputLine = scanner.nextLine();
