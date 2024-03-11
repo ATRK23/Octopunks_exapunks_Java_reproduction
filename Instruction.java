@@ -165,7 +165,7 @@ public class Instruction {
                 try {
                     n = Integer.parseInt(arguments.get(0));
                 } catch (NumberFormatException e){
-                    throw new IllegalArgumentException("Premier argument invalide "+ arguments.get(0) +" pour l'instruction "+this.getName());
+                    System.out.println("Premier argument invalide "+ arguments.get(0) +" pour l'instruction "+this.getName());
                 }
                 if(File.existe(n)){
                     File f2 = File.findFileById(n);

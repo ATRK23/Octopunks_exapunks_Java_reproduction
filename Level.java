@@ -10,8 +10,8 @@ import java.util.Random;
 public class Level {
 
     private int id;
-    private ArrayList<Piece> pieces; 
-    private Robot previousRobotPas;
+    private ArrayList<Piece> pieces;
+    private ArrayList<Robot> robotAExecuter;
     
     /**
      * Constructeur de la classe Level.
@@ -22,6 +22,7 @@ public class Level {
     public Level(int id){
         this.id = id;
         this.pieces = new ArrayList<>();
+        robotAExecuter=getAllRobotsInLevel();
     }
 
     /**
@@ -90,15 +91,32 @@ public class Level {
 
     public void pasAsynchrone(){
         Random random = new Random();
-        List<Robot> robots = getAllRobotsInLevel();
 
-        int randomIndex = random.nextInt(robots.size());
-        Robot randomRobot = robots.get(randomIndex);
-        Collections.shuffle(robots);
-        if(!randomRobot.aFini() && !(randomRobot.equals(previousRobotPas))){
-            randomRobot.executePas();
-            previousRobotPas = randomRobot;
+        if(robotAExecuter.isEmpty()){
+            robotAExecuter = getAllRobotsInLevel(); //reset
         }
+        List<Robot> robots = new ArrayList<>(robotAExecuter);
+        List<Robot> robots2 = new ArrayList<>(robots); //Sinon ConcurrentModificationException
+        for(Robot r : robots2){
+            if(r.aFini()){
+                robots.remove(r);
+                robotAExecuter.remove(r);
+            }
+        }
+
+        while(true && !robots.isEmpty()){
+            int randomIndex = random.nextInt(robots.size());
+            Collections.shuffle(robots);
+            Robot randomRobot = robots.get(randomIndex);
+
+            /*if(robots.size() > 1){
+                robotAExecuter.remove(randomRobot);
+            }*/
+            robotAExecuter.remove(randomRobot);
+            randomRobot.executePas();
+            break; 
+        }
+        
     }
 
     public void runAsynchrone(){
@@ -133,25 +151,33 @@ public class Level {
             System.out.println("Le niveau est vide.");
             return;
         }
-        System.out.println("=====================================================================");
-        for(int i=0; i<pieces.size();i++){ //afficher les pieces et les link
-            Piece currentPiece=pieces.get(i);
-            System.out.println();
-            System.out.println();
-            System.out.println();
+        System.out.println("================================================");
+        System.out.println();
+        System.out.println();
+        for(int i=0; i<this.pieces.size();i++){ //afficher les pieces et les link
+            Piece currentPiece=this.pieces.get(i);
+
 
             if(i>0){ //on entre s'il il y a une piece précedent a celle ci
                 Piece previousPiece = pieces.get(i-1);
                 Porte porte = currentPiece.getPorteVersPiece(previousPiece);
                 if(porte != null) {
-                    System.out.println("LINK "+porte.getlinkNumber());
+                    System.out.println("    LINK "+porte.getlinkNumber());
                     //System.out.println();
                 } else {
                     throw new InternalError("Pas de link correspondant");
                 }
+                //System.out.print(porte.getlinkNumber());
+                System.out.println();
+                System.out.println();
+                System.out.println();
+                System.out.println("LINK "+porte.getlinkNumber());
+                currentPiece.afficherPiece();
+                System.out.print(currentPiece.getName()+"");
+                continue;
             }
             currentPiece.afficherPiece();
-            System.out.println(currentPiece.getName()+"   LINK -1");
+            System.out.print(currentPiece.getName()+"");
         }
 
         //afficher les registres

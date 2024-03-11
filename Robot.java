@@ -355,9 +355,10 @@ public class Robot extends Entity implements Cloneable {
                         if(!(setCurrentPiece(destination))){
                             throw new IllegalStateException("Impossible de deplacer le robot dans la piece pointée par la porte (pas de place ?)");
                         } else {
-                            int temp = porte.getlinkNumber();
+                            /*int temp = porte.getlinkNumber();
                             porte.setLinkNumber(porte.getOldLinkNumber());
                             porte.setOldLinkNumber(temp);
+                            return;*/
                             return;
                         }
 
@@ -367,7 +368,7 @@ public class Robot extends Entity implements Cloneable {
                 }
             }
         }
-        throw new IllegalArgumentException("Aucune porte accessible avec le numéro spécifié");
+        System.out.println("Aucune porte accessible avec le numéro spécifié");
     }
 
 
@@ -384,7 +385,7 @@ public class Robot extends Entity implements Cloneable {
      * @return Vrai si le robot à executé toutes ses instructions
      */
     public boolean aFini(){
-        return (programCounter != 0 && programCounter == getInstructions().size());
+        return (/*programCounter != 0 && */programCounter == getInstructions().size());
     }
 
     /**
@@ -512,7 +513,7 @@ public class Robot extends Entity implements Cloneable {
                 this.getCurrentPiece().retirerEntity(file);
                 this.setFile(file);
             } else {
-                throw new IllegalArgumentException("fichier n'est pas dans la même pièce que le robot");
+                System.out.println("fichier n'est pas/plus dans la piece");
             }
         }
     }
@@ -520,7 +521,7 @@ public class Robot extends Entity implements Cloneable {
     /*if an Exa  dropes his file it means that the F regoister will point to null*/ 
     private void drop(){
         if(this.getRegister("F").getValue()==0){ //ne peut pas drop un fichier qu'il ne tient pas
-            throw new IllegalArgumentException("ne peut pas drop un fichier car le robot n'en tient pas");
+            System.out.println("ne peut pas drop un fichier car le robot n'en tient pas");
         } else {
             this.getCurrentPiece().ajouterEntity(this.getFile(), new Point(0, 0));
             this.file = null;

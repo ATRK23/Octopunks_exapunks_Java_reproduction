@@ -61,7 +61,7 @@ public class Octopunks {
                 Robot c = new Robot("XB", p1, new Point(1, 0));
 
                 File f1 = new File(-1,p1, new Point(3, 0));
-                File f2 = new File(-1,p2, new Point(3, 0));
+                File f2 = new File(-2,p2, new Point(3, 0));
 
                 lvl2.addPiece(p1);
                 lvl2.addPiece(p2);
@@ -90,7 +90,7 @@ public class Octopunks {
             }
         }
         System.out.println();
-        System.out.println("Tapez n'importe quoi ou appuyez sur Entrée pour passer au pas d'instruction suivant, Entrez RUN pour executez tous les pas d'instruction");
+        System.out.println("Appuyez sur Entrée pour passer au pas d'instruction suivant, Entrez RUN pour executez tous les pas d'instruction");
         demanderPas(niveau);
 
     }
@@ -132,6 +132,10 @@ public class Octopunks {
                 String inputLine = scanner.nextLine();
                 if (inputLine.equals("RUN")) {
                     niveau.runAsynchrone();
+                    clearConsole();
+                    clearConsole();
+                    System.out.println();
+                    niveau.afficherLevel();
                     break; // Sort de la boucle si l'utilisateur entre END
                 }
                 niveau.pasAsynchrone();
@@ -143,15 +147,19 @@ public class Octopunks {
                     }
                 }
                 if(cpt == 0){ //si tous les robot on fini on arrête;
+                    clearConsole();
+                    clearConsole();
+                    niveau.afficherLevel();
                     break;
                 }
             }
             clearConsole();
             clearConsole();
-            System.out.println();
-            System.out.println("===============================");
             niveau.afficherLevel();
+            //System.out.println();
+            //System.out.println("Appuyez sur Entrée pour passer au pas d'instruction suivant, Entrez RUN pour executez tous les pas d'instruction");
         }
+        scanner.close();
     }
 
     
