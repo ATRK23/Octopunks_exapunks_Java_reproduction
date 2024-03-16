@@ -121,7 +121,11 @@ public class Robot extends Entity implements Cloneable {
             this.getRegister("F").setValue(0);
         }
         this.file = file;
-        this.getRegister("F").setValue((Integer) file.getId());
+        if (file.isEmpty()){
+            this.getRegister("F").setValue(0);
+        } else {
+            this.getRegister("F").setValue((Integer) file.getValue());
+        }
     }
 
     public void setX(int x) {
@@ -306,9 +310,7 @@ public class Robot extends Entity implements Cloneable {
             int num = (Integer) source;
             value = num;
         }
-
         dest.setValue(value);
-
     }
 
     /* pas encore fini  */
@@ -438,23 +440,23 @@ public class Robot extends Entity implements Cloneable {
 
             //Meta-fichiers
             case "MAKELIFO":
-                    makelifo();
-                    break;
+                makelifo();
+                break;
             case "MAKEFIFO":
-                    makefifo();
-                    break;
+                makefifo();
+                break;
             case "MAKE":
-                    make();
-                    break;
-            case "TEST EOF":
-                    test_eof(getFile());
-                    break;
+                make();
+                break;
+            case "TEOF":
+                test_eof(this.getFile());
+                break;
             case "GRAB":
-                    grab(instruction.getFile());
-                    break;
+                grab(instruction.getFile());
+                break;
             case "DROP":
-                    drop();
-                    break;
+                drop();
+                break;
             case "SEEK":
                 seek(instruction.getArgumentA());
                 break;
@@ -546,7 +548,7 @@ public class Robot extends Entity implements Cloneable {
         if (hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas créer un fichier s'il en tient déjà un");
         }
-        File file = new File(0);
+        File file = new File(10);
         setFile(file);
     }
 
@@ -559,13 +561,13 @@ public class Robot extends Entity implements Cloneable {
     }
 
     public void seek(Object arg){
+        int i = (Integer) arg;
         switch (file.getType()) {
             case "Pile":
                 break;
             case "File":
                 break;
             default:
-                int i = (Integer) arg;
                 getFile().setPointer(i);
                 break;
         }

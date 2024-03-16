@@ -100,7 +100,6 @@ public class Octopunks {
             }
         }
         demanderPas(niveau);
-
     }
 
     //demander un niveau a lancer a l'user

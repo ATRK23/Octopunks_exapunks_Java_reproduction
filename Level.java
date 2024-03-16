@@ -213,10 +213,18 @@ public class Level {
             System.out.println();
             for (Piece p : pieces) {
                 for (Entity e : p.getEntities()) {
+                    if (e instanceof Robot) {
+                        if (((Robot) e).getFile() != null) {
+                            File fichier = ((Robot) e).getFile();
+                            System.out.println("(Actuellement tenu par " + ((Robot) e).getName() + ")");
+                            fichier.afficherFile();
+                        }
+                    }
                     if (e instanceof File) {
                         File fichier = (File) e;
                         fichier.afficherFile();
-                    }
+                        System.out.println();
+                    }   
                 }
             }
             System.out.println(" ");System.out.println(" ");

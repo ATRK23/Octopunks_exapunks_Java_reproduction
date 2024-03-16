@@ -30,10 +30,10 @@ public class AssembleurParser {
 
         switch(name){
             case "LINK":
-                if(arguments.size()==1){
+                if(arguments.size() == 1){
                     int i;
                     try {
-                        i=Integer.parseInt(arguments.get(0));
+                        i = Integer.parseInt(arguments.get(0));
                     } catch (NumberFormatException e){
                         return new Instruction("InvalidArgs", null);
                     }
@@ -41,19 +41,30 @@ public class AssembleurParser {
                     return new Instruction("InvalidArgs", null);
                 }
                 break;
-
             case "COPY":
-                if(arguments.size()!=2){
+                if(arguments.size() != 2){
                     return new Instruction("InvalidArgs", null);
                 }
                 break;
-
+            case "SEEK":
+                if(arguments.size() != 1){
+                    return new Instruction("InvalidArgs", null);
+                }
+                break;
+            case "GRAB":
+                if(arguments.size() != 1){
+                    return new Instruction("InvalidArgs", null);
+                }
+            case "DROP":
+                if(arguments.size() != 1){
+                    return new Instruction("InvalidArgs", null);
+                }
             case "ADDI":
             case "SUBI":
             case "MULI":
             case "DIVI":
             case "MODI":
-                if(arguments.size()!=3){
+                if(arguments.size() != 3){
                     return new Instruction("InvalidArgs", null);
                 }
                 break;
@@ -69,7 +80,8 @@ public class AssembleurParser {
     private static boolean isValidOperator(String operator) {
         return operator.equals("ADDI") || operator.equals("SUBI") || operator.equals("MULI") ||
                operator.equals("DIVI") || operator.equals("MODI") || operator.equals("COPY") ||
-               operator.equals("LINK") || operator.equals("DROP") || operator.equals("GRAB") || operator.equals("KILL");
+               operator.equals("LINK") || operator.equals("DROP") || operator.equals("GRAB") || operator.equals("KILL") || operator.equals("MAKE") || 
+               operator.equals("SEEK") || operator.equals("MAKELIFO") || operator.equals("MAKEFIFO") || operator.equals("TEOF");
     }
 
 
