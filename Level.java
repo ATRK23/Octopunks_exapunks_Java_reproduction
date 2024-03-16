@@ -151,19 +151,23 @@ public class Level {
             System.out.println("Le niveau est vide.");
             return;
         }
-        System.out.println("================================================");
+        System.out.println("=========================");
         System.out.println();
         System.out.println();
-        for(int i=0; i<this.pieces.size();i++){ //afficher les pieces et les link
-            Piece currentPiece=this.pieces.get(i);
+        for(int i = 0; i < this.pieces.size() ; i++){ //afficher les pieces et les link
+            Piece currentPiece = this.pieces.get(i);
 
-
-            if(i>0){ //on entre s'il il y a une piece précedent a celle ci
-                Piece previousPiece = pieces.get(i-1);
+            if(i > 0){ //on entre s'il il y a une piece précedent a celle ci
+                Piece previousPiece = pieces.get(i - 1);
                 Porte porte = currentPiece.getPorteVersPiece(previousPiece);
+                for (Entity e : currentPiece.getEntities()) {
+                    if (e instanceof File) {
+                        File fichier = (File) e;
+                        System.out.println("Nom Fichier : " + fichier.getId() + "; ");
+                    }
+                }
                 if(porte != null) {
-                    System.out.println("    LINK "+porte.getlinkNumber());
-                    //System.out.println();
+                    System.out.println("LINK " + porte.getlinkNumber());
                 } else {
                     throw new InternalError("Pas de link correspondant");
                 }
@@ -171,25 +175,23 @@ public class Level {
                 System.out.println();
                 System.out.println();
                 System.out.println();
-                System.out.println("LINK "+porte.getlinkNumber());
+                System.out.println("LINK " + porte.getlinkNumber());
                 currentPiece.afficherPiece();
-                System.out.print(currentPiece.getName()+"");
+                System.out.print(currentPiece.getName() + "; ");
                 continue;
             }
             currentPiece.afficherPiece();
-            System.out.print(currentPiece.getName()+"");
+            System.out.print(currentPiece.getName() + "; ");
         }
 
         //afficher les registres
         System.out.println();
-        //for(Robot robot : this.getAllRobotsInLevel()){
-            //System.out.println("__________Registres "+robot.getName()+"__________ :"); //mise en page
             System.out.println();
             for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
                 for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
                     if(e instanceof Robot){ // Si c'est un robot,
                         Robot r = (Robot) e; // on cast
-                        System.out.println("__________Registres "+r.getName()+"__________ :"); //mise en page
+                        System.out.println("__________Registres "+ r.getName() +"__________ :"); //mise en page
                         for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
                             if(re.getName().equals("F")){
                                 System.out.print(re.getName()+" = ");
@@ -199,10 +201,21 @@ public class Level {
                                     System.out.print(re.getValue()+" ; ");
                                 }
                             } else {
-                                System.out.print(re.getName()+" = "+re.getValue()+" ; "); //on affiche son nom = sa valeur
+                                System.out.print(re.getName() + " = " + re.getValue() + " ; "); //on affiche son nom = sa valeur
                             }
                         }
                         System.out.println();
+                    }
+                }
+            }
+
+            //Affichage des fichiers présents dans le niveau
+            System.out.println();
+            for (Piece p : pieces) {
+                for (Entity e : p.getEntities()) {
+                    if (e instanceof File) {
+                        File fichier = (File) e;
+                        fichier.afficherFile();
                     }
                 }
             }

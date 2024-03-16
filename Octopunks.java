@@ -28,7 +28,11 @@ public class Octopunks {
                 Piece piece3 = new Piece("Piece3", 5, PieceType.NONE);
                 Piece piece4 = new Piece("Piece4", 5, PieceType.ARRIVEE);
 
-                File fichier1 = new File(-1,piece1, new Point(3, 0));
+                File File1 = new File(200, new Point(3, 0));
+                File1.add(5);
+                File1.add(10);
+                File1.add(15);
+                piece1.ajouterEntity(File1, File1.getCoord());
 
                 Robot a = new Robot("XA", piece1, new Point(2, 2));
 
@@ -37,7 +41,11 @@ public class Octopunks {
                 new Porte("P2", 20, piece2, new Point(4, 4), piece3, new Point(0,0));
                 new Porte("P3", 30, piece3, new Point(4, 4), piece4, new Point(0,0));
 
-                File fichier2 = new File(-2, piece2, new Point(1, 3));
+                Stack File2 = new Stack(199, new Point(1, 3));
+                File2.push(2);
+                File2.push(4);
+                File2.push(6);
+                piece2.ajouterEntity(File2, File2.getCoord());
         
                 lvl1.addPiece(piece1); //tres important que les addPiece soit dans l'ordre
                 lvl1.addPiece(piece2);
@@ -57,11 +65,13 @@ public class Octopunks {
                 new Porte("p1", 150, p1, new Point(4, 4), p2, new Point(0, 0));
                 new Porte("p2", 250, p2, new Point(4, 4), p3, new Point(0, 0));
 
-                Robot b = new Robot("XA",p1, new Point(0, 0));
+                Robot b = new Robot("XA", p1, new Point(0, 0));
                 Robot c = new Robot("XB", p1, new Point(1, 0));
 
-                File f1 = new File(-1,p1, new Point(3, 0));
-                File f2 = new File(-2,p2, new Point(3, 0));
+                File f1 = new File(-1, new Point(3, 0));
+                File f2 = new File(-2, new Point(3, 0));
+                p1.ajouterEntity(f1, f1.getCoord());
+                p2.ajouterEntity(f2, f2.getCoord());
 
                 lvl2.addPiece(p1);
                 lvl2.addPiece(p2);

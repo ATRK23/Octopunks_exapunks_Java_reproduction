@@ -21,17 +21,17 @@ public class Register {
         instances.add(this);
     }
 
-    /**
-     * Constructeur de la classe Register.
-     * Initialise un registre avec un fichier et un nom et rajoute l'instance à la liste des instances.
-     * @param file
-     * @param name
-     */
-    public Register(File file, String name) {
-        this.value = file.getId();
-        this.name = name;
-        instances.add(this);
-    }
+    // /**
+    //  * Constructeur de la classe Register.
+    //  * Initialise un registre avec un fichier et un nom et rajoute l'instance à la liste des instances.
+    //  * @param file
+    //  * @param name
+    //  */
+    // public Register(File file, String name) {
+    //     this.value = file.getId();
+    //     this.name = name;
+    //     instances.add(this);
+    // }
 
     /**
      * Renvoie le nom du registre.

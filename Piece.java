@@ -39,20 +39,13 @@ public class Piece {
                 System.out.print("[");
                 if(grid[i][j] != null){
                     Entity e = grid[i][j];
-                    System.out.print(e.getRepresentation()/*+" "+grid[i][j].getName()*/);
-                    if(e instanceof Robot){
+                    if (e instanceof Robot){
                         Robot r = (Robot) e;
-                        System.out.print("-"+r.getName());
-                        if(r.getFile()!=null){
-                            System.out.print("("+r.getFile().getId()+")");
-                        }
-                    }
-                    if(e instanceof File){
-                        File f = (File) e;
-                        System.out.print("("+f.getId()+")");
-                    }
+                        System.out.print(" "+ e.getRepresentation());
+                        System.out.print(r.getName() + " ");
+                    } else System.out.print("  "+ e.getRepresentation() +"  ");
                 } else {
-                    System.out.print("_");
+                    System.out.print("     ");
                 }
                 System.out.print("]");
             }
