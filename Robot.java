@@ -13,6 +13,7 @@ public class Robot extends Entity implements Cloneable {
     private Piece currentPiece;
     private int programCounter; //sert d'index pour le parcours de la liste des instruction du robot
     private String name;
+    private boolean vivant;
     
     public Robot(/*int[][] memoryGrid, */String name, Piece currentPiece, Point coordonnees, File file) {
         this.registers = new ArrayList<>();
@@ -27,6 +28,7 @@ public class Robot extends Entity implements Cloneable {
         this.programCounter = 0; //on commence toujours par la première instruction c-a-d celle a l'index 0
         this.file = file;
         this.instructions = new ArrayList<>();
+        this.vivant = true;
     }
 
     public Robot(/*int[][] memoryGrid, */String name, Piece currentPiece, Point coordonnees) {
@@ -42,6 +44,7 @@ public class Robot extends Entity implements Cloneable {
         this.programCounter = 0; //idem
         this.file = null;
         this.instructions = new ArrayList<>();
+        this.vivant = true;
     }
 
     /*public int[][] getMemoryGrid() {
@@ -385,7 +388,7 @@ public class Robot extends Entity implements Cloneable {
      * @return Vrai si le robot à executé toutes ses instructions
      */
     public boolean aFini(){
-        return (/*programCounter != 0 && */programCounter == getInstructions().size());
+        return (programCounter == getInstructions().size() && this.vivant);
     }
 
     /**
@@ -443,6 +446,9 @@ public class Robot extends Entity implements Cloneable {
                 break;
             case "DROP":
                 drop();
+                break;
+            case "KILL":
+                kill();
                 break;
             case "TEST EOF":
                 test_eof(getFile());
@@ -530,6 +536,17 @@ public class Robot extends Entity implements Cloneable {
 
     }
 
+    public void kill(){
+        if(this.getFile() != null && this.getRegister("F").getValue() != 0){
+            drop();
+        }
+        this.getCurrentPiece().retirerEntity(this);
+        this.getInstructions().clear();
+        this.programCounter = 0;
+        changeVivant(false);
+        
+    }
+
     public void test_eof(File file) {
         if (file.getValues().isEmpty()) {
             setRegisterValue("T", 1);
@@ -547,7 +564,13 @@ public class Robot extends Entity implements Cloneable {
     }
 
 
+    public boolean estVivant(){
+        return this.vivant;
+    }
 
+    public void changeVivant(boolean b){
+        this.vivant = b;
+    }
 
     public int getProgramCounter() {
         return programCounter;
