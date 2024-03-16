@@ -91,7 +91,7 @@ public class Porte extends Entity {
         } else if (currentPiece.equals(piece2)){
             return piece1;
         } else {
-            throw new IllegalArgumentException("La pièce ne corresspond pas aux pièces desservies par la porte");
+            throw new IllegalArgumentException("La pièce ne correspond pas aux pièces desservies par la porte");
         }
     }
 

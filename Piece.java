@@ -42,6 +42,7 @@ public class Piece {
                     System.out.print(e.getRepresentation()/*+" "+grid[i][j].getName()*/);
                     if(e instanceof Robot){
                         Robot r = (Robot) e;
+                        System.out.print("-"+r.getName());
                         if(r.getFile()!=null){
                             System.out.print("("+r.getFile().getId()+")");
                         }

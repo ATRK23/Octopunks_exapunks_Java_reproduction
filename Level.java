@@ -1,4 +1,7 @@
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
 
 /**
  * Un Level représent un niveau du jeu.
@@ -7,7 +10,8 @@ import java.util.ArrayList;
 public class Level {
 
     private int id;
-    private ArrayList<Piece> pieces; 
+    private ArrayList<Piece> pieces;
+    private ArrayList<Robot> robotAExecuter;
     
     /**
      * Constructeur de la classe Level.
@@ -18,6 +22,7 @@ public class Level {
     public Level(int id){
         this.id = id;
         this.pieces = new ArrayList<>();
+        robotAExecuter=getAllRobotsInLevel();
     }
 
     /**
@@ -78,6 +83,66 @@ public class Level {
         return copy;
     }
 
+
+    public void pasRobot(Robot r){
+        r.executePas();
+    }
+
+
+    public void pasAsynchrone(){
+        Random random = new Random();
+
+        if(robotAExecuter.isEmpty()){
+            robotAExecuter = getAllRobotsInLevel(); //reset
+        }
+        List<Robot> robots = new ArrayList<>(robotAExecuter);
+        List<Robot> robots2 = new ArrayList<>(robots); //Sinon ConcurrentModificationException
+        for(Robot r : robots2){
+            if(r.aFini()){
+                robots.remove(r);
+                robotAExecuter.remove(r);
+            }
+        }
+
+        while(true && !robots.isEmpty()){
+            int randomIndex = random.nextInt(robots.size());
+            Collections.shuffle(robots);
+            Robot randomRobot = robots.get(randomIndex);
+
+            /*if(robots.size() > 1){
+                robotAExecuter.remove(randomRobot);
+            }*/
+            robotAExecuter.remove(randomRobot);
+            randomRobot.executePas();
+            break; 
+        }
+        
+    }
+
+    public void runAsynchrone(){
+        Random random = new Random();
+        List<Robot> robots = getAllRobotsInLevel();
+        Collections.shuffle(robots);
+
+        while(!(robots.isEmpty())){
+            List<Robot> robotsBis = new ArrayList<>(robots);
+            Collections.shuffle(robotsBis);
+            while(!(robotsBis.isEmpty())){
+                int randomIndex = random.nextInt(robotsBis.size());
+                Robot randomRobot = robotsBis.get(randomIndex); 
+                if(randomRobot.aFini()){
+                    robotsBis.remove(randomRobot);
+                    robots.remove(randomRobot);
+                } else {
+                    randomRobot.executePas();
+                    robotsBis.remove(randomRobot);
+                }
+            }
+        }
+    }
+
+
+
     /**
      * Mise en page, affiche le niveau en entier, Pieces, registres inclus
      */
@@ -86,53 +151,66 @@ public class Level {
             System.out.println("Le niveau est vide.");
             return;
         }
-        System.out.println("=====================================================================");
-        for(int i=0; i<pieces.size();i++){ //afficher les pieces et les link
-            Piece currentPiece=pieces.get(i);
-            System.out.println();
-            System.out.println();
-            System.out.println();
+        System.out.println("================================================");
+        System.out.println();
+        System.out.println();
+        for(int i=0; i<this.pieces.size();i++){ //afficher les pieces et les link
+            Piece currentPiece=this.pieces.get(i);
+
 
             if(i>0){ //on entre s'il il y a une piece précedent a celle ci
                 Piece previousPiece = pieces.get(i-1);
                 Porte porte = currentPiece.getPorteVersPiece(previousPiece);
                 if(porte != null) {
-                    System.out.println("LINK "+porte.getlinkNumber());
+                    System.out.println("    LINK "+porte.getlinkNumber());
                     //System.out.println();
                 } else {
                     throw new InternalError("Pas de link correspondant");
                 }
+                //System.out.print(porte.getlinkNumber());
+                System.out.println();
+                System.out.println();
+                System.out.println();
+                System.out.println("LINK "+porte.getlinkNumber());
+                currentPiece.afficherPiece();
+                System.out.print(currentPiece.getName()+"");
+                continue;
             }
             currentPiece.afficherPiece();
-            System.out.println(currentPiece.getName()+"   LINK -1");
+            System.out.print(currentPiece.getName()+"");
         }
 
         //afficher les registres
         System.out.println();
-        System.out.println();
-        System.out.println("__________Registres__________ :"); //mise en page
-        System.out.println();
-
-        for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
-            for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
-                if(e instanceof Robot){ // Si c'est un robot,
-                    Robot r = (Robot) e; // on cast
-                    for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
-                        if(re.getName().equals("F")){
-                            System.out.print(re.getName()+" = ");
-                            if(re.getValue() == 0){
-                                System.out.print("Aucun ; ");
+        //for(Robot robot : this.getAllRobotsInLevel()){
+            //System.out.println("__________Registres "+robot.getName()+"__________ :"); //mise en page
+            System.out.println();
+            for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
+                for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
+                    if(e instanceof Robot){ // Si c'est un robot,
+                        Robot r = (Robot) e; // on cast
+                        System.out.println("__________Registres "+r.getName()+"__________ :"); //mise en page
+                        for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
+                            if(re.getName().equals("F")){
+                                System.out.print(re.getName()+" = ");
+                                if(re.getValue() == 0){
+                                    System.out.print("Aucun ; ");
+                                } else {
+                                    System.out.print(re.getValue()+" ; ");
+                                }
                             } else {
-                                System.out.print(re.getValue()+" ; ");
+                                System.out.print(re.getName()+" = "+re.getValue()+" ; "); //on affiche son nom = sa valeur
                             }
-                        } else {
-                            System.out.print(re.getName()+" = "+re.getValue()+" ; "); //on affiche son nom = sa valeur
                         }
+                        System.out.println();
                     }
                 }
             }
-        }
-        System.out.println(" ");
+            System.out.println(" ");System.out.println(" ");
+        //}
+
+
+       
 
     }
 
