@@ -1,12 +1,24 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * AssembleurParser est une classe qui permet de parser des instructions à partir d'une chaîne de caractères entrée
+ * par l'utilisateur.
+ */
 public class AssembleurParser {
+
     private static Robot currentRobot;
 
+    /**
+     * Parse une ligne de texte pour en extraire une instruction.
+     * 
+     * @param line La ligne de texte à parser.
+     * @return L'instruction correspondante.
+     * 
+     * @throws IllegalArgumentException Si la ligne est vide ou si l'opérateur est invalide.
+     */
     public static Instruction parseLine(String line) {
         if (line == null || line.trim().isEmpty()) {
-            //throw new IllegalArgumentException("Ligne d'entrée vide.");
             return null;
         }
     
@@ -14,13 +26,11 @@ public class AssembleurParser {
     
         if (parts.length < 1) {
             return null;
-            //throw new IllegalArgumentException("Opérateur manquant.");
         }
     
         String name = parts[0];
         if (!isValidOperator(name)) {
             return new Instruction("InvalidName", null);
-            //throw new IllegalArgumentException("Opérateur invalide : " + name);
         }
     
         ArrayList<String> arguments = new ArrayList<>();
@@ -51,14 +61,14 @@ public class AssembleurParser {
                     return new Instruction("InvalidArgs", null);
                 }
                 break;
-            case "COPY":
-                if(arguments.size() != 2){
-                    return new Instruction("InvalidArgs", null);
-                }
-                break;
             case "SEEK":
             case "GRAB":
                 if(arguments.size() != 1){
+                    return new Instruction("InvalidArgs", null);
+                }
+                    break;
+            case "COPY":
+                if(arguments.size() != 2){
                     return new Instruction("InvalidArgs", null);
                 }
                 break;
@@ -71,13 +81,35 @@ public class AssembleurParser {
                     return new Instruction("InvalidArgs", null);
                 }
                 break;
-
+            case "HELP":
+                System.out.println("Aide d'utilisation des commandes et de certaines fonctionnalités :\n" +
+                        "ADDI, SUBI, MULI, DIVI, MODI : opérations arithmétiques | Ordre Arguments : Nombre/Registre Nombre/Registre RegistreDestination\n"
+                        + "COPY : copie la valeur d'un registre dans un autre | Ordre Arguments : RegistreSource RegistreDestination\n"+
+                        "LINK : crée un lien entre deux robots | Ordre Arguments : IDRobot\n"+
+                        "SEEK : Modifie la donnée pointée dans le fichier | Ordre Arguments : IDFile\n"+
+                        "TESTEOF : Teste si la fin du fichier est atteinte | Ordre Arguments : Aucun\n"+
+                        "VOIDF : Supprime la valeur pointée dans le fichier | Ordre Arguments : Aucun\n"+
+                        "GRAB : Attrape le fichier | Ordre Arguments : Aucun\n"+"DROP : Dépose le fichier | Ordre Arguments : Aucun\n"+
+                        "KILL : Tue le robot | Ordre Arguments : Aucun\n"+
+                        "MAKE : Crée un fichier normal | Ordre Arguments : Aucun\n"+
+                        "MAKELIFO : Crée un fichier LIFO | Ordre Arguments : Aucun\n"+
+                        "MAKEFIFO : Crée un fichier FIFO | Ordre Arguments : Aucun\n"+
+                        "WIPE : Supprime le fichier tenu par le robot | Ordre Arguments : Aucun\n"+
+                        "HELP : Affiche l'aide | Ordre Arguments : Aucun\n" +
+                        "END : Termine la saisie des commandes | Ordre Arguments : Aucun\n\n"+
+                        "Après la saisie des commandes, appuyez sur Entrée pour passer au pas d'instruction suivant, ou entrez RUN et appuyez sur entrée pour exécuter tous les pas d'instruction (de façon asynchrone)\n");
             default:
                 break;   
         }
         return new Instruction(name, arguments, currentRobot);
     }
 
+    /**
+     * Vérifie si l'opérateur correspond à une instruction qu'on peut donner à un robot.
+     * 
+     * @param operator L'opérateur à vérifier.
+     * @return true si l'opérateur est valide, false sinon.
+     */
     private static boolean isValidOperator(String operator) {
         switch (operator) {
             case "ADDI":
@@ -96,13 +128,19 @@ public class AssembleurParser {
             case "MAKELIFO":
             case "MAKEFIFO":
             case "WIPE":
+            case "HELP":
                 return true;
             default:
                 return false;
         }
     }
 
-
+    /**
+     * Demande à l'utilisateur de saisir des instructions pour un robot.
+     * 
+     * @param robot Le robot pour lequel on demande des instructions.
+     * @return La liste des instructions saisies.
+     */
     public static ArrayList<Instruction> demanderInstructions(Robot robot) {
         currentRobot = robot;
         Scanner scanner = new Scanner(System.in);

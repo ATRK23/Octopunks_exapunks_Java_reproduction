@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Un Level représent un niveau du jeu.
+ * Un Level représente un niveau du jeu.
  * Il est caractérisé par un identifiant et la liste des pièces qui le compose.
  */
 public class Level {
@@ -83,12 +83,20 @@ public class Level {
         return copy;
     }
 
-
+    /**
+     * Execute un pas pour un robot donné.
+     * 
+     * @param r Le robot à faire avancer.
+     */
     public void pasRobot(Robot r){
         r.executePas();
     }
 
-
+    /**
+     * Execute la prochaine action.
+     * 
+     * @pure
+     */
     public void pasAsynchrone(){
         Random random = new Random();
 
@@ -108,17 +116,15 @@ public class Level {
             int randomIndex = random.nextInt(robots.size());
             Collections.shuffle(robots);
             Robot randomRobot = robots.get(randomIndex);
-
-            /*if(robots.size() > 1){
-                robotAExecuter.remove(randomRobot);
-            }*/
             robotAExecuter.remove(randomRobot);
             randomRobot.executePas();
             break; 
         }
-        
     }
 
+    /**
+     * Execute tous les robots de manière asynchrone.
+     */
     public void runAsynchrone(){
         Random random = new Random();
         List<Robot> robots = getAllRobotsInLevel();
@@ -141,23 +147,28 @@ public class Level {
         }
     }
 
-
-
     /**
-     * Mise en page, affiche le niveau en entier, Pieces, registres inclus
+     * Mise en page, affiche le niveau en entier, Pièces et registres inclus
+     * 
+     * @pure
      */
     public void afficherLevel(){
+        
         if (pieces.isEmpty()) {
             System.out.println("Le niveau est vide.");
             return;
         }
+
+        //Mise en page
         System.out.println("=========================");
         System.out.println();
         System.out.println();
-        for(int i = 0; i < this.pieces.size() ; i++){ //afficher les pieces et les link
+        
+        //Affichage des pièces
+        for(int i = 0; i < this.pieces.size() ; i++){
             Piece currentPiece = this.pieces.get(i);
 
-            if(i > 0){ //on entre s'il il y a une piece précedent a celle ci
+            if(i > 0){
                 Piece previousPiece = pieces.get(i - 1);
                 Porte porte = currentPiece.getPorteVersPiece(previousPiece);
                 for (Entity e : currentPiece.getEntities()) {
@@ -171,7 +182,6 @@ public class Level {
                 } else {
                     throw new InternalError("Pas de link correspondant");
                 }
-                //System.out.print(porte.getlinkNumber());
                 System.out.println();
                 System.out.println();
                 System.out.println();
@@ -184,15 +194,16 @@ public class Level {
             System.out.print(currentPiece.getName() + "; ");
         }
 
-        //afficher les registres
         System.out.println();
         System.out.println();
-        for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
-            for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
-                if(e instanceof Robot){ // Si c'est un robot,
-                    Robot r = (Robot) e; // on cast
-                    System.out.println("__________Registres "+ r.getName() +"__________ :"); //mise en page
-                    for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
+        
+        //Affichage des registres, parcourir les pièces et repérer chaque entité présente
+        for(Piece p : pieces){
+            for(Entity e : p.getEntities()){
+                if(e instanceof Robot){
+                    Robot r = (Robot) e;
+                    System.out.println("__________Registres "+ r.getName() +"__________ :");
+                    for(Register re : r.getRegisters()){
                         if(re.getName().equals("F")){
                             System.out.print(re.getName()+" = ");
                             if(re.getValue() == 0){
@@ -201,7 +212,7 @@ public class Level {
                                 System.out.print(re.getValue()+" ; ");
                             }
                         } else {
-                            System.out.print(re.getName() + " = " + re.getValue() + " ; "); //on affiche son nom = sa valeur
+                            System.out.print(re.getName() + " = " + re.getValue() + " ; ");
                         }
                     }
                     System.out.println();
@@ -209,25 +220,25 @@ public class Level {
             }
         }
 
-            //Affichage des fichiers présents dans le niveau
-            System.out.println();
-            for (Piece p : pieces) {
-                for (Entity e : p.getEntities()) {
-                    if (e instanceof Robot) {
-                        if (((Robot) e).getFile() != null) {
-                            File fichier = ((Robot) e).getFile();
-                            System.out.println("(Actuellement tenu par " + ((Robot) e).getName() + ")");
-                            fichier.afficherFile();
-                            System.out.println();
-                        }
-                    }
-                    if (e instanceof File) {
-                        File fichier = (File) e;
+        //Affichage des fichiers présents dans le niveau
+        System.out.println();
+        for (Piece p : pieces) {
+            for (Entity e : p.getEntities()) {
+                if (e instanceof Robot) {
+                    if (((Robot) e).getFile() != null) {
+                        File fichier = ((Robot) e).getFile();
+                        System.out.println("(Actuellement tenu par " + ((Robot) e).getName() + ")");
                         fichier.afficherFile();
                         System.out.println();
-                    }   
+                    }
                 }
+                if (e instanceof File) {
+                    File fichier = (File) e;
+                    fichier.afficherFile();
+                    System.out.println();
+                }   
             }
+        }
     }
 
     /**
@@ -246,6 +257,4 @@ public class Level {
         }
         return res;
     }
-
-
 }
