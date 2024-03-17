@@ -1,2 +1,7 @@
 .idea/
 *.iml
+.vscode
+.idea
+.vscode/
+out/
+.class
