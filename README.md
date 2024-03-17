@@ -11,6 +11,14 @@ Le but du jeu est de contrôler des robots à l'aide d'instructions écrites dan
 5. Faire la commande `Make run` pour lancer le jeu
 6. La commande `Make clean` permet de supprimer tous les fichiers compilés une fois les tests terminés
 
+### Comment jouer à Octopunks
+1. Au lancement du jeu, choisir le niveau que vous souhaitez lancer
+2. Une fois le niveau lancé, vous pouvez entrer du code assembleur pour contrôler les robots
+3. Taper l'instruction `HELP` pour avoir la liste des instructions implémentés
+4. Pour lancer les instructions, terminer avec l'instruction `HALT`
+5. Pour voir l'avancement ligne par ligne, appuyer sur la touche "Entrer" de votre clavier
+6. Pour éxecuter toutes les insctructions, taper l'instruction `RUN`
+
 ### Informations complémentaires
 - [Mattermost](https://chat.sorbonne-paris-nord.fr/l2-info-2023-24/channels/matabi)
 - Langages utilisés : Java x Swing
