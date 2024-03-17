@@ -55,10 +55,7 @@ public class AssembleurParser {
                 if(arguments.size() != 1){
                     return new Instruction("InvalidArgs", null);
                 }
-            case "DROP":
-                if(arguments.size() != 1){
-                    return new Instruction("InvalidArgs", null);
-                }
+                break;
             case "ADDI":
             case "SUBI":
             case "MULI":

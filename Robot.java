@@ -519,7 +519,8 @@ public class Robot extends Entity implements Cloneable {
     }
  
     private void drop(){
-        if(this.getRegister("F").getValue() == 0){ //ne peut pas drop un fichier qu'il ne tient pas
+
+        if(this.getFile()==null){ //ne peut pas drop un fichier qu'il ne tient pas
             System.out.println("ne peut pas drop un fichier car le robot n'en tient pas");
         } else {
             this.getCurrentPiece().ajouterEntity(this.getFile(), new Point(0, 0));

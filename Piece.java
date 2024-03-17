@@ -43,7 +43,13 @@ public class Piece {
                         Robot r = (Robot) e;
                         System.out.print(" "+ e.getRepresentation());
                         System.out.print(r.getName() + " ");
-                    } else System.out.print("  "+ e.getRepresentation() +"  ");
+                    } else if(e instanceof File){
+                        File f = (File) e;
+                        System.out.print(" "+ e.getRepresentation());
+                        System.out.print(" "+f.getId());
+                    } else {
+                        System.out.print("  "+ e.getRepresentation() +"  ");
+                    }
                 } else {
                     System.out.print("     ");
                 }

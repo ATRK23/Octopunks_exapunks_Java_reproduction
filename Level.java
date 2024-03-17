@@ -218,6 +218,7 @@ public class Level {
                             File fichier = ((Robot) e).getFile();
                             System.out.println("(Actuellement tenu par " + ((Robot) e).getName() + ")");
                             fichier.afficherFile();
+                            System.out.println();
                         }
                     }
                     if (e instanceof File) {
