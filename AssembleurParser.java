@@ -29,6 +29,16 @@ public class AssembleurParser {
         }
 
         switch(name){
+            case "MAKE":
+            case "MAKELIFO":
+            case "MAKEFIFO":
+            case "TESTEOF":
+            case "VOIDF":
+            case "WIPE":
+                if (arguments.size() != 0) {
+                    return new Instruction("InvalidArgs", null);
+                }
+                break;
             case "LINK":
                 if(arguments.size() == 1){
                     int i;
@@ -47,10 +57,6 @@ public class AssembleurParser {
                 }
                 break;
             case "SEEK":
-                if(arguments.size() != 1){
-                    return new Instruction("InvalidArgs", null);
-                }
-                break;
             case "GRAB":
                 if(arguments.size() != 1){
                     return new Instruction("InvalidArgs", null);
@@ -67,18 +73,33 @@ public class AssembleurParser {
                 break;
 
             default:
-                break;
-            
+                break;   
         }
-    
         return new Instruction(name, arguments, currentRobot);
     }
 
     private static boolean isValidOperator(String operator) {
-        return operator.equals("ADDI") || operator.equals("SUBI") || operator.equals("MULI") ||
-               operator.equals("DIVI") || operator.equals("MODI") || operator.equals("COPY") ||
-               operator.equals("LINK") || operator.equals("DROP") || operator.equals("GRAB") || operator.equals("KILL") || operator.equals("MAKE") || 
-               operator.equals("SEEK") || operator.equals("MAKELIFO") || operator.equals("MAKEFIFO") || operator.equals("TEOF");
+        switch (operator) {
+            case "ADDI":
+            case "SUBI":
+            case "MULI":
+            case "DIVI":
+            case "MODI":
+            case "COPY":
+            case "LINK":
+            case "SEEK":
+            case "TESTEOF":
+            case "VOIDF":
+            case "GRAB":
+            case "KILL":
+            case "MAKE":
+            case "MAKELIFO":
+            case "MAKEFIFO":
+            case "WIPE":
+                return true;
+            default:
+                return false;
+        }
     }
 
 

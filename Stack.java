@@ -17,15 +17,17 @@ public class Stack extends File {
         this.stack = new ArrayList<>();
     }
 
-    public void push(Object value) {
+    @Override
+    public void add(Object value) {
         stack.add(value);
         pointeur++;
     }
 
-    public Object pop() {
+    @Override
+    public Object remove() {
         if (!isEmpty()) {
             pointeur--;
-            return stack.remove(this.stack.size() - 1);
+            return stack.remove(stack.size() - 1);
         }
         return null;
     }
@@ -37,7 +39,13 @@ public class Stack extends File {
 
     @Override
     public Object getValue() {
-        return stack.get(pointeur);
+        if (isEmpty()) {
+            throw new IllegalStateException("La pile est vide");
+        }
+        Object value = stack.get(pointeur);
+        stack.remove(pointeur);
+        pointeur--;
+        return value;
     }
 
     @Override
@@ -45,8 +53,11 @@ public class Stack extends File {
         System.out.println("Contenu de la pile " + getId() + " : ");
         if(isEmpty()){
             System.out.println("La pile est vide");
-        } for (int i = 0; i < stack.size(); i++) {
-            System.out.println(stack.get(i));
+        } else {
+            System.out.println("Sommet de la pile : " + stack.get(pointeur)); 
+            for (int i = stack.size() - 1; i >= 0; i--) {
+                System.out.println(stack.get(i));
+            }
         }
     }
 

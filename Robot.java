@@ -13,20 +13,20 @@ public class Robot extends Entity implements Cloneable {
     private String name;
     private boolean vivant;
     
-    // public Robot(String name, Piece currentPiece, Point coordonnees, File file) {
-    //     this.registers = new ArrayList<>();
-    //     this.registers.add(new Register(0,"T"));
-    //     this.registers.add(new Register(0,"X"));
-    //     this.registers.add(new Register(file,"F"));
-    //     this.name = name;
-    //     this.currentPiece=currentPiece;
-    //     this.coordonnees = coordonnees;
-    //     currentPiece.ajouterEntity(this, coordonnees);
-    //     this.programCounter = 0; //on commence toujours par la première instruction c-a-d celle a l'index 0
-    //     this.file = file;
-    //     this.instructions = new ArrayList<>();
-    //     this.vivant = true;
-    // }
+    public Robot(String name, Piece currentPiece, Point coordonnees, File file) {
+        this.registers = new ArrayList<>();
+        this.registers.add(new Register(0,"T"));
+        this.registers.add(new Register(0,"X"));
+        this.registers.add(new Register(file.getId(),"F"));
+        this.name = name;
+        this.currentPiece = currentPiece;
+        this.coordonnees = coordonnees;
+        currentPiece.ajouterEntity(this, coordonnees);
+        this.programCounter = 0; //on commence toujours par la première instruction c-a-d celle a l'index 0
+        this.file = file;
+        this.instructions = new ArrayList<>();
+        this.vivant = true;
+    }
 
     public Robot(String name, Piece currentPiece, Point coordonnees) {
         this.registers = new ArrayList<>();
@@ -34,7 +34,7 @@ public class Robot extends Entity implements Cloneable {
         this.registers.add(new Register(0,"X"));
         this.registers.add(new Register(0,"F"));
         this.name = name;
-        this.currentPiece=currentPiece;
+        this.currentPiece = currentPiece;
         this.coordonnees = coordonnees;
         currentPiece.ajouterEntity(this, coordonnees);
         this.programCounter = 0; //idem
@@ -116,16 +116,13 @@ public class Robot extends Entity implements Cloneable {
         return file != null;
     }
 
+
     public void setFile(File file) {
         if(!hasFile()){
             this.getRegister("F").setValue(0);
         }
         this.file = file;
-        if (file.isEmpty()){
-            this.getRegister("F").setValue(0);
-        } else {
-            this.getRegister("F").setValue((Integer) file.getValue());
-        }
+        this.getRegister("F").setValue((Integer) file.getId());
     }
 
     public void setX(int x) {
@@ -149,7 +146,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source1 instanceof Register){
             Register a = (Register) source1;
-            valueA = a.getValue();
+            if (a.getName().equals("F")) {
+                valueA = (Integer) file.getValue();
+            } else {
+                valueA = a.getValue();
+            }
         } else {
             int num = (Integer) source1;
             valueA = num;
@@ -157,6 +158,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
+            if (b.getName().equals("F")) {
+                valueB = (Integer) file.getValue();
+            } else {
+                valueB = b.getValue();
+            }
             valueB = b.getValue();
         } else {
             int num = (Integer) source2;
@@ -164,7 +170,11 @@ public class Robot extends Entity implements Cloneable {
         }
 
         int res = Math.max(Math.min(valueA + valueB,9999), -9999);
-        dest.setValue(res);
+        if (dest.getName().equals("F")) {
+            file.add(res);
+        } else {
+            dest.setValue(res);
+        }
     }
 
     /**
@@ -180,7 +190,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source1 instanceof Register){
             Register a = (Register) source1;
-            valueA = a.getValue();
+            if (a.getName().equals("F")) {
+                valueA = (Integer) file.getValue();
+            } else {
+                valueA = a.getValue();
+            }
         } else {
             int num = (Integer) source1;
             valueA = num;
@@ -188,6 +202,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
+            if (b.getName().equals("F")) {
+                valueB = (Integer) file.getValue();
+            } else {
+                valueB = b.getValue();
+            }
             valueB = b.getValue();
         } else {
             int num = (Integer) source2;
@@ -195,7 +214,11 @@ public class Robot extends Entity implements Cloneable {
         }
 
         int res = Math.max(Math.min(valueA * valueB,9999), -9999);
-        dest.setValue(res);
+        if (dest.getName().equals("F")) {
+            file.add(res);
+        } else {
+            dest.setValue(res);
+        }
 
     }
 
@@ -212,7 +235,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source1 instanceof Register){
             Register a = (Register) source1;
-            valueA = a.getValue();
+            if (a.getName().equals("F")) {
+                valueA = (Integer) file.getValue();
+            } else {
+                valueA = a.getValue();
+            }
         } else {
             int num = (Integer) source1;
             valueA = num;
@@ -220,6 +247,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
+            if (b.getName().equals("F")) {
+                valueB = (Integer) file.getValue();
+            } else {
+                valueB = b.getValue();
+            }
             valueB = b.getValue();
         } else {
             int num = (Integer) source2;
@@ -227,7 +259,11 @@ public class Robot extends Entity implements Cloneable {
         }
 
         int res = Math.max(Math.min(valueA - valueB,9999), -9999);
-        dest.setValue(res);
+        if (dest.getName().equals("F")) {
+            file.add(res);
+        } else {
+            dest.setValue(res);
+        }
 
     }
 
@@ -244,7 +280,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source1 instanceof Register){
             Register a = (Register) source1;
-            valueA = a.getValue();
+            if (a.getName().equals("F")) {
+                valueA = (Integer) file.getValue();
+            } else {
+                valueA = a.getValue();
+            }
         } else {
             int num = (Integer) source1;
             valueA = num;
@@ -252,6 +292,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
+            if (b.getName().equals("F")) {
+                valueB = (Integer) file.getValue();
+            } else {
+                valueB = b.getValue();
+            }
             valueB = b.getValue();
         } else {
             int num = (Integer) source2;
@@ -259,7 +304,11 @@ public class Robot extends Entity implements Cloneable {
         }
 
         int res = Math.max(Math.min(valueA / valueB,9999), -9999);
-        dest.setValue(res);
+        if (dest.getName().equals("F")) {
+            file.add(res);
+        } else {
+            dest.setValue(res);
+        }
 
     }
 
@@ -276,7 +325,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source1 instanceof Register){
             Register a = (Register) source1;
-            valueA = a.getValue();
+            if (a.getName().equals("F")) {
+                valueA = (Integer) file.getValue();
+            } else {
+                valueA = a.getValue();
+            }
         } else {
             int num = (Integer) source1;
             valueA = num;
@@ -284,6 +337,11 @@ public class Robot extends Entity implements Cloneable {
 
         if(source2 instanceof Register){
             Register b = (Register) source2;
+            if (b.getName().equals("F")) {
+                valueB = (Integer) file.getValue();
+            } else {
+                valueB = b.getValue();
+            }
             valueB = b.getValue();
         } else {
             int num = (Integer) source2;
@@ -291,7 +349,11 @@ public class Robot extends Entity implements Cloneable {
         }
 
         int res = Math.max(Math.min(valueA % valueB,9999), -9999);
-        dest.setValue(res);
+        if (dest.getName().equals("F")) {
+            file.add(res);
+        } else {
+            dest.setValue(res);
+        }
 
     }
 
@@ -305,12 +367,23 @@ public class Robot extends Entity implements Cloneable {
 
         if(source instanceof Register){
             Register a = (Register) source;
-            value = a.getValue();
+            if (a.getName().equals("F")) {
+                value = (Integer) file.getValue();
+            } else {
+                value = a.getValue();
+            }
         } else {
             int num = (Integer) source;
             value = num;
         }
-        dest.setValue(value);
+        if (dest instanceof Register) {
+            Register b = (Register) dest;
+            if (b.getName().equals("F")) {
+                file.add(value);
+            } else {
+                b.setValue(value);
+            }
+        }
     }
 
     /* pas encore fini  */
@@ -448,8 +521,11 @@ public class Robot extends Entity implements Cloneable {
             case "MAKE":
                 make();
                 break;
-            case "TEOF":
+            case "TESTEOF":
                 test_eof(this.getFile());
+                break;
+            case "VOIDF":
+                voidf();
                 break;
             case "GRAB":
                 grab(instruction.getFile());
@@ -460,7 +536,9 @@ public class Robot extends Entity implements Cloneable {
             case "SEEK":
                 seek(instruction.getArgumentA());
                 break;
-
+            case "WIPE":
+                wipe();
+                break;
             case "MODI":
                 modi(instruction.getArgumentA(),instruction.getArgumentB(),instruction.getDestRegister());
                 break;
@@ -501,14 +579,15 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
-
     private void setRegisterValue(String registerName, int value) {
         Register register = getRegister(registerName);
         register.setValue(value);
     }
 
     private void grab(File file){
-        if(this.getRegisterValue(getRegister("F")) == 0){
+        if (hasFile()) {
+            throw new IllegalStateException("Le robot ne peut pas prendre un fichier s'il en tient déjà un");
+        } else {
             if(this.getCurrentPiece().getListFilesDansPiece().contains(file)){ //le robot ne peut grab un fichier que s'il est dans la même piece que le robot
                 this.getCurrentPiece().retirerEntity(file);
                 this.setFile(file);
@@ -519,9 +598,8 @@ public class Robot extends Entity implements Cloneable {
     }
  
     private void drop(){
-
-        if(this.getFile()==null){ //ne peut pas drop un fichier qu'il ne tient pas
-            System.out.println("ne peut pas drop un fichier car le robot n'en tient pas");
+        if (!hasFile()) {
+            throw new IllegalStateException("Le robot ne peut pas déposer un fichier s'il n'en tient pas un");
         } else {
             this.getCurrentPiece().ajouterEntity(this.getFile(), new Point(0, 0));
             this.file = null;
@@ -533,24 +611,27 @@ public class Robot extends Entity implements Cloneable {
         if (hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas créer un fichier s'il en tient déjà un");
         }
-        Stack stack = new Stack(0);
-        setFile(stack);
+        int id = (int) (Math.random() * 1000);
+        Stack stack = new Stack(id);
+        this.setFile(stack);
     }
 
     public void makefifo(){
         if (hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas créer un fichier s'il en tient déjà un");
         }
-        Queue fifo = new Queue(0);
-        setFile(fifo);
+        int id = (int) (Math.random() * 1000);
+        Queue fifo = new Queue(id);
+        this.setFile(fifo);
     }
     
     public void make(){
         if (hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas créer un fichier s'il en tient déjà un");
         }
-        File file = new File(10);
-        setFile(file);
+        int id = (int) (Math.random() * 1000);
+        File file = new File(id);
+        this.setFile(file);
     }
 
     public void wipe(){
@@ -562,27 +643,26 @@ public class Robot extends Entity implements Cloneable {
     }
 
     public void seek(Object arg){
+        if (!hasFile()) {
+            throw new IllegalStateException("Le robot ne peut pas chercher dans un fichier s'il n'en tient pas un");
+        }
         int i = (Integer) arg;
         switch (file.getType()) {
             case "Pile":
-                break;
             case "File":
                 break;
             default:
-                getFile().setPointer(i);
+                file.setPointer(i);
                 break;
         }
     }
     
     public void test_eof(File file) {
+        if (!hasFile()) {
+            throw new IllegalStateException("Le robot ne peut pas tester la fin d'un fichier s'il n'en tient pas un");
+        }
         switch (file.getType()) {
             case "Pile":
-                if (file.isEmpty()){
-                    this.getRegister("T").setValue(1);
-                } else {
-                    this.getRegister("T").setValue(0);
-                }
-                break;
             case "File":
                 if (file.isEmpty()){
                     this.getRegister("T").setValue(1);
@@ -600,6 +680,12 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
+    public void voidf(){
+        if (!hasFile()) {
+            throw new IllegalStateException("Le robot ne peut pas vider un fichier s'il n'en tient pas un");
+        }
+        file.remove();
+    }
     public void kill(){
         if(this.getFile() != null && this.getRegister("F").getValue() != 0){
          drop();
@@ -640,8 +726,6 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
-
-
     @Override
     public boolean equals(Object o) {
         if (o == this) {
@@ -656,7 +740,7 @@ public class Robot extends Entity implements Cloneable {
                 && programCounter == other.programCounter;
     }
 
-    char getRepresentation() { //affichage terminal
+    char getRepresentation() {
         return 'R';
     }
 }

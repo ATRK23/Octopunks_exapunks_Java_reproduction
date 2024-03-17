@@ -17,20 +17,14 @@ public class Queue extends File {
         this.queue = new ArrayList<>();
     }
 
-    public void enqueue(Object value) {
+    public void add(Object value) {
         queue.add(value);
     }
 
-    public Object dequeue() {
+    @Override
+    public Object remove() {
         if (!queue.isEmpty()) {
             return queue.remove(pointeur);
-        }
-        return null;
-    }
-
-    public Object peek() {
-        if (!queue.isEmpty()) {
-            return queue.get(pointeur);
         }
         return null;
     }
@@ -40,17 +34,20 @@ public class Queue extends File {
         if (isEmpty()) {
             throw new IllegalStateException("La file est vide");
         }
-        return queue.get(pointeur);
-        
+        Object value = queue.get(pointeur);
+        queue.remove(pointeur);
+        return value;    
     }
 
     @Override
     public void afficherFile() {
         System.out.println("Contenu de la file " + getId() + " : ");
-        System.out.println(queue.toString());
-        // for (int i = 0; i < queue.size(); i++) {
-        //     System.out.println(queue.get(i));
-        // }
+        if (isEmpty()) {
+            System.out.println("La file est vide");
+        } else {
+            System.out.println("Tête de la file : " + queue.get(pointeur));
+            System.out.println(queue.toString());
+        }
     }
 
     @Override

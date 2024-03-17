@@ -94,23 +94,21 @@ public class Instruction {
             case "DIVI":
             case "MODI":
             case "COPY":
+            case "SEEK":
             case "LINK":
                 String arg = arguments.get(0);
                 switch(arg){
                     case "T":
+                    case "F":
                     case "X":
                         Register r = this.robot.getRegister(arg);
                         return r;
                     default:
-                        int n=0;
+                        int n = 0;
                         try {
                             n = Integer.parseInt(arg);
                         } catch (NumberFormatException e){
-                            throw new IllegalArgumentException("Premier argument invalide "+ arg +" pour l'instruction "+this.getName());
-                        }
-                        if(File.existe(n)){
-                            File f = File.findFileById(n);
-                            return f;
+                            throw new IllegalArgumentException("Premier argument invalide " + arg + " pour l'instruction " + this.getName());
                         }
                         return n;
                 }    
@@ -134,6 +132,7 @@ public class Instruction {
                 String arg = arguments.get(1);
                 switch(arg){
                     case "T":
+                    case "F":
                     case "X":
                         Register r = this.robot.getRegister(arg); //si l'argument est "X" ou "T" on renvoie un argument de type registre du registre adéquois
                         return r;
@@ -142,13 +141,9 @@ public class Instruction {
                         try {
                             n = Integer.parseInt(arg); // on essaye de convertir le string en int
                         } catch (NumberFormatException e){
-                            throw new IllegalArgumentException("Premier argument invalide "+ arg +" pour l'instruction "+this.getName()); //si ça marhce pas c'est forcément un file
+                            throw new IllegalArgumentException("Premier argument invalide " + arg + " pour l'instruction " + this.getName()); //si ça marhce pas c'est forcément un file
                         }
-                        if(File.existe(n)){
-                            File f = File.findFileById(n); //on cherche et renvoie le fichier correspondant
-                            return f;
-                        }
-                        return n; //return 0 ou le int converti sinon
+                        return n;
                 }    
             default:
                 return null;
@@ -161,11 +156,11 @@ public class Instruction {
                 File f = this.getRobot().getFile();
                 return f;
             case "GRAB":
-                int n =-1;
+                int n = -1;
                 try {
                     n = Integer.parseInt(arguments.get(0));
                 } catch (NumberFormatException e){
-                    System.out.println("Premier argument invalide "+ arguments.get(0) +" pour l'instruction "+this.getName());
+                    System.out.println("Premier argument invalide "+ arguments.get(0) +" pour l'instruction "+ this.getName());
                 }
                 if(File.existe(n)){
                     File f2 = File.findFileById(n);

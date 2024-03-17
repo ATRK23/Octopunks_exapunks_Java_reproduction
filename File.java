@@ -40,18 +40,24 @@ public class File extends Entity {
     }
 
     public void add(Object value) {
-        this.file.add(value);
+        file.add(value);
     }
 
-    public Object remove(int index) {
+    public Object remove() {
         if (!isEmpty()) {
-            pointeur = index - 1;
-            return this.file.remove(index);
+            int temp = pointeur;
+            if (pointeur > 1){
+                pointeur--;
+            } else pointeur = 0;
+            return this.file.remove(temp);
         }
         return null;
     }
 
     public void setPointer(int index) {
+        if (index < 0 || index >= file.size()) {
+            throw new IllegalArgumentException("Index invalide");
+        }
         pointeur = index;
     }
 
@@ -63,7 +69,8 @@ public class File extends Entity {
         if (isEmpty()) {
             throw new IllegalStateException("Le fichier est vide");
         }
-        return file.get(pointeur);
+        pointeur ++;
+        return file.get(pointeur - 1);
     }
 
     public void afficherFile(){
@@ -71,11 +78,9 @@ public class File extends Entity {
         if (file.isEmpty()) {
             System.out.println("Le fichier est vide.");
         } else {
+            System.out.println("Valeur pointée : " + file.get(pointeur));
             System.out.println(file.toString());
         }
-        // for(Object o : file){
-        //     System.out.println(o);
-        // }
     }
 
         /**

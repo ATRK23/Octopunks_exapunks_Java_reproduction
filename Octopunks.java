@@ -32,9 +32,8 @@ public class Octopunks {
                 File1.add(5);
                 File1.add(10);
                 File1.add(15);
-                piece1.ajouterEntity(File1, File1.getCoord());
 
-                Robot a = new Robot("XA", piece1, new Point(2, 2));
+                Robot a = new Robot("XA", piece1, new Point(2, 2), File1);
 
                 //Constructeur porte : (Nom, link, piece 1, coordonnées piece 1, piece 2, coordonnées piece 2)
                 new Porte("P1", 10, piece1, new Point(4, 4), piece2, new Point(0,0));
@@ -42,9 +41,9 @@ public class Octopunks {
                 new Porte("P3", 30, piece3, new Point(4, 4), piece4, new Point(0,0));
 
                 Stack File2 = new Stack(199, new Point(1, 3));
-                File2.push(2);
-                File2.push(4);
-                File2.push(6);
+                File2.add(2);
+                File2.add(4);
+                File2.add(6);
                 piece2.ajouterEntity(File2, File2.getCoord());
         
                 lvl1.addPiece(piece1); //tres important que les addPiece soit dans l'ordre

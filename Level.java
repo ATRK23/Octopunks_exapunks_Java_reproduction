@@ -186,28 +186,28 @@ public class Level {
 
         //afficher les registres
         System.out.println();
-            System.out.println();
-            for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
-                for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
-                    if(e instanceof Robot){ // Si c'est un robot,
-                        Robot r = (Robot) e; // on cast
-                        System.out.println("__________Registres "+ r.getName() +"__________ :"); //mise en page
-                        for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
-                            if(re.getName().equals("F")){
-                                System.out.print(re.getName()+" = ");
-                                if(re.getValue() == 0){
-                                    System.out.print("Aucun ; ");
-                                } else {
-                                    System.out.print(re.getValue()+" ; ");
-                                }
+        System.out.println();
+        for(Piece p : pieces){ //Pour toutes les pieces dans ce niveau
+            for(Entity e : p.getEntities()){ // On regarde toutes les entités dans cette piece
+                if(e instanceof Robot){ // Si c'est un robot,
+                    Robot r = (Robot) e; // on cast
+                    System.out.println("__________Registres "+ r.getName() +"__________ :"); //mise en page
+                    for(Register re : r.getRegisters()){ // et pour tous les registres dans ce robot
+                        if(re.getName().equals("F")){
+                            System.out.print(re.getName()+" = ");
+                            if(re.getValue() == 0){
+                                System.out.print("Aucun ; ");
                             } else {
-                                System.out.print(re.getName() + " = " + re.getValue() + " ; "); //on affiche son nom = sa valeur
+                                System.out.print(re.getValue()+" ; ");
                             }
+                        } else {
+                            System.out.print(re.getName() + " = " + re.getValue() + " ; "); //on affiche son nom = sa valeur
                         }
-                        System.out.println();
                     }
+                    System.out.println();
                 }
             }
+        }
 
             //Affichage des fichiers présents dans le niveau
             System.out.println();
@@ -228,12 +228,6 @@ public class Level {
                     }   
                 }
             }
-            System.out.println(" ");System.out.println(" ");
-        //}
-
-
-       
-
     }
 
     /**
