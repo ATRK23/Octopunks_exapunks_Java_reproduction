@@ -23,13 +23,12 @@ public class Octopunks {
 
         switch(niveauChoisi){
             case 1:
-                //Creer Niveau 1============================================
+                //Niveau 1 : 1 seul robot qui peut se déplacer dans 3 pièces
                 Level lvl1 = new Level(1);
 
-                Piece piece1 = new Piece("Piece1", 5, PieceType.DEPART);
-                Piece piece2 = new Piece("Piece2", 5, PieceType.NONE);
-                Piece piece3 = new Piece("Piece3", 5, PieceType.NONE);
-                Piece piece4 = new Piece("Piece4", 5, PieceType.ARRIVEE);
+                Piece piece1 = new Piece("Piece 1", 5, PieceType.DEPART);
+                Piece piece2 = new Piece("Piece 2", 5, PieceType.NONE);
+                Piece piece3 = new Piece("Piece 3", 5, PieceType.ARRIVEE);
 
                 double rand = Math.random();
                 if (rand < 0.5) {
@@ -42,12 +41,10 @@ public class Octopunks {
                     piece1.ajouterEntity(File1, File1.getCoord());
                 }
 
-                Robot a = new Robot("XA", piece1, new Point(2, 2));
+                Robot R1 = new Robot("XA", piece1, new Point(2, 2));
 
-                //Constructeur porte : (Nom, link, piece 1, coordonnées piece 1, piece 2, coordonnées piece 2)
                 new Porte("P1", 10, piece1, new Point(4, 4), piece2, new Point(0,0));
                 new Porte("P2", 20, piece2, new Point(4, 4), piece3, new Point(0,0));
-                new Porte("P3", 30, piece3, new Point(4, 4), piece4, new Point(0,0));
 
                 Stack File2 = new Stack(199, new Point(1, 3));
                 File2.add(2);
@@ -58,7 +55,6 @@ public class Octopunks {
                 lvl1.addPiece(piece1); //tres important que les addPiece soit dans l'ordre
                 lvl1.addPiece(piece2);
                 lvl1.addPiece(piece3);
-                lvl1.addPiece(piece4);
                 //Fin niveau 1=========================================
                 jouer(lvl1);
                 break;
@@ -73,11 +69,19 @@ public class Octopunks {
                 new Porte("p1", 150, p1, new Point(4, 4), p2, new Point(0, 0));
                 new Porte("p2", 250, p2, new Point(4, 4), p3, new Point(0, 0));
 
-                Robot b = new Robot("XA", p1, new Point(0, 0));
-                Robot c = new Robot("XB", p1, new Point(1, 0));
+                Robot R2 = new Robot("XA", p1, new Point(0, 0));
+                Robot R3 = new Robot("XB", p1, new Point(1, 0));
 
-                File f1 = new File(-1, new Point(3, 0));
-                File f2 = new File(-2, new Point(3, 0));
+                File f1 = new File(200, new Point(3, 0));
+                f1.add(2);
+                f1.add(4);
+                f1.add(6);
+
+                File f2 = new File(199, new Point(3, 1));
+                f2.add(5);
+                f2.add(7);
+                f2.add(9);
+
                 p1.ajouterEntity(f1, f1.getCoord());
                 p2.ajouterEntity(f2, f2.getCoord());
 
@@ -86,6 +90,41 @@ public class Octopunks {
                 lvl2.addPiece(p3);
                 //FIN niveau 2 ======================================
                 jouer(lvl2);
+                break;
+
+            case 3:
+
+                Level lvl3 = new Level(3);
+
+                Piece P1 = new Piece("Piece 1", 5, PieceType.DEPART);
+                Piece P2 = new Piece("Piece 2", 5, PieceType.NONE);
+                Piece P3 = new Piece("Piece 3", 5, PieceType.NONE);
+                Piece P4 = new Piece("Piece 4", 5, PieceType.ARRIVEE);
+
+                new Porte("p1", 150, P1, new Point(4, 4), P2, new Point(0, 0));
+                new Porte("p2", 250, P2, new Point(4, 4), P3, new Point(0, 0));
+                new Porte("p3", 250, P3, new Point(4, 4), P4, new Point(0, 0));
+
+                
+                Stack F2 = new Stack(200, new Point(1, 3));
+                F2.add(2);
+                F2.add(4);
+                F2.add(6);
+                
+                Queue F3 = new Queue(199, new Point(1, 4));
+                F3.add(5);
+                F3.add(7);
+                F3.add(9);
+                P1.ajouterEntity(F3, F3.getCoord());
+                
+                Robot R4 = new Robot("XA", P1, new Point(0, 0), F2);
+                
+                lvl3.addPiece(P1);
+                lvl3.addPiece(P2);
+                lvl3.addPiece(P3);
+                lvl3.addPiece(P4);
+                
+                jouer(lvl3);
                 break;
 
             default:
@@ -124,15 +163,15 @@ public class Octopunks {
         System.out.println();
         int niveauChoisi = -1;
         while (true) {
-            System.out.print("Choisir un niveau : 1 ou 2");
+            System.out.print("Choisir un niveau : 1, 2 ou 3");
             System.out.println();
             if (scanner.hasNextInt()) {
                 niveauChoisi = scanner.nextInt();
-                if (niveauChoisi >= 1 && niveauChoisi <= 2) {  
+                if (niveauChoisi >= 1 && niveauChoisi <= 3) {  
                     //scanner.close();   //a changer en fonction du nombre de niveau
                     return niveauChoisi;
                 } else {
-                    System.out.println("Le niveau choisi doit être entre 1 et 2");
+                    System.out.println("Le niveau choisi doit être entre 1 et 3");
                 }
             } else {
                 System.out.println("Veuillez entrer un nombre valide");
