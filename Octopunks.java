@@ -60,7 +60,7 @@ public class Octopunks {
                 break;
 
             case 2:
-                 //Creer Niveau 2 (test asynchrone)===========================================
+                 //Niveau 2 : 2 robots qui peuvent se déplacer dans 2 pièces
                 Level lvl2 = new Level(2);
                 Piece p1 = new Piece("Piece 1", 5, PieceType.DEPART);
                 Piece p2 = new Piece("Piece 2", 5, PieceType.NONE);
@@ -93,7 +93,7 @@ public class Octopunks {
                 break;
 
             case 3:
-
+                //Niveau 3 : 1 robot qui tient un fichier et des fichiers de type file et pile
                 Level lvl3 = new Level(3);
 
                 Piece P1 = new Piece("Piece 1", 5, PieceType.DEPART);
@@ -122,8 +122,8 @@ public class Octopunks {
                 lvl3.addPiece(P1);
                 lvl3.addPiece(P2);
                 lvl3.addPiece(P3);
-                lvl3.addPiece(P4);
-                
+                lvl3.addPiece(P4);      
+                //FIN niveau 3 ======================================
                 jouer(lvl3);
                 break;
 
@@ -168,7 +168,7 @@ public class Octopunks {
             if (scanner.hasNextInt()) {
                 niveauChoisi = scanner.nextInt();
                 if (niveauChoisi >= 1 && niveauChoisi <= 3) {  
-                    //scanner.close();   //a changer en fonction du nombre de niveau
+                    //scanner.close();
                     return niveauChoisi;
                 } else {
                     System.out.println("Le niveau choisi doit être entre 1 et 3");
@@ -181,10 +181,9 @@ public class Octopunks {
         }
     } 
     /*je ne ferme pas ce scanner car je ne peux pas réouvrir l'entrée standard System.in après,
-         ce dont j'ai besoin de faire pour les instructions à parser. 
-            (d'après ce que j'ai compris)
-                Pas de mémory leak car les deux fonction ci-dessus et ci-dessous s'executent direcement l'une après l'autre (la deuxieme ferme le scanner)*/
-
+    ce dont j'ai besoin de faire pour les instructions à parser. 
+    (d'après ce que j'ai compris)
+    Pas de mémory leak car les deux fonction ci-dessus et ci-dessous s'executent direcement l'une après l'autre (la deuxieme ferme le scanner)*/
 
     /**
      * Demande à l'utilisateur de passer au pas d'instruction suivant ou d'exécuter tous les pas d'instruction.
@@ -215,7 +214,7 @@ public class Octopunks {
                         cpt++; //on incrémente s'il y a un robot qui n'a pas fini
                     }
                 }
-                if(cpt == 0){ //si tous les robot on fini on arrête;
+                if(cpt == 0){ //si tous les robot ont fini on arrête;
                     clearConsole();
                     clearConsole();
                     niveau.afficherLevel();
@@ -225,8 +224,6 @@ public class Octopunks {
             clearConsole();
             clearConsole();
             niveau.afficherLevel();
-            //System.out.println();
-            //System.out.println("Appuyez sur Entrée pour passer au pas d'instruction suivant, Entrez RUN pour executez tous les pas d'instruction");
         }
         scanner.close();
     }
@@ -235,7 +232,7 @@ public class Octopunks {
     /**
      * Mise en page, clear la console
      */
-    public static void clearConsole() { // nettoyer la console pour que ce soit propre et que ca donne un semblant d'animation
+    public static void clearConsole() { 
         System.out.print("\033[H\033[2J");
         System.out.flush();
         System.out.print("\033[H\033[2J");

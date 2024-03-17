@@ -19,6 +19,13 @@ Le but du jeu est de contrôler des robots à l'aide d'instructions écrites dan
 5. Pour voir l'avancement ligne par ligne, appuyer sur la touche "Entrer" de votre clavier
 6. Pour éxecuter toutes les insctructions, taper l'instruction `RUN`
 
+### Informations sur les niveaux
+Chaque niveau implémente une fonctionnalité du jeu afin de toutes les tester
+- Le niveau 1 implémente la génération aléatoire d'un fichier au début du niveau.
+- Le niveau 2 implémente l'utilisation de 2 robots simultanéments.
+- Le niveau 3 implémente les fichiers de type file/pile et permet de commencer le niveau avec un robot qui tient déjà un fichier sur lui.
+- Les conditions des victoires ne sont cependant pas établis
+
 ### Informations complémentaires
 - [Mattermost](https://chat.sorbonne-paris-nord.fr/l2-info-2023-24/channels/matabi)
 - Langages utilisés : Java x Swing
