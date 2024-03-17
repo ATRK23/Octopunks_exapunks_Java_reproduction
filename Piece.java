@@ -143,8 +143,14 @@ public class Piece {
         return false;
     }
 
-    //méthode secondaire, ne pas utiliser seule (car il faut aussi veiller a bien modifier les coordonnées de l'entité supprimée)
-    public void retirerEntityCoord(Point coord){ // retirer l'entité aux coordonnées spécifiées
+    /**
+     * Retire une entité de la pièce aux coordonnées spécifiées.
+     * Méthode secondaire, ne pas utiliser seule (car il faut aussi veiller a bien modifier les coordonnées de *
+     * l'entité supprimée)
+     * 
+     * @param coord Les coordonnées de l'entité à retirer.
+     */
+    public void retirerEntityCoord(Point coord){
         int x = coord.getX(), y=coord.getY();
         grid[x][y]=null;
         return;
@@ -259,43 +265,15 @@ public class Piece {
         return null;
     }
 
-
-    //Validation de la pièce, pas terminé
-    public boolean verifPiece(){
-        if(this.getType().equals(PieceType.DEPART)){ // verifier qu'il y a bien UNE seule porte UN robot dans la pièce de départ
-            int cpt1=0, cpt2=0;
-            for(Entity e : entities){
-                if(e instanceof Porte){
-                    cpt1++;
-                }
-                if(e instanceof Robot){
-                    cpt2++;
-                }
-            }
-            if(cpt1 != 1 || cpt2 !=1){
-                throw new InternalError("Il doit y avoir IMPERATIVEMENT UNE porte et UN robot dans la pièce de départ");
-            }
-        }
-
-        if(this.getType().equals(PieceType.ARRIVEE)){ // verifier qu'il y a bien UNE seule porte et ZERO robot dans la pièce d'arrivée
-            int cpt=0, cpt2=0;
-            for(Entity e : entities){
-                if(e instanceof Porte){
-                    cpt++;
-                }
-                if(e instanceof Robot){
-                    cpt2++;
-                }
-            }
-            if(cpt != 1 || cpt2 != 0){
-                throw new InternalError("Il doit y avoir IMPERATIVEMENT UNE porte et ZERO robot dans la pièce d'arrivée");
-            }
-        }
-
-        return true;
-    }
-
-    //Renvoie la porte à prendre si on veut aller dans la pièce spécifié (seulement si c'est une piece adjacente)
+    /**
+     * Renvoie la porte vers la pièce spécifiée si c'est une pièce voisine.
+     * 
+     * @param piece La pièce vers laquelle on veut trouver la porte.
+     * 
+     * @return La porte vers la pièce spécifiée, null si la pièce n'est pas voisine.
+     * 
+     * @pure
+     */
     public Porte getPorteVersPiece(Piece piece){
         for(Entity e : entities){
             if(e instanceof Porte){
@@ -323,5 +301,4 @@ public class Piece {
         }
         return null;
     }
-
 }
