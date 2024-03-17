@@ -55,10 +55,14 @@ public class File extends Entity {
     }
 
     public void setPointer(int index) {
-        if (index < 0 || index >= file.size()) {
-            throw new IllegalArgumentException("Index invalide");
+        if ((pointeur + index) < 0){
+            return;
+        } else if ((pointeur + index) >= file.size()){
+            for (int i = 0; i < index; i++){
+                file.add(null);
+            }
         }
-        pointeur = index;
+        pointeur += index;
     }
 
     public boolean isEmpty() {

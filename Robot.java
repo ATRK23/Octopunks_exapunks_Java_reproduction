@@ -652,7 +652,7 @@ public class Robot extends Entity implements Cloneable {
             case "File":
                 break;
             default:
-                file.setPointer(i);
+                file.setPointer(file.getPointeur() + i);
                 break;
         }
     }
