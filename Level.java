@@ -209,25 +209,25 @@ public class Level {
             }
         }
 
-            //Affichage des fichiers présents dans le niveau
-            System.out.println();
-            for (Piece p : pieces) {
-                for (Entity e : p.getEntities()) {
-                    if (e instanceof Robot) {
-                        if (((Robot) e).getFile() != null) {
-                            File fichier = ((Robot) e).getFile();
-                            System.out.println("(Actuellement tenu par " + ((Robot) e).getName() + ")");
-                            fichier.afficherFile();
-                            System.out.println();
-                        }
-                    }
-                    if (e instanceof File) {
-                        File fichier = (File) e;
+        //Affichage des fichiers présents dans le niveau
+        System.out.println();
+        for (Piece p : pieces) {
+            for (Entity e : p.getEntities()) {
+                if (e instanceof Robot) {
+                    if (((Robot) e).getFile() != null) {
+                        File fichier = ((Robot) e).getFile();
+                        System.out.println("(Actuellement tenu par " + ((Robot) e).getName() + ")");
                         fichier.afficherFile();
                         System.out.println();
-                    }   
+                    }
                 }
+                if (e instanceof File) {
+                    File fichier = (File) e;
+                    fichier.afficherFile();
+                    System.out.println();
+                }   
             }
+        }
     }
 
     /**
@@ -246,6 +246,4 @@ public class Level {
         }
         return res;
     }
-
-
 }
