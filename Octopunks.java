@@ -97,7 +97,7 @@ public class Octopunks {
     //methode pour lancer le niveau | boucle jusqu'a une sortie
     public static void jouer(Level niveau){
         niveau.afficherLevel();
-
+        System.out.println("Entrez HELP pour obtenir de l'aide sur les commandes");
         for(Robot r : niveau.getAllRobotsInLevel()){ //pour chaque robot on demande sa liste d'instruction (un robot a la fois)
             ArrayList<Instruction> instructions = new ArrayList<>(AssembleurParser.demanderInstructions(r));
             for(Instruction i : instructions){
