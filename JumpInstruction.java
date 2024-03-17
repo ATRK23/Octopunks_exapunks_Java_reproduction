@@ -1,3 +1,4 @@
+// Version: 1.0 non finalisé
 public class JumpInstruction extends Instruction {
     private int numLinesToJump;
 
@@ -7,8 +8,7 @@ public class JumpInstruction extends Instruction {
     }
 
     /**
-     * 
-     * @return nombres d'instructions à sauter dans le 'pas' d'instructoion
+     * @return nombres d'instructions à sauter dans le 'pas' d'instruction
      */
     public int getNumLines() {
         return numLinesToJump;

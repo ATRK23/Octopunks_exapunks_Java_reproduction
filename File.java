@@ -41,6 +41,8 @@ public class File extends Entity {
      * Renvoie l'identifiant du fichier.
      * 
      * @return L'identifiant du fichier.
+     * 
+     * @pure
      */
     public int getId() {
         return id;
@@ -50,6 +52,8 @@ public class File extends Entity {
      * Renvoie le pointeur du fichier.
      * 
      * @return Le pointeur du fichier.
+     * 
+     * @pure
      */
     public int getPointeur() {
         return pointeur;
@@ -59,6 +63,8 @@ public class File extends Entity {
      * Modifie les coordonnées du fichier.
      * 
      * @param coord Les nouvelles coordonnées du fichier.
+     * 
+     * @pure
      */
     public Point getCoord() {
         return coord;
@@ -68,6 +74,8 @@ public class File extends Entity {
      * Renvoie la taille du fichier.
      * 
      * @return La taille du fichier.
+     * 
+     * @pure
      */
     public int getSize() {
         return file.size();
@@ -118,6 +126,8 @@ public class File extends Entity {
      * Renvoie true si le fichier est vide, false sinon.
      * 
      * @return true si le fichier est vide, false sinon.
+     * 
+     * @pure
      */
     public boolean isEmpty() {
         return file.isEmpty();
@@ -139,6 +149,8 @@ public class File extends Entity {
     /**
      * Affiche le contenu du fichier ainsi que la valeur pointée par le pointeur.
      * Affiche "Le fichier est vide." si le fichier est vide. 
+     * 
+     * @pure
      */
     public void afficherFile(){
         System.out.println("Contenu du fichier " + getId() + " : ");
@@ -155,6 +167,8 @@ public class File extends Entity {
      * 
      * @param id L'identifiant du fichier que l'on recherche.
      * @return L'instance de Fichier avec l'id spécifié, null s'il n'existe pas.
+     * 
+     * @pure
      */
     public static File findFileById(int id){
         for(File instance : instances){
@@ -169,6 +183,8 @@ public class File extends Entity {
      * Renvoie true si un fichier avec l'id spécifié existe, false sinon.
      * 
      * @return True si un fichier avec l'id spécifié existe, false sinon.
+     * 
+     * @pure
      */
     public static boolean existe(int id){
         if(findFileById(id) != null) return true;
@@ -179,6 +195,8 @@ public class File extends Entity {
      * Renvoie le type du Fichier.
      * 
      * @return Le type du Fichier.
+     * 
+     * @pure
      */
     public String getType(){
         return "Fichier";
@@ -188,6 +206,8 @@ public class File extends Entity {
      * Renvoie la représentation du Fichier.
      * 
      * @return La représentation du Fichier.
+     * 
+     * @pure
      */
     public char getRepresentation() {
         return 'F';
