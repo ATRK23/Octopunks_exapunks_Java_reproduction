@@ -46,7 +46,7 @@ public class File extends Entity {
     public Object remove() {
         if (!isEmpty()) {
             int temp = pointeur;
-            if (pointeur > 1){
+            if (pointeur > 0){
                 pointeur--;
             } else pointeur = 0;
             return this.file.remove(temp);

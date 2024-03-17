@@ -539,6 +539,7 @@ public class Robot extends Entity implements Cloneable {
             case "WIPE":
                 wipe();
                 break;
+                
             case "MODI":
                 modi(instruction.getArgumentA(),instruction.getArgumentB(),instruction.getDestRegister());
                 break;
