@@ -2,11 +2,11 @@ import javax.swing.JFrame
 
 
 
-public class frame extends Windows{
+public class Frame extends Windows{
     private static final long serialVersionUID = 1L;
     {
 
-    public frame (string Title){
+    public Frame (String Title){
     setTitle("Ma fenêtre")
     setsize(1200,700);
     setresizable(true)
@@ -32,12 +32,12 @@ public class frame extends Windows{
 
 
     JPanel buttonPanel=new JPanel();
-    JButton boutonPas=new(JButton("pas"));
-    JButton boutonStop=new(JButton("stop"));
-    JButton boutonAutomatique=new(JButton("automatique"));
-    JButton boutonPause=new(JButton("Pause"));//activable que si automatique est activéé//
-    JButton boutonPlus=new(JButton("+"));//accelere la vitesse d'execution automatique //
-    JButton boutonMoins=new(JButton("-"));//diminue la vitesse d'execution de automatique//
+    JButton boutonPas=new JButton("pas");
+    JButton boutonStop=new JButton("stop");
+    JButton boutonAutomatique=new JButton("automatique");
+    JButton boutonPause=new JButton("Pause");//activable que si automatique est activéé//
+    JButton boutonPlus=new JButton("+");//accelere la vitesse d'execution automatique //
+    JButton boutonMoins=new JButton("-");//diminue la vitesse d'execution de automatique//
         buttonPannel.add(boutonPas);
         buttonPannel.add(boutonStop);
         buttonPannel.add(boutonAutomatique);

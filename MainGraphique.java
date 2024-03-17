@@ -3,7 +3,7 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.io.IOException;
 
-public class OctoPunks extends JFrame {
+public class MainGraphique extends JFrame {
 
     private int width = 1980;
     private int height = 1080;

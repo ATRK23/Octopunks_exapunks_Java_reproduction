@@ -18,7 +18,7 @@ public class interfaceG extends JFrame {
        // button.setLocation(900,500);//
         memory memoire=new memory();
         this.add(memoire,BorderLayout.EAST);
-        instruction in=new instruction();
+        instructionJ in=new instructionJ();
         this.add(in,BorderLayout.WEST);
         /*image image=new image();
         this.add(image);*/
