@@ -82,21 +82,21 @@ public class AssembleurParser {
                 }
                 break;
             case "HELP":
-                System.out.println("Aide d'utilisation des commandes et de certaines fonctionnalités :\n" +
+                System.out.println("\nAide d'utilisation des commandes et de certaines fonctionnalités :\n" +
                         "ADDI, SUBI, MULI, DIVI, MODI : opérations arithmétiques | Ordre Arguments : Nombre/Registre Nombre/Registre RegistreDestination\n"
                         + "COPY : copie la valeur d'un registre dans un autre | Ordre Arguments : RegistreSource RegistreDestination\n"+
-                        "LINK : crée un lien entre deux robots | Ordre Arguments : IDRobot\n"+
-                        "SEEK : Modifie la donnée pointée dans le fichier | Ordre Arguments : IDFile\n"+
-                        "TESTEOF : Teste si la fin du fichier est atteinte | Ordre Arguments : Aucun\n"+
-                        "VOIDF : Supprime la valeur pointée dans le fichier | Ordre Arguments : Aucun\n"+
-                        "GRAB : Attrape le fichier | Ordre Arguments : Aucun\n"+"DROP : Dépose le fichier | Ordre Arguments : Aucun\n"+
+                        "LINK : crée un lien entre deux robots | Ordre Arguments : IdPorte\n"+
+                        "SEEK : Modifie la donnée pointée dans le fichier | Ordre Arguments : IDFichier\n"+
+                        "TESTEOF : Teste si la fin du fichier est atteinte\n"+
+                        "VOIDF : Supprime la valeur pointée dans le fichier\n"+
+                        "GRAB : Attrape le fichier | Ordre Arguments : IdFichier\n"+"DROP : Dépose le fichier\n"+
                         "KILL : Tue le robot | Ordre Arguments : Aucun\n"+
-                        "MAKE : Crée un fichier normal | Ordre Arguments : Aucun\n"+
-                        "MAKELIFO : Crée un fichier LIFO | Ordre Arguments : Aucun\n"+
-                        "MAKEFIFO : Crée un fichier FIFO | Ordre Arguments : Aucun\n"+
-                        "WIPE : Supprime le fichier tenu par le robot | Ordre Arguments : Aucun\n"+
-                        "HELP : Affiche l'aide | Ordre Arguments : Aucun\n" +
-                        "END : Termine la saisie des commandes | Ordre Arguments : Aucun\n\n"+
+                        "MAKE : Crée un fichier normal\n"+
+                        "MAKELIFO : Crée un fichier LIFO\n"+
+                        "MAKEFIFO : Crée un fichier FIFO\n"+
+                        "WIPE : Supprime le fichier tenu par le robot\n"+
+                        "HELP : Affiche l'aide\n" +
+                        "END : Termine la saisie des commandes\n\n"+
                         "Après la saisie des commandes, appuyez sur Entrée pour passer au pas d'instruction suivant, ou entrez RUN et appuyez sur entrée pour exécuter tous les pas d'instruction (de façon asynchrone)\n");
             default:
                 break;   
