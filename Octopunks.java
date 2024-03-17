@@ -5,8 +5,11 @@ import java.util.Scanner;
  * Octopunks est le programme principal du jeu.
  */
 public class Octopunks {
-
-    boolean victoire;
+    /**
+     * Méthode principale du jeu.
+     *
+     * @param args Les arguments de la ligne de commande.
+     */
     public static void main(String[] args) {
         //demander un niveau a l'user ==============
         int niveauChoisi = demanderNiveau();
@@ -94,7 +97,11 @@ public class Octopunks {
 
 
 
-    //methode pour lancer le niveau | boucle jusqu'a une sortie
+    /**
+     * Joue un niveau.
+     *
+     * @param niveau Le niveau à jouer.
+     */
     public static void jouer(Level niveau){
         niveau.afficherLevel();
         System.out.println("Entrez HELP pour obtenir de l'aide sur les commandes");
@@ -107,7 +114,11 @@ public class Octopunks {
         demanderPas(niveau);
     }
 
-    //demander un niveau a lancer a l'user
+    /**
+     * Demande à l'utilisateur de choisir un niveau.
+     *
+     * @return Le niveau choisi par l'utilisateur.
+     */
     public static int demanderNiveau() {
         Scanner scanner = new Scanner(System.in); // si il y a un warning ici c'est normal
         System.out.println();
@@ -136,6 +147,11 @@ public class Octopunks {
                 Pas de mémory leak car les deux fonction ci-dessus et ci-dessous s'executent direcement l'une après l'autre (la deuxieme ferme le scanner)*/
 
 
+    /**
+     * Demande à l'utilisateur de passer au pas d'instruction suivant ou d'exécuter tous les pas d'instruction.
+     *
+     * @param niveau Le niveau à jouer.
+     */
     public static void demanderPas(Level niveau){
         Scanner scanner = new Scanner(System.in);
         while (true) {

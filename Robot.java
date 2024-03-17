@@ -3,6 +3,9 @@ import java.util.List;
 import java.util.Objects;
 
 
+/**
+ * Un robot est une entité qui peut executer des instructions.
+ */
 public class Robot extends Entity implements Cloneable {
     private List<Register> registers;  
     private ArrayList<Instruction> instructions; 
@@ -13,6 +16,15 @@ public class Robot extends Entity implements Cloneable {
     private String name;
     private boolean vivant;
     
+
+    /**
+     * Constructeur de la classe Robot.
+     * Initialise un robot avec un nom, une piece courante, des coordonnées et un fichier.
+     * @param name Le nom du robot.
+     * @param currentPiece La pièce courante du robot.
+     * @param coordonnees Les coordonnées du robot.
+     * @param file Le fichier tenu par le robot.
+     */
     public Robot(String name, Piece currentPiece, Point coordonnees, File file) {
         this.registers = new ArrayList<>();
         this.registers.add(new Register(0,"T"));
@@ -28,6 +40,13 @@ public class Robot extends Entity implements Cloneable {
         this.vivant = true;
     }
 
+    /**
+     * Constructeur de la classe Robot.
+     * Initialise un robot avec un nom, une piece courante et des coordonnées.
+     * @param name Le nom du robot.
+     * @param currentPiece La pièce courante du robot.
+     * @param coordonnees Les coordonnées du robot.
+     */
     public Robot(String name, Piece currentPiece, Point coordonnees) {
         this.registers = new ArrayList<>();
         this.registers.add(new Register(0,"T"));
@@ -81,6 +100,12 @@ public class Robot extends Entity implements Cloneable {
      * @param piece Piece dans laquelle deplacer le robot
      * @return Vrai si succès
      */
+
+    /**
+     * Deplace le robot dans la pièce souhaitée (il gardera les même coordonnées)
+     * @param piece Piece dans laquelle deplacer le robot
+     * @return Vrai si succès
+     */
     public boolean setCurrentPiece(Piece piece){
         if(currentPiece.equals(piece)) return true;
         /*if(piece.ajouterEntity(this, coordonnees)){
@@ -100,6 +125,10 @@ public class Robot extends Entity implements Cloneable {
         return false;
     }
 
+    /**
+     *
+     * @return Les coordonnées du robot
+     */
     public String getName(){
         return name;
     }
@@ -112,11 +141,19 @@ public class Robot extends Entity implements Cloneable {
         return this.file;
     }
 
+    /**
+     *
+     * @return Les coordonnées du robot
+     */
     public boolean hasFile() {
         return file != null;
     }
 
 
+    /**
+     *
+     * @return Les coordonnées du robot
+     */
     public void setFile(File file) {
         if(!hasFile()){
             this.getRegister("F").setValue(0);
@@ -125,10 +162,20 @@ public class Robot extends Entity implements Cloneable {
         this.getRegister("F").setValue((Integer) file.getId());
     }
 
+
+    /**
+     *
+     * @return Defini la coordonnée x du robot
+     */
     public void setX(int x) {
         this.coordonnees.x = x;
     }
 
+
+    /**
+     *
+     * @return Defini la coordonnée y du robot
+     */
     public void setY(int y) {
         this.coordonnees.y = y;
     }
@@ -465,6 +512,11 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
+
+    /**
+     * Execute l'instruction spécifiée
+     * @param instruction L'instruction à executer
+     */
     public <T extends Instruction> void executeInstruction(T instruction) {
 
         /*les getters que j'ai fait ici dans le switch vont etre définis dans  la classe instructions de benoit */
@@ -563,6 +615,10 @@ public class Robot extends Entity implements Cloneable {
         throw new IllegalArgumentException("Invalid register name: " );
     }
 
+    /**
+     *
+     * @return La liste des registres du robot
+     */
     public List<Register> getRegisters(){
         return registers;
     }
@@ -579,11 +635,24 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
+    /**
+     * Modifie la valeur d'un registre donné.
+     *
+     * @param register Le numéro du registre.
+     * @param value La nouvelle valeur du registre.
+     *
+     * @throws IllegalArgumentException Si register n'est pas valide.
+     */
     private void setRegisterValue(String registerName, int value) {
         Register register = getRegister(registerName);
         register.setValue(value);
     }
 
+   /**
+     * Prends un fichier et le met dans le robot
+     *
+     * @param file Le fichier à prendre
+     */
     private void grab(File file){
         if (hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas prendre un fichier s'il en tient déjà un");
@@ -597,6 +666,9 @@ public class Robot extends Entity implements Cloneable {
         }
     }
  
+    /**
+     * Dépose le fichier que le robot tient
+     */
     private void drop(){
         if (!hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas déposer un fichier s'il n'en tient pas un");
@@ -607,6 +679,10 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
+    /**
+     *
+     * Créer un fichier de type LIFO
+     */
     public void makelifo(){
         if (hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas créer un fichier s'il en tient déjà un");
@@ -616,6 +692,10 @@ public class Robot extends Entity implements Cloneable {
         this.setFile(stack);
     }
 
+    /**
+     *
+     * Créer un fichier de type FIFO
+     */
     public void makefifo(){
         if (hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas créer un fichier s'il en tient déjà un");
@@ -625,6 +705,10 @@ public class Robot extends Entity implements Cloneable {
         this.setFile(fifo);
     }
     
+    /**
+     *
+     * Créer un fichier normal
+     */
     public void make(){
         if (hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas créer un fichier s'il en tient déjà un");
@@ -634,6 +718,10 @@ public class Robot extends Entity implements Cloneable {
         this.setFile(file);
     }
 
+    /**
+     *
+     * Efface le fichier que le robot tient
+     */
     public void wipe(){
         if (!hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas effacer un fichier s'il n'en tient pas un");
@@ -642,6 +730,11 @@ public class Robot extends Entity implements Cloneable {
         this.getRegister("F").setValue(0);
     }
 
+    /**
+     *
+     * Cherche dans le fichier que le robot tient
+     * @param arg Le nombre de lignes à chercher
+     */
     public void seek(Object arg){
         if (!hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas chercher dans un fichier s'il n'en tient pas un");
@@ -657,6 +750,11 @@ public class Robot extends Entity implements Cloneable {
         }
     }
     
+    /**
+     *
+     * Teste si le fichier que le robot tient est vide
+     * @param file Le fichier à tester
+     */
     public void test_eof(File file) {
         if (!hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas tester la fin d'un fichier s'il n'en tient pas un");
@@ -680,12 +778,20 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
+    /**
+     *
+     * Vide le fichier que le robot tient
+     */
     public void voidf(){
         if (!hasFile()) {
             throw new IllegalStateException("Le robot ne peut pas vider un fichier s'il n'en tient pas un");
         }
         file.remove();
     }
+    /**
+     *
+     * Tente de tuer le robot
+     */
     public void kill(){
         if(this.getFile() != null && this.getRegister("F").getValue() != 0){
          drop();
@@ -696,22 +802,42 @@ public class Robot extends Entity implements Cloneable {
         changeVivant(false);   
     }
     
+    /**
+     *
+     * @return Vrai si le robot est vivant
+     */
     public boolean estVivant(){
         return this.vivant;
     }
 
+    /**
+     *
+     * @param b Le nouveau statut du robot
+     */
     public void changeVivant(boolean b){
         this.vivant = b;
     }
 
+    /**
+     *
+     * @return Le programCounter du robot
+     */
     public int getProgramCounter() {
         return programCounter;
     }
 
+    /**
+     *
+     * @param programCounter La nouvelle valeur du programCounter
+     */
     public void setProgramCounter(int programCounter) {
         this.programCounter = programCounter;
     }
     
+    /**
+     *
+     * @return Un clone du robot
+     */
     @Override
     public Robot clone() {
         try {
@@ -726,6 +852,10 @@ public class Robot extends Entity implements Cloneable {
         }
     }
 
+    /**
+     *
+     * @return true si les deux robots sont égaux, faux sinon
+     */
     @Override
     public boolean equals(Object o) {
         if (o == this) {
@@ -740,6 +870,10 @@ public class Robot extends Entity implements Cloneable {
                 && programCounter == other.programCounter;
     }
 
+    /**
+     *
+     * @return La représentation du robot (affichage terminal)
+     */
     char getRepresentation() {
         return 'R';
     }
