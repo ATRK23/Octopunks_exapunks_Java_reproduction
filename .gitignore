@@ -4,4 +4,7 @@
 .idea
 .vscode/
 *.class
+out/*
 out/
+out/*/
+out/production/octopunks_matabi/
