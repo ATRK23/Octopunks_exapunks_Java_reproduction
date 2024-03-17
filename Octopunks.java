@@ -28,12 +28,18 @@ public class Octopunks {
                 Piece piece3 = new Piece("Piece3", 5, PieceType.NONE);
                 Piece piece4 = new Piece("Piece4", 5, PieceType.ARRIVEE);
 
-                File File1 = new File(200, new Point(3, 0));
-                File1.add(5);
-                File1.add(10);
-                File1.add(15);
+                double rand = Math.random();
+                if (rand < 0.5) {
+                    File File1 = new File(200, new Point(3, 0));
+                    int rand2 = (int) (Math.random() * 10);
+                    for (int i = 0; i < rand2; i++) {
+                        int rand3 = (int) (Math.random() * 100);
+                        File1.add(rand3);
+                    }
+                    piece1.ajouterEntity(File1, File1.getCoord());
+                }
 
-                Robot a = new Robot("XA", piece1, new Point(2, 2), File1);
+                Robot a = new Robot("XA", piece1, new Point(2, 2));
 
                 //Constructeur porte : (Nom, link, piece 1, coordonnées piece 1, piece 2, coordonnées piece 2)
                 new Porte("P1", 10, piece1, new Point(4, 4), piece2, new Point(0,0));
