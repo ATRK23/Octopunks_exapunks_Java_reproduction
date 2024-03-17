@@ -41,17 +41,17 @@ public class Piece {
                     Entity e = grid[i][j];
                     if (e instanceof Robot){
                         Robot r = (Robot) e;
-                        System.out.print(" "+ e.getRepresentation());
-                        System.out.print(r.getName() + " ");
+                        System.out.print("   "+ e.getRepresentation());
+                        System.out.print(r.getName() + "   ");
                     } else if(e instanceof File){
                         File f = (File) e;
-                        System.out.print(" "+ e.getRepresentation());
-                        System.out.print(" "+f.getId());
+                        System.out.print("  "+ e.getRepresentation());
+                        System.out.print(" "+f.getId()+"  ");
                     } else {
-                        System.out.print("  "+ e.getRepresentation() +"  ");
+                        System.out.print("    "+ e.getRepresentation() +"    ");
                     }
                 } else {
-                    System.out.print("     ");
+                    System.out.print("         ");
                 }
                 System.out.print("]");
             }
