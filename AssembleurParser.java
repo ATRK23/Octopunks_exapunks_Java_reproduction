@@ -96,7 +96,7 @@ public class AssembleurParser {
                         "MAKEFIFO : Crée un fichier FIFO\n"+
                         "WIPE : Supprime le fichier tenu par le robot\n"+
                         "HELP : Affiche l'aide\n" +
-                        "END : Termine la saisie des commandes\n\n"+
+                        "HALT : Termine la saisie des commandes\n\n"+
                         "Après la saisie des commandes, appuyez sur Entrée pour passer au pas d'instruction suivant, ou entrez RUN et appuyez sur entrée pour exécuter tous les pas d'instruction (de façon asynchrone)\n");
             default:
                 break;   
@@ -146,13 +146,13 @@ public class AssembleurParser {
         Scanner scanner = new Scanner(System.in);
         ArrayList<Instruction> instructions = new ArrayList<>();
 
-        System.out.println("Tapez les commandes à exécuter (Une par ligne, appuyez sur Entrée entre chaque instruction). Tapez END (en majuscules) pour terminer :");
+        System.out.println("Tapez les commandes à exécuter (Une par ligne, appuyez sur Entrée entre chaque instruction). Tapez HALT (en majuscules) pour terminer :");
 
         while (true) {
             System.out.print("Attente de la prochaine instruction pour "+robot.getName()+" : ");
             if(scanner.hasNextLine()){
                 String inputLine = scanner.nextLine();
-                if (inputLine.equals("END")) {
+                if (inputLine.equals("HALT")) {
                     break; // Sort de la boucle si l'utilisateur entre END
                 }
                 Instruction i = AssembleurParser.parseLine(inputLine);
